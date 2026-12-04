@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - trade_backtest.py
+      - trade_backtest_report.py
       - .github/workflows/trade-backtest.yml
   workflow_dispatch:
 
@@ -22,7 +23,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Check Python syntax
-        run: python -m py_compile trade_backtest.py
+        run: python -m py_compile trade_backtest.py trade_backtest_report.py
       - name: Install dependencies
         run: python -m pip install "yfinance>=0.2.50" pandas numpy lxml html5lib
       - name: Quick smoke test on PR
@@ -30,6 +31,8 @@ jobs:
         run: python trade_backtest.py --start 2019-01-01 --eval-start 2021-01-01 --symbols MSFT NVDA AAPL
       - name: Full universe 10-year backtest
         run: python trade_backtest.py --start 2013-01-01 --eval-start 2015-01-01
+      - name: Generate HTML results dashboard
+        run: python trade_backtest_report.py
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:
