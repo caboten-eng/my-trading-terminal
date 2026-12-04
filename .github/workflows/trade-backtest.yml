@@ -1,6 +1,10 @@
 name: Trade Backtest (experimental)
 
 on:
+  pull_request:
+    paths:
+      - trade_backtest.py
+      - .github/workflows/trade-backtest.yml
   workflow_dispatch:
 
 permissions:
@@ -17,10 +21,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+      - name: Check Python syntax
+        run: python -m py_compile trade_backtest.py
       - name: Install dependencies
         run: python -m pip install "yfinance>=0.2.50" pandas numpy lxml html5lib
-      - name: Run US MA200 strategy backtest
+      - name: Quick smoke test on PR
+        if: github.event_name == 'pull_request'
+        run: python trade_backtest.py --start 2021-01-01 --symbols MSFT NVDA AAPL
+      - name: Full backtest on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
         run: python trade_backtest.py --start 2015-01-01
       - name: Upload results
         uses: actions/upload-artifact@v4
