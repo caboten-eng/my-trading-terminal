@@ -5,11 +5,19 @@ on:
     paths:
       - trade_backtest.py
       - trade_backtest_report.py
+      - backtest.html
       - .github/workflows/trade-backtest.yml
   workflow_dispatch:
+  schedule:
+    # Saturday 09:00 JST (UTC Saturday 00:00), once weekly on main.
+    - cron: '0 0 * * 6'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: trade-backtest-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   backtest:
@@ -21,7 +29,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
       - name: Check Python syntax
         run: python -m py_compile trade_backtest.py trade_backtest_report.py
       - name: Install dependencies
@@ -30,10 +38,54 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python trade_backtest.py --start 2019-01-01 --eval-start 2021-01-01 --symbols MSFT NVDA AAPL
       - name: Full universe 10-year backtest
+        if: github.event_name != 'pull_request'
         run: python trade_backtest.py --start 2013-01-01 --eval-start 2015-01-01
-      - name: Generate HTML results dashboard
+      - name: Generate dashboard data and standalone report
         run: python trade_backtest_report.py
-      - name: Upload results
+      - name: Validate data before publication
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('results/trade_backtest/dashboard.json')
+          data = json.loads(p.read_text(encoding='utf-8'))
+          s = data['summary']
+          assert s['universe_downloaded'] >= 350, 'Insufficient stock coverage'
+          assert s['closed_trades'] > 0, 'Missing trades'
+          assert s['start'] <= '2015-01-10', 'Start date not covered'
+          assert len(data['series']) > 200, 'Equity curve incomplete'
+          assert len(data['annual']) >= 10, 'Annual history incomplete'
+          assert len(data['trades']) == s['closed_trades'], 'Trade count mismatch'
+          print('Validated', s['universe_downloaded'], 'tickers and', s['closed_trades'], 'trades')
+          PY
+      - name: Publish JSON to GitHub Pages repository
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp results/trade_backtest/dashboard.json /tmp/trade_backtest_dashboard.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p results/trade_backtest
+            cp /tmp/trade_backtest_dashboard.json results/trade_backtest/dashboard.json
+            git add results/trade_backtest/dashboard.json
+            if git diff --cached --quiet; then
+              echo 'No dashboard changes'
+              exit 0
+            fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update trade backtest dashboard data'
+            if git push origin HEAD:main; then
+              echo 'Published dashboard data'
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'Could not publish after 5 attempts' >&2
+          exit 1
+      - name: Upload downloadable results
         uses: actions/upload-artifact@v4
         with:
           name: trade-backtest-results
