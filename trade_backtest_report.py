@@ -28,6 +28,7 @@ def main():
     transactions = trades.where(pd.notna(trades), None).to_dict("records")
     data = json.dumps(dict(summary=summary, annual=annual, series=series, trades=transactions),
                       ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    (OUT / "dashboard.json").write_text(data, encoding="utf-8")
     page = r'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Trading Terminal | 売買バックテスト</title>
