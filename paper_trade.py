@@ -24,7 +24,7 @@ FEE = 0.001  # per side
 
 
 def today_data(symbols):
-    raw = yf.download(sorted(set(symbols)), period="3mo", interval="1d", auto_adjust=True,
+    raw = yf.download(sorted(set(symbols)), period="1y", interval="1d", auto_adjust=True,
                       group_by="ticker", progress=False, threads=4, timeout=40)
     result = {}
     for ticker in symbols:
@@ -86,12 +86,12 @@ def apply_day(state, day, prev_day, bars, candidates):
         reason, price = None, None
         if op <= p["stop"]:
             reason, price = "stop_gap", op
-        elif low <= p["stop"]:
-            reason, price = "stop", p["stop"]
         elif int(p["days_held"]) >= HOLD_DAYS:
             reason, price = "time", op
         elif p.get("last_ma200") is not None and op < p["last_ma200"]:
             reason, price = "below_ma200", op
+        elif low <= p["stop"]:
+            reason, price = "stop", p["stop"]
         if reason:
             proceeds = p["shares"] * price * (1-FEE)
             cash += proceeds
@@ -180,6 +180,16 @@ def main():
         day, prev_day = spy_dates[-2], spy_dates[-3]
     if state["last_bar_date"] == day:
         print("Already processed", day)
+        # Keep dashboard JSON available even after a repeat invocation.
+        summary = dict(updated_at=datetime.now(timezone.utc).isoformat(), last_bar_date=day,
+                       cash_usd=state["cash_usd"], equity_usd=state["history"][-1]["equity_usd"],
+                       positions=[dict(ticker=k, **v) for k,v in sorted(state["positions"].items())],
+                       pending=state["pending"], recent_events=state["events"][-50:],
+                       equity_history=state["history"], closed_trades=len(state["trades"]),
+                       note="Paper simulation only. Daily OHLC execution approximation.")
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        (STATE.parent / "dashboard.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
         return
     # Validate source is refreshed after same session. Missing candidate rows are fine.
     stamp = datetime.fromisoformat(screening["updated_at"].replace("Z","+00:00"))
