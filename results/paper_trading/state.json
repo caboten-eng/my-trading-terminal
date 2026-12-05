@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "initial_usd": 100000.0,
+  "cash_usd": 100000.0,
+  "last_bar_date": "2026-12-04",
+  "positions": {},
+  "pending": [
+    {
+      "ticker": "CMS",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "HIG",
+      "signal_date": "2026-12-04"
+    }
+  ],
+  "trades": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "equity_usd": 100000.0,
+      "cash_usd": 100000.0,
+      "positions": 0
+    }
+  ],
+  "events": []
+}
