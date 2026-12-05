@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>売買バックテスト | My Trading Terminal</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070e19;color:#e9f2ff;font:14px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:1160px;margin:auto;padding:26px 18px 80px}nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}
+nav a{color:#b4cde3;border:1px solid #294055;border-radius:8px;padding:8px 12px;text-decoration:none}
+nav a.active{color:#81f0d4;border-color:#287964;background:#17343a}
+h1{font-size:27px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.sub{color:#a9bcd0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.card,.section{background:#101d2c;border:1px solid #294055;border-radius:12px;padding:16px}.card small{display:block;color:#a9bcd0}.card strong{font-size:23px}
+.section{margin:16px 0}.notice{border-left:3px solid #e1b965;padding:12px 14px;background:#2b2830}
+svg{display:block;width:100%;height:290px}.tablewrap{overflow:auto;max-height:460px}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 12px;border-bottom:1px solid #294055;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#16283c;color:#a9bcd0}input{padding:9px;border:1px solid #37526a;border-radius:7px;background:#0e1a2a;color:#e9f2ff}
+.positive{color:#58d5a5}.negative{color:#fa979e}
+</style></head><body><main>
+<nav><a href="index.html">市場ダッシュボード</a><a href="screener.html">ミネルヴィニ銘柄一覧</a><a href="ma200.html">200日線上抜け</a><a href="backtest.html" class="active">売買バックテスト</a></nav>
+<h1>売買バックテスト</h1><p class="sub">200日線上抜け戦略｜米国株｜USD建て｜実験版</p>
+<div id="message" class="notice" role="status">検証データを読み込み中…</div>
+<div id="app" hidden>
+  <div id="metrics" class="cards"></div>
+  <section class="section"><h2>資産推移</h2><svg id="chart" viewBox="0 0 1000 290" preserveAspectRatio="none" role="img" aria-label="バックテストの資産推移"></svg></section>
+  <section class="section"><h2>年別リターン</h2><div class="tablewrap"><table><thead><tr><th>年</th><th>年間リターン</th></tr></thead><tbody id="annual"></tbody></table></div></section>
+  <section class="section"><h2>決済売買履歴</h2><p><input id="filter" aria-label="銘柄コードで絞る" placeholder="銘柄で検索"> <span class="sub">表示上限500件</span></p><div class="tablewrap"><table><thead><tr><th>銘柄</th><th>買付日</th><th>決済日</th><th>損益USD</th><th>損益%</th><th>理由</th></tr></thead><tbody id="trades"></tbody></table></div></section>
+</div>
+<section class="section"><h2>検証上の注意</h2><p class="sub">現在の指数構成銘柄を過去に遡って使用しているため生存者バイアスがあります。上場廃止銘柄、税、為替、および正確な約定価格は再現していません。過去の成績は将来の運用結果を保証しません。</p></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const e=(tag,t,cls)=>{const x=document.createElement(tag);x.textContent=String(t);if(cls)x.className=cls;return x};
+const nf=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=x=>(x>=0?'+':'')+Number(x).toFixed(2)+'%';
+function addRow(body,values,colorIndex=-1,raw=0){const row=document.createElement('tr');values.forEach((v,i)=>row.append(e('td',v,i===colorIndex?(raw<0?'negative':'positive'):'')));body.append(row)}
+function draw(series){const chart=$('chart');chart.replaceChildren();
+  if(!Array.isArray(series)||series.length<2)return;
+  const vals=series.map(x=>Number(x.value)).filter(Number.isFinite);
+  if(vals.length<2)return;
+  const low=Math.min(...vals),high=Math.max(...vals),span=high-low||1,ns='http://www.w3.org/2000/svg';
+  const points=series.map((r,i)=>[65+920*i/(series.length-1),15+(high-Number(r.value))/span*255].join(',')).join(' ');
+  for(let i=0;i<5;i++){const y=15+i*63.75,g=document.createElementNS(ns,'line');[['x1',65],['y1',y],['x2',985],['y2',y],['stroke','#324b60']].forEach(([k,v])=>g.setAttribute(k,v));chart.append(g)}
+  const line=document.createElementNS(ns,'polyline');line.setAttribute('points',points);line.setAttribute('stroke','#6dbdf0');line.setAttribute('stroke-width',2);line.setAttribute('fill','none');chart.append(line);
+}
+async function init(){try{
+  const response=await fetch('results/trade_backtest/dashboard.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('検証結果が未公開です（HTTP '+response.status+'）');
+  const data=await response.json(),s=data.summary;
+  if(!s||!Array.isArray(data.series)||!Array.isArray(data.annual)||!Array.isArray(data.trades))throw new Error('データ形式が不正です');
+  const fields=[['対象銘柄数',nf(s.universe_downloaded)],['検証期間',s.start+' ～ '+s.end],['累積騰落率',pct(s.total_return_pct)],
+    ['年率リターン',pct(s.cagr_pct)],['最大ドローダウン',pct(s.max_drawdown_pct)],['勝率',s.win_rate_pct===null?'--':pct(s.win_rate_pct)],
+    ['確定売買',nf(s.closed_trades)],['最終評価額','$'+nf(s.final_equity_usd)],['SPY価格騰落率',pct(s.spy_price_return_pct)]];
+  for(const [k,v] of fields){const box=e('div','','card');box.append(e('small',k),e('strong',v));$('metrics').append(box)}
+  draw(data.series);
+  for(const y of data.annual)addRow($('annual'),[y.year,pct(y.return_pct)],1,y.return_pct);
+  const all=data.trades.slice().reverse();
+  function render(){const q=$('filter').value.trim().toUpperCase();$('trades').replaceChildren();
+    for(const t of all.filter(x=>!q||String(x.symbol).toUpperCase().includes(q)).slice(0,500))addRow($('trades'),[t.symbol,t.entry_date,t.exit_date,nf(t.pnl_usd),pct(t.return_pct),t.reason],3,t.pnl_usd);
+  }
+  $('filter').addEventListener('input',render);render();$('app').hidden=false;$('message').hidden=true;
+}catch(err){$('message').textContent=err.message+'。GitHub Actionsのバックテスト出力をサイトに配置すると表示されます。'}}
+init();
+</script></body></html>
