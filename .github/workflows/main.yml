@@ -3,7 +3,8 @@ name: Stock Screener
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 22 * * 1-5"
+    # Tue-Sat 08:30 JST; at least 90 minutes after normal US winter close.
+    - cron: "30 23 * * 1-5"
 
 permissions:
   contents: write
