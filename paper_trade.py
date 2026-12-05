@@ -195,6 +195,13 @@ def main():
     stamp = datetime.fromisoformat(screening["updated_at"].replace("Z","+00:00"))
     if (datetime.now(timezone.utc) - stamp).total_seconds() > 36*3600:
         raise RuntimeError("MA200 screener stale; refusing to queue new orders")
+    # The screener must have been produced AFTER the session we process,
+    # not merely within the last 36 hours (e.g. Thursday results on Friday).
+    screen_ny = stamp.astimezone(ZoneInfo("America/New_York"))
+    if screen_ny.strftime("%Y-%m-%d") < day or (
+        screen_ny.strftime("%Y-%m-%d") == day and (screen_ny.hour, screen_ny.minute) < (16,30)
+    ):
+        raise RuntimeError("Screener has not refreshed after the selected US session: " + day)
     # Screener is refreshed after US close and must describe the current session.
     stocks = screening["stocks"]
     signals = [str(x["Ticker"]) for x in stocks if x.get("BAR_DATE") == day
