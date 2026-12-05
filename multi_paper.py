@@ -74,7 +74,7 @@ def fetch_history(tickers):
                     raw.xs(sym,axis=1,level=1) if isinstance(raw.columns,pd.MultiIndex) else raw)
                 df = df[["Open","High","Low","Close"]].apply(pd.to_numeric,errors="coerce").dropna()
                 df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-                if len(df)>=254:
+                if len(df)>=2:
                     prices[sym]=df
             except (KeyError,ValueError):
                 pass
