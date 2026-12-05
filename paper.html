@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仮想売買 | My Trading Terminal</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070e19;color:#e9f2ff;font:14px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:1160px;margin:auto;padding:26px 18px 80px}nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}
+nav a{color:#b4cde3;border:1px solid #294055;border-radius:8px;padding:8px 12px;text-decoration:none}
+nav a.active{color:#81f0d4;border-color:#287964;background:#17343a}
+h1{font-size:27px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.sub{color:#a9bcd0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0}
+.card,.section{background:#101d2c;border:1px solid #294055;border-radius:12px;padding:16px}.card small{display:block;color:#a9bcd0}.card strong{font-size:23px}
+.section{margin:16px 0}.notice{border-left:3px solid #e1b965;padding:12px 14px;background:#2b2830}
+svg{display:block;width:100%;height:280px}.tablewrap{overflow:auto;max-height:480px}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 12px;border-bottom:1px solid #294055;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{position:sticky;top:0;background:#16283c;color:#a9bcd0}.positive{color:#58d5a5}.negative{color:#fa979e}
+</style></head><body><main>
+<nav><a href="index.html">市場ダッシュボード</a><a href="screener.html">ミネルヴィニ銘柄一覧</a><a href="ma200.html">200日線上抜け</a><a href="backtest.html">バックテスト</a><a class="active" href="paper.html">デモトレード</a></nav>
+<h1>デモトレード</h1><p class="sub">米国株・200日線上抜け・仮想資金10万USD｜実口座の注文は行わない</p>
+<div id="message" class="notice" role="status">仮想ポートフォリオを読み込み中…</div>
+<div id="app" hidden><div id="metrics" class="cards"></div>
+<section class="section"><h2>仮想資産推移</h2><svg id="chart" viewBox="0 0 1000 280" preserveAspectRatio="none"></svg></section>
+<section class="section"><h2>現在の保有銘柄</h2><div class="tablewrap"><table><thead><tr><th>銘柄</th><th>株数</th><th>購入価格</th><th>直近終値</th><th>含み損益USD</th><th>損切りライン</th><th>購入日</th></tr></thead><tbody id="positions"></tbody></table></div></section>
+<section class="section"><h2>翌営業日始値で購入予定の候補</h2><p id="pending" class="sub"></p></section>
+<section class="section"><h2>最近の仮想約定</h2><div class="tablewrap"><table><thead><tr><th>日付</th><th>銘柄</th><th>売買</th><th>株数</th><th>価格</th><th>理由</th><th>確定損益USD</th></tr></thead><tbody id="events"></tbody></table></div></section></div>
+<section class="section"><h2>注意</h2><p class="sub">実取引ではなく終値確定後の日足OHLCを使用した仮想約定。ストップや翌日寄付の約定条件は簡略化され、スリッページ、約定不能や実際の取引コストは完全には再現しない。過去のバックテストとは独立した口座で、運用開始日から記録される。</p></section>
+</main><script>
+const $=s=>document.getElementById(s);
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const item=(t,x,cls)=>{let e=document.createElement(t);e.textContent=String(x);if(cls)e.className=cls;return e};
+function row(el,values,color=-1,num=0){const tr=document.createElement('tr');values.forEach((v,i)=>tr.append(item('td',v,i===color?(num<0?'negative':'positive'):'')));el.append(tr)}
+function draw(data){if(data.length<2)return;const svg=$('chart'),arr=data.map(x=>+x.equity_usd),lo=Math.min(...arr),hi=Math.max(...arr),range=hi-lo||1;
+const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+line.setAttribute('points',arr.map((v,i)=>[45+935*i/(arr.length-1),15+240*(hi-v)/range].join(',')).join(' '));
+line.setAttribute('stroke','#6dbdf0');line.setAttribute('fill','none');line.setAttribute('stroke-width','2');svg.append(line)}
+async function init(){try{
+const res=await fetch('results/paper_trading/dashboard.json?x='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw Error('初回デモトレード結果はまだありません (HTTP '+res.status+')');
+const d=await res.json();
+if(!d||!Array.isArray(d.positions)||!Array.isArray(d.equity_history))throw Error('結果形式が正しくありません');
+const start=d.equity_history[0]?.date||'--',equity=+d.equity_usd;
+for(const [k,v] of [['更新対象の米国営業日',d.last_bar_date],['記録開始',start],['仮想資産','$'+fmt(equity)],['現金','$'+fmt(d.cash_usd)],['保有銘柄数',d.positions.length],['確定売買回数',d.closed_trades]]){let c=item('div','','card');c.append(item('small',k),item('strong',v));$('metrics').append(c)}
+draw(d.equity_history);
+for(const p of d.positions){let pnl=p.shares*(p.last_close-p.entry_price)-p.shares*p.entry_price*.001;row($('positions'),[p.ticker,p.shares,fmt(p.entry_price),fmt(p.last_close),fmt(pnl),fmt(p.stop),p.entry_date],4,pnl)}
+if(!d.positions.length)row($('positions'),['保有銘柄なし','','','','','','']);
+$('pending').textContent=d.pending?.length?d.pending.map(x=>x.ticker+'（'+x.signal_date+'確定）').join('、'):'現在、買付待ちの候補はありません';
+for(const x of (d.recent_events||[]).slice().reverse()){row($('events'),[x.date,x.ticker,x.side==='BUY'?'買付':'売却',x.shares,fmt(x.price),x.reason,x.pnl_usd===undefined?'—':fmt(x.pnl_usd)],6,x.pnl_usd||0)}
+if(!(d.recent_events||[]).length)row($('events'),['まだ約定はありません','','','','','','']);
+$('message').hidden=true;$('app').hidden=false
+}catch(e){$('message').textContent=e.message+'。GitHub Actionsで初回記録が実行されると表示されます。'}}
+init();
+</script></body></html>

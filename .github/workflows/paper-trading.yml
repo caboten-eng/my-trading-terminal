@@ -1,0 +1,83 @@
+name: US MA200 Paper Trading
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - paper_trade.py
+      - test_paper_trade.py
+      - paper.html
+      - .github/workflows/paper-trading.yml
+  pull_request:
+    paths:
+      - paper_trade.py
+      - test_paper_trade.py
+      - paper.html
+      - .github/workflows/paper-trading.yml
+  workflow_dispatch:
+  schedule:
+    # Tue-Sat 13:00 JST, after 12:00 JST MA200 US screening workflow.
+    - cron: '0 4 * * 2-6'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading-us
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install yfinance pandas numpy
+      - name: Run offline regression tests
+        run: python -m unittest -v test_paper_trade.py
+      - name: Advance paper portfolio after confirmed US close
+        if: github.event_name != 'pull_request'
+        run: python paper_trade.py
+      - name: Verify portfolio accounting and output
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('results/paper_trading/state.json').read_text())
+          d=json.loads(Path('results/paper_trading/dashboard.json').read_text())
+          assert s['last_bar_date'] == d['last_bar_date']
+          assert s['history'][-1]['equity_usd'] == d['equity_usd']
+          assert s['cash_usd'] >= 0
+          assert len(s['positions']) <= 10
+          assert len(s['history']) == len({x['date'] for x in s['history']})
+          print('Paper portfolio checked:', d['last_bar_date'])
+          PY
+      - name: Publish state and dashboard safely
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp results/paper_trading/state.json /tmp/paper_state.json
+          cp results/paper_trading/dashboard.json /tmp/paper_dashboard.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p results/paper_trading
+            cp /tmp/paper_state.json results/paper_trading/state.json
+            cp /tmp/paper_dashboard.json results/paper_trading/dashboard.json
+            git add results/paper_trading/state.json results/paper_trading/dashboard.json
+            if git diff --cached --quiet; then
+              echo 'No new trading day'
+              exit 0
+            fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update paper trading portfolio'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          echo 'State publication failed; will not silently reset portfolio' >&2
+          exit 1
