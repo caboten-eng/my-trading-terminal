@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戦略比較 | My Trading Terminal</title><style>
+:root{color-scheme:dark;--bg:#070e19;--panel:#101d2c;--line:#294055;--muted:#a9bdd2;--text:#e9f2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 16px 70px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}
+nav a{color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none}
+nav a.active{color:#81f0d4;background:#17343a;border-color:#287964}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.card,.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:18px}.card small{color:var(--muted)}
+.card strong{font-size:28px;display:block;margin-top:7px}.card h2{font-size:15px}.good{color:#58d5a5}.bad{color:#fa979e}
+.panel{margin:16px 0}.notice{border-left:3px solid #e1b965;background:#252536;padding:12px 15px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.stats span:nth-child(odd){color:var(--muted)}
+svg{display:block;width:100%;height:330px}.legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{border-bottom:1px solid #294055;padding:10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow:auto}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card strong{font-size:23px}}
+</style></head><body><main>
+<nav><a href="index.html">市場ダッシュボード</a><a href="screener.html">ミネルヴィニ銘柄一覧</a><a href="ma200.html">200日線上抜け</a><a href="backtest.html">バックテスト</a><a href="paper.html">デモトレード</a><a href="compare.html" class="active">戦略比較</a></nav>
+<h1>戦略別デモトレード比較</h1>
+<p class="muted">3つの独立した仮想口座を同じ初期資金で比較。実際の売買注文は行いません。</p>
+<div id="status" class="notice" role="status">比較データを読み込み中…</div>
+<div id="app" hidden>
+<div id="cards" class="grid"></div>
+<section class="panel"><h2>仮想資産推移（初期資金100,000ドルに対する％）</h2>
+<div id="legend" class="legend"></div><svg id="chart" viewBox="0 0 1000 330" preserveAspectRatio="none" role="img" aria-label="戦略別リターン推移"></svg>
+<p class="muted">各戦略の運用開始日が異なる場合、単純な横並びの比較は不公平です。日付を実際の暦日に合わせて表示しています。</p></section>
+<section class="panel"><h2>戦略別の成績一覧</h2><div class="scroll"><table><thead><tr><th>戦略</th><th>運用開始</th><th>評価額USD</th><th>収益率</th><th>最大DD</th><th>確定売買</th><th>勝率</th><th>保有数</th><th>次回購入候補</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>比較の前提</h2><p class="muted">VCP：既存スクリーナーの SETUP_PASS が当日成立した銘柄を選定。52週高値突破：当日終値が直前252営業日の最高値（高値）を初めて上回る銘柄を選定。200日線上抜け：従来の監視条件を継続。全戦略で仮想資金100,000ドル、最大10ポジション、固定7％ストップ、40営業日の期限、片道0.1％コストを採用。実際の流動性、税、スリッページは未考慮。</p></section>
+</div></main><script>
+const $=x=>document.getElementById(x),colors=['#63b8ed','#efc36d','#6fddb2'];
+function el(tag,text,cls){let e=document.createElement(tag);e.textContent=String(text);if(cls)e.className=cls;return e}
+const money=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=x=>(Number(x)>=0?'+':'')+Number(x).toFixed(2)+'%';
+function td(tr,x,cls){tr.append(el('td',x,cls))}
+function chart(rows){const svg=$('chart'),ns='http://www.w3.org/2000/svg';
+const dates=Array.from(new Set(rows.flatMap(r=>r.history.map(p=>p.date)))).sort();
+if(dates.length<2)return;
+let byDate=new Map(dates.map((d,i)=>[d,i]));
+const all=rows.flatMap(r=>r.history.map(p=>100*(Number(p.equity_usd)/r.initial_usd-1)));
+const ymin=Math.min(-1,...all),ymax=Math.max(1,...all),span=ymax-ymin;
+for(let k=0;k<5;k++){let y=12+290*k/4,ln=document.createElementNS(ns,'line');for(const [key,val] of Object.entries({x1:65,x2:986,y1:y,y2:y,stroke:'#294055'}))ln.setAttribute(key,val);svg.append(ln);
+let t=document.createElementNS(ns,'text');t.setAttribute('fill','#a9bdd2');t.setAttribute('font-size','12');t.setAttribute('x','1');t.setAttribute('y',String(y+4));t.textContent=(ymax-span*k/4).toFixed(1)+'%';svg.append(t)}
+rows.forEach((r,j)=>{let points=r.history.map(p=>[65+920*byDate.get(p.date)/(dates.length-1),12+290*(ymax-100*(p.equity_usd/r.initial_usd-1))/span].join(',')).join(' ');
+if(r.history.length<2)return;let path=document.createElementNS(ns,'polyline');path.setAttribute('points',points);path.setAttribute('fill','none');path.setAttribute('stroke',colors[j]);path.setAttribute('stroke-width','2.7');svg.append(path)})}
+async function init(){try{const res=await fetch('results/paper_trading/comparison.json?t='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw Error('戦略比較の初回データはまだありません（HTTP '+res.status+'）');
+const d=await res.json();if(!d||!Array.isArray(d.rows)||d.rows.length!==3)throw Error('戦略データが不正です');
+for(let i=0;i<d.rows.length;i++){let s=d.rows[i],c=el('article','','card');c.append(el('h2',s.label),el('small','開始 '+s.start));
+c.append(el('strong','$'+money(s.equity_usd)));c.append(el('p',pct(s.return_pct),s.return_pct>=0?'good':'bad'));
+let g=el('div','','stats');for(const [k,v] of [['最大DD',pct(s.max_drawdown_pct)],['保有銘柄',s.positions],['確定売買',s.closed_trades],['翌営業日候補',s.pending]]){g.append(el('span',k),el('span',v))}c.append(g);$('cards').append(c);
+let leg=el('span','');let color=el('i','');color.style.background=colors[i];leg.append(color,el('span',s.label));$('legend').append(leg);
+let tr=el('tr','');for(const v of [s.label,s.start,'$'+money(s.equity_usd),pct(s.return_pct),pct(s.max_drawdown_pct),s.closed_trades,s.win_rate_pct===null?'—':pct(s.win_rate_pct),s.positions,s.pending])td(tr,v);$('rows').append(tr)}
+chart(d.rows);$('status').hidden=true;$('app').hidden=false;
+}catch(err){$('status').textContent=err.message+'。自動処理が正常終了すると結果が表示されます。'}}init();
+</script></body></html>
