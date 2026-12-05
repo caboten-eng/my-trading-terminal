@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-04",
+  "updated_at": "2026-12-05T04:46:55.401937+00:00",
+  "rows": [
+    {
+      "id": "ma200",
+      "label": "200日線上抜け",
+      "start": "2026-12-04",
+      "last_bar_date": "2026-12-04",
+      "initial_usd": 100000.0,
+      "equity_usd": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "cash_usd": 100000.0,
+      "positions": 0,
+      "pending": 2,
+      "closed_trades": 0,
+      "win_rate_pct": null,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "equity_usd": 100000.0
+        }
+      ]
+    },
+    {
+      "id": "vcp",
+      "label": "VCPセットアップ",
+      "start": "2026-12-04",
+      "last_bar_date": "2026-12-04",
+      "initial_usd": 100000.0,
+      "equity_usd": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "cash_usd": 100000.0,
+      "positions": 0,
+      "pending": 2,
+      "closed_trades": 0,
+      "win_rate_pct": null,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "equity_usd": 100000.0
+        }
+      ]
+    },
+    {
+      "id": "high52",
+      "label": "52週高値突破",
+      "start": "2026-12-04",
+      "last_bar_date": "2026-12-04",
+      "initial_usd": 100000.0,
+      "equity_usd": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "cash_usd": 100000.0,
+      "positions": 0,
+      "pending": 8,
+      "closed_trades": 0,
+      "win_rate_pct": null,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "equity_usd": 100000.0
+        }
+      ]
+    }
+  ],
+  "note": "Forward-only independent paper portfolios; different starts are not strictly comparable. No broker orders."
+}

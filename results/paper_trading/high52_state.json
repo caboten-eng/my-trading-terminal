@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "initial_usd": 100000.0,
+  "cash_usd": 100000.0,
+  "last_bar_date": "2026-12-04",
+  "positions": {},
+  "pending": [
+    {
+      "ticker": "ADP",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "GEN",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "MAS",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "OMC",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "REGN",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "WAT",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "WELL",
+      "signal_date": "2026-12-04"
+    },
+    {
+      "ticker": "YUM",
+      "signal_date": "2026-12-04"
+    }
+  ],
+  "trades": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "equity_usd": 100000.0,
+      "cash_usd": 100000.0,
+      "positions": 0
+    }
+  ],
+  "events": []
+}

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T04:10:19.809164+00:00",
+  "updated_at": "2026-12-05T04:46:27.231844+00:00",
   "last_bar_date": "2026-12-04",
   "cash_usd": 100000.0,
   "equity_usd": 100000.0,
@@ -24,5 +24,5 @@
     }
   ],
   "closed_trades": 0,
-  "note": "Paper simulation only. Daily close OHLC execution approximation."
+  "note": "Paper simulation only. Daily OHLC execution approximation."
 }
