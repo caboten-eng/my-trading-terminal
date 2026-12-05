@@ -1,6 +1,13 @@
 name: Trade Backtest (experimental)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - trade_backtest.py
+      - trade_backtest_report.py
+      - backtest.html
+      - .github/workflows/trade-backtest.yml
   pull_request:
     paths:
       - trade_backtest.py
