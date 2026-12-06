@@ -1,0 +1,43 @@
+name: US Extended Hours Scanner
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0,30 8-13,20-23 * * 1-5'
+    - cron: '0,30 0 * * 2-6'
+    - cron: '0 1 * * 2-6'
+permissions:
+  contents: write
+concurrency:
+  group: extended-hours
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas pandas_market_calendars
+      - run: python -m py_compile extended_hours.py
+      - run: python extended_hours.py
+      - name: Publish results
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          if [ ! -f results/extended_hours.json ]; then exit 0; fi
+          if [ -z "$(git status --porcelain results/extended_hours.json)" ]; then exit 0; fi
+          cp results/extended_hours.json /tmp/extended_hours.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p results
+            cp /tmp/extended_hours.json results/extended_hours.json
+            git add results/extended_hours.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update extended-hours scanner'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
