@@ -8,7 +8,8 @@ import pandas_market_calendars as mcal
 import yfinance as yf
 
 NY = "America/New_York"
-THRESHOLD = 5.0
+THRESHOLD = 3.0
+HISTORY_DAYS = 30
 
 def universe():
     # Include the original watchlist even when the daily chart scan rejected it.
@@ -52,7 +53,36 @@ def measure(frame, bounds):
     base, last = float(regular.iloc[-1]), float(extended.iloc[-1])
     if not (base > 0 and last > 0):
         return None
-    return {"reference":round(base,4),"price":round(last,4),"change_pct":round((last/base-1)*100,2),"quote_at":extended.index[-1].isoformat(),"session":kind}
+    peak = float(extended.max())
+    peak_at = extended.idxmax()
+    hits = extended[extended >= base*(1+THRESHOLD/100)]
+    return {"reference":round(base,4),"price":round(last,4),"change_pct":round((last/base-1)*100,2),
+            "peak_pct":round((peak/base-1)*100,2),"peak_at":peak_at.isoformat(),
+            "first_hit_at":hits.index[0].isoformat() if not hits.empty else None,
+            "quote_at":extended.index[-1].isoformat(),"session":kind}
+
+def merge_history(previous, rows, start):
+    """One record per ticker/session; preserve prior peaks on partial downloads."""
+    cutoff = pd.Timestamp(start)-pd.Timedelta(days=HISTORY_DAYS)
+    records = {}
+    for row in previous:
+        if pd.Timestamp(row["session_start"]) >= cutoff:
+            records[(row["session_start"],row["ticker"])] = dict(row)
+    for row in rows:
+        key = (start,row["ticker"])
+        old = records.get(key)
+        if old is None and row["peak_pct"] < THRESHOLD:
+            continue
+        current = dict(row,session_start=start)
+        if old:
+            if old["quote_at"] > current["quote_at"]:
+                current = dict(old)
+            if old["peak_pct"] > current["peak_pct"]:
+                current.update(peak_pct=old["peak_pct"],peak_at=old["peak_at"])
+            times = [x for x in (old.get("first_hit_at"),row.get("first_hit_at")) if x]
+            current["first_hit_at"] = min(times) if times else None
+        records[key] = current
+    return sorted(records.values(),key=lambda r:(r["session_start"],r["peak_pct"]),reverse=True)
 
 def main():
     now = pd.Timestamp.now(tz=NY)
@@ -76,15 +106,20 @@ def main():
                 if result is None:
                     continue
                 covered+=1
-                if result["change_pct"]>=THRESHOLD:
-                    rows.append(dict(ticker=ticker,name=names.get(ticker,""),**result))
+                rows.append(dict(ticker=ticker,name=names.get(ticker,""),**result))
             except (KeyError,ValueError,TypeError,IndexError):
                 continue
     if covered == 0:
         raise RuntimeError("No usable extended-hours quotes; previous output preserved")
-    rows.sort(key=lambda r:r["change_pct"],reverse=True)
-    out=dict(updated_at=datetime.now(timezone.utc).isoformat(),session=bounds[0],session_start=bounds[1].isoformat(),session_end=bounds[2].isoformat(),threshold=THRESHOLD,universe=len(tickers),covered=covered,rows=rows)
     path=Path("results/extended_hours.json")
+    previous=json.loads(path.read_text()) if path.exists() else {}
+    start=bounds[1].isoformat()
+    history=merge_history(previous.get("history",[]),rows,start)
+    current=[r for r in history if r["session_start"]==start]
+    fresh={r["ticker"] for r in rows}
+    current=[dict(r,quote_missing=r["ticker"] not in fresh) for r in current]
+    out=dict(updated_at=datetime.now(timezone.utc).isoformat(),session=bounds[0],session_start=start,session_end=bounds[2].isoformat(),threshold=THRESHOLD,universe=len(tickers),covered=covered,rows=current,history=history)
+    rows=current
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False))
     print("Coverage",covered,"/",len(tickers),"hits",len(rows))
