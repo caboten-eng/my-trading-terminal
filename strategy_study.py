@@ -41,9 +41,16 @@ def signals(f):
       "rsi":(rsi>30)&(rsi.shift(1)<=30)
     }
 
+def regimes(benchmark):
+    c=benchmark.Close
+    ma=c.rolling(200).mean()
+    fast=c.rolling(50).mean()
+    return pd.Series(np.select([(c>ma)&(fast>ma)&(ma>ma.shift(20)),c<ma],["bull","bear"],default="neutral"),index=c.index).where(ma.shift(20).notna(),"unknown")
+
 def observations(f, benchmark, start):
     f=f.reindex(benchmark.index)
     entry=f.Open.shift(-1)
+    regime=regimes(benchmark)
     out={}
     for key,hit in signals(f).items():
         out[key]={}
@@ -52,8 +59,13 @@ def observations(f, benchmark, start):
             ret=(f.Close.shift(-n)/entry*(.999/1.001)-1)*100
             spy=(benchmark.Close.shift(-n)/benchmark.Open.shift(-1)-1)*100
             valid=hit.fillna(False)&(f.index>=pd.Timestamp(start))&entry.gt(0)&ret.notna()&spy.notna()
-            out[key][n]=list(zip(ret[valid].tolist(),(ret-spy)[valid].tolist()))
+            out[key][n]=list(zip(ret[valid].tolist(),(ret-spy)[valid].tolist(),f.index[valid].year.tolist(),regime[valid].tolist()))
     return out
+
+def summarize(values):
+    if not values: return dict(count=0)
+    a=np.array([v[:2] for v in values],dtype=float)
+    return dict(count=len(values),mean=round(float(a[:,0].mean()),3),median=round(float(np.median(a[:,0])),3),win=round(float((a[:,0]>0).mean()*100),2),excess=round(float(a[:,1].mean()),3))
 
 def main():
     symbols=universe()
@@ -81,10 +93,15 @@ def main():
     rows=[]
     for k,label in LABELS.items():
         stats={}
+        by_year={}
+        by_regime={}
         for n,values in totals[k].items():
-            a=np.array(values)
-            stats[str(n)]=dict(count=len(values),mean=round(float(a[:,0].mean()),3),median=round(float(np.median(a[:,0])),3),win=round(float((a[:,0]>0).mean()*100),2),excess=round(float(a[:,1].mean()),3)) if len(values) else dict(count=0)
-        rows.append(dict(id=k,label=label,stats=stats))
+            stats[str(n)]=summarize(values)
+            for year in range(2015,benchmark.index[-1].year+1):
+                by_year.setdefault(str(year),{})[str(n)]=summarize([v for v in values if v[2]==year])
+            for regime in ("bull","neutral","bear"):
+                by_regime.setdefault(regime,{})[str(n)]=summarize([v for v in values if v[3]==regime])
+        rows.append(dict(id=k,label=label,stats=stats,by_year=by_year,by_regime=by_regime))
     p=Path("results/strategy_study.json")
     p.write_text(json.dumps(dict(updated_at=datetime.now(timezone.utc).isoformat(),start="2015-01-01",end=str(benchmark.index[-1].date()),covered=covered,universe=len(symbols),rows=rows),ensure_ascii=False,allow_nan=False),encoding="utf-8")
 
