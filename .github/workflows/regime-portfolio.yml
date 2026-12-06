@@ -1,0 +1,42 @@
+name: Regime Trend Portfolio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - regime_portfolio.py
+      - .github/workflows/regime-portfolio.yml
+  schedule:
+    - cron: '0 3 * * 6'
+permissions:
+  contents: write
+concurrency:
+  group: regime-portfolio
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas numpy lxml html5lib
+      - run: python -m py_compile regime_portfolio.py
+      - run: python regime_portfolio.py
+      - name: Publish results
+        run: |
+          set -euo pipefail
+          cp results/regime_portfolio.json /tmp/regime_portfolio.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/regime_portfolio.json results/regime_portfolio.json
+            git add results/regime_portfolio.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update regime portfolio results'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
