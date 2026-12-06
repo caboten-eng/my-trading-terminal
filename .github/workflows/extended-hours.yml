@@ -1,8 +1,14 @@
 name: US Extended Hours Scanner
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - extended_hours.py
+      - test_extended_hours.py
+      - .github/workflows/extended-hours.yml
   schedule:
-    - cron: '0,30 8-13,20-23 * * 1-5'
+    - cron: '0,30 8-13,17-23 * * 1-5'
     - cron: '0,30 0 * * 2-6'
     - cron: '0 1 * * 2-6'
 permissions:
@@ -20,10 +26,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install yfinance pandas pandas_market_calendars
-      - run: python -m py_compile extended_hours.py
+      - run: python -m unittest -v test_extended_hours.py
       - run: python extended_hours.py
+        if: github.event_name != 'push'
       - name: Publish results
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
         run: |
           set -euo pipefail
           if [ ! -f results/extended_hours.json ]; then exit 0; fi
