@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from extended_hours import session, measure
+from extended_hours import session, measure, merge_history
 
 def t(s):
     return pd.Timestamp(s,tz="America/New_York")
@@ -34,6 +34,18 @@ class ExtendedHoursTests(unittest.TestCase):
         b=session(t("2026-12-07 08:00"))
         frame=pd.DataFrame({"Close":[100,106]},index=[t("2026-12-04 15:45"),t("2026-12-07 07:55")])
         self.assertIsNone(measure(frame,b))
+
+    def test_peak_retained_after_reversal(self):
+        b=session(t("2026-12-07 08:02"))
+        frame=pd.DataFrame({"Close":[100,115,102]},index=[t("2026-12-04 15:55"),t("2026-12-07 07:50"),t("2026-12-07 07:55")])
+        r=measure(frame,b)
+        self.assertEqual(r["peak_pct"],15)
+        self.assertEqual(r["change_pct"],2)
+        start=b[1].isoformat()
+        rows=merge_history([], [dict(r,ticker="TEST")],start)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(len(merge_history(rows,[],start)),1)
+        self.assertEqual(len(merge_history(rows,[dict(r,ticker="TEST")],start)),1)
 
 if __name__=="__main__":
     unittest.main()
