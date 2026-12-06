@@ -1,0 +1,42 @@
+name: Screening Strategy Study
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - strategy_study.py
+      - .github/workflows/strategy-study.yml
+  schedule:
+    - cron: '0 2 * * 6'
+permissions:
+  contents: write
+concurrency:
+  group: strategy-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas numpy lxml html5lib
+      - run: python -m py_compile strategy_study.py
+      - run: python strategy_study.py
+      - name: Publish comparison
+        run: |
+          set -euo pipefail
+          cp results/strategy_study.json /tmp/strategy_study.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/strategy_study.json results/strategy_study.json
+            git add results/strategy_study.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update strategy study results'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
