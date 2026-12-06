@@ -11,6 +11,7 @@ import yfinance as yf
 from trade_backtest import universe, signal
 
 LABELS={"ma200":"200日線回復","vcp_proxy":"VCP近似セットアップ","high52":"52週高値突破","pivot_volume":"ピボット突破＋出来高","volume":"出来高急増","momentum":"モメンタム","pullback":"50日線反発","golden":"ゴールデンクロス","squeeze":"BBスクイーズ突破","gap":"ギャップアップ","rsi":"RSI反発"}
+LABELS.update({"gap3":"GAP 3%以上","gap10":"GAP 10%以上","gap_volume":"GAP 5%＋出来高3倍","gap_green":"GAP 5%＋陽線","gap_high":"GAP 5%＋20日高値突破","gap_weak":"GAP 5%＋直前下降トレンド","gap_trend":"GAP 5%＋直前上昇トレンド"})
 HORIZONS=(5,10,20,40)
 
 def signals(f):
@@ -26,6 +27,10 @@ def signals(f):
     loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean()
     rsi=100-100/(1+gain/loss.replace(0,np.nan))
     ranges=[(h.shift(i).rolling(20).max()-l.shift(i).rolling(20).min())/h.shift(i).rolling(20).max() for i in (40,20,0)]
+    gap=o/c.shift(1)-1
+    gap5=gap>=.05-1e-12
+    prior_weak=(c.shift(1)<m50.shift(1))&(m50.shift(1)<m200.shift(1))&(m50.shift(1)<m50.shift(21))
+    prior_high=h.shift(1).rolling(20).max()
     def first(x): return x & ~x.shift(1,fill_value=False)
     return {
       "ma200":signal(f)[0],
@@ -37,7 +42,14 @@ def signals(f):
       "pullback":trend&(l<=m50*1.02)&(c>m50)&(c>o)&(c.shift(1)<=m50.shift(1)*1.02),
       "golden":(m50>m200)&(m50.shift(1)<=m200.shift(1)),
       "squeeze":(width.shift(1)<=width.shift(2).rolling(120).quantile(.2))&(c>c.shift(1).rolling(20).mean()+2*c.shift(1).rolling(20).std()),
-      "gap":o/c.shift(1)>=1.05,
+      "gap":gap5,
+      "gap3":gap>=.03-1e-12,
+      "gap10":gap>=.10-1e-12,
+      "gap_volume":gap5&(vol>=3),
+      "gap_green":gap5&(c>o),
+      "gap_high":gap5&(o>prior_high),
+      "gap_weak":gap5&prior_weak,
+      "gap_trend":gap5&trend.shift(1,fill_value=False),
       "rsi":(rsi>30)&(rsi.shift(1)<=30)
     }
 
@@ -58,14 +70,14 @@ def observations(f, benchmark, start):
             # round-trip 0.1% each side
             ret=(f.Close.shift(-n)/entry*(.999/1.001)-1)*100
             spy=(benchmark.Close.shift(-n)/benchmark.Open.shift(-1)-1)*100
-            valid=hit.fillna(False)&(f.index>=pd.Timestamp(start))&entry.gt(0)&ret.notna()&spy.notna()
+            valid=hit.fillna(False)&(f.index>=pd.Timestamp(start))&entry.gt(0)&np.isfinite(ret)&np.isfinite(spy)
             out[key][n]=list(zip(ret[valid].tolist(),(ret-spy)[valid].tolist(),f.index[valid].year.tolist(),regime[valid].tolist()))
     return out
 
 def summarize(values):
     if not values: return dict(count=0)
     a=np.array([v[:2] for v in values],dtype=float)
-    return dict(count=len(values),mean=round(float(a[:,0].mean()),3),median=round(float(np.median(a[:,0])),3),win=round(float((a[:,0]>0).mean()*100),2),excess=round(float(a[:,1].mean()),3))
+    return dict(count=len(values),mean=round(float(a[:,0].mean()),3),median=round(float(np.median(a[:,0])),3),win=round(float((a[:,0]>0).mean()*100),2),excess=round(float(a[:,1].mean()),3),p10=round(float(np.quantile(a[:,0],.1)),3),p90=round(float(np.quantile(a[:,0],.9)),3))
 
 def main():
     symbols=universe()
