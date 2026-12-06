@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from extended_hours import session, measure, merge_history
+from extended_hours import session, measure, merge_history, parse_holdings
 
 def t(s):
     return pd.Timestamp(s,tz="America/New_York")
@@ -46,6 +46,14 @@ class ExtendedHoursTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(len(merge_history(rows,[],start)),1)
         self.assertEqual(len(merge_history(rows,[dict(r,ticker="TEST")],start)),1)
+
+    def test_holdings_parser(self):
+        sample = 'Fund date,2026-12-04\n\nTicker,Name,Asset Class\nBRK.B,Berkshire,Equity\nUSD,Cash,Cash\n'
+        self.assertEqual(parse_holdings(sample),{"BRK-B":"Berkshire"})
+    def test_extended_volume(self):
+        b=session(t("2026-12-07 08:02"))
+        frame=pd.DataFrame({"Close":[100,105,106,120],"Volume":[10000,100,200,300]},index=[t("2026-12-04 15:55"),t("2026-12-07 07:50"),t("2026-12-07 07:55"),t("2026-12-07 08:00")])
+        self.assertEqual(measure(frame,b)["extended_volume"],300)
 
 if __name__=="__main__":
     unittest.main()
