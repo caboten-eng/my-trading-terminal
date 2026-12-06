@@ -22,21 +22,21 @@ def universe():
     return sorted(tickers | set(names)), names
 
 def session(now):
-    cal = mcal.get_calendar("NYSE")
-    schedule = cal.schedule(start_date=(now-pd.Timedelta(days=10)).date(), end_date=now.date())
-    for i in range(len(schedule)-1, 0, -1):
-        day = schedule.index[i].date()
-        row = schedule.iloc[i]
-        op, close = row.market_open.tz_convert(NY), row.market_close.tz_convert(NY)
-        pre = pd.Timestamp(str(day)+" 04:00", tz=NY)
-        end = pd.Timestamp(str(day)+" 20:00", tz=NY)
-        if now >= close:
-            return "after", close, min(now,end), op, close
-        if now >= pre and now < op:
-            prev = schedule.iloc[i-1]
-            return "pre", pre, min(now,op), prev.market_open.tz_convert(NY), prev.market_close.tz_convert(NY)
-        if now >= op:
-            return None
+    # Only the current trading day's extended session, never an old session
+    # accidentally relabelled as current during a weekend or before 04:00.
+    now = pd.Timestamp(now).tz_convert(NY)
+    schedule = mcal.get_calendar("NYSE").schedule(
+        start_date=(now-pd.Timedelta(days=14)).date(), end_date=now.date())
+    if len(schedule)<2 or schedule.index[-1].date()!=now.date():
+        return None
+    row, prev = schedule.iloc[-1], schedule.iloc[-2]
+    op, close = row.market_open.tz_convert(NY), row.market_close.tz_convert(NY)
+    pre = pd.Timestamp(str(now.date())+" 04:00", tz=NY)
+    end = pd.Timestamp(str(now.date())+" 20:00", tz=NY)
+    if pre < now <= op:
+        return "pre", pre, now, prev.market_open.tz_convert(NY), prev.market_close.tz_convert(NY)
+    if close < now <= end+pd.Timedelta(minutes=30):
+        return "after", close, min(now,end), op, close
     return None
 
 def measure(frame, bounds):
@@ -46,7 +46,7 @@ def measure(frame, bounds):
     close = frame["Close"].dropna().sort_index()
     close.index = close.index.tz_convert(NY)
     regular = close[(close.index >= regular_start) & (close.index < regular_end)]
-    extended = close[(close.index >= start) & (close.index < end)]
+    extended = close[(close.index >= start) & (close.index + pd.Timedelta(minutes=5) <= end)]
     if regular.empty or extended.empty or regular_end-regular.index[-1] > pd.Timedelta(minutes=5):
         return None
     base, last = float(regular.iloc[-1]), float(extended.iloc[-1])
