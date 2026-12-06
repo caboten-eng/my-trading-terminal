@@ -1,0 +1,39 @@
+import unittest
+import pandas as pd
+from extended_hours import session, measure
+
+def t(s):
+    return pd.Timestamp(s,tz="America/New_York")
+
+class ExtendedHoursTests(unittest.TestCase):
+    def test_weekend(self):
+        self.assertIsNone(session(t("2026-12-06 10:00")))
+    def test_before_pre(self):
+        self.assertIsNone(session(t("2026-12-07 03:59")))
+    def test_regular(self):
+        self.assertIsNone(session(t("2026-12-07 12:00")))
+    def test_pre_previous_close(self):
+        b=session(t("2026-12-07 08:00"))
+        self.assertEqual(b[0],"pre")
+        self.assertEqual(b[4],t("2026-12-04 16:00"))
+    def test_after(self):
+        b=session(t("2026-12-07 18:00"))
+        self.assertEqual(b[0],"after")
+        self.assertEqual(b[3],t("2026-12-07 09:30"))
+    def test_short_day(self):
+        b=session(t("2026-11-27 14:00"))
+        self.assertEqual(b[1],t("2026-11-27 13:00"))
+    def test_summer(self):
+        b=session(t("2026-07-06 08:00"))
+        self.assertEqual(b[1].tz_convert("UTC").hour,8)
+    def test_gain_and_incomplete_bar(self):
+        b=session(t("2026-12-07 08:02"))
+        frame=pd.DataFrame({"Close":[100,106,120]},index=[t("2026-12-04 15:55"),t("2026-12-07 07:55"),t("2026-12-07 08:00")])
+        self.assertEqual(measure(frame,b)["change_pct"],6)
+    def test_missing_reference(self):
+        b=session(t("2026-12-07 08:00"))
+        frame=pd.DataFrame({"Close":[100,106]},index=[t("2026-12-04 15:45"),t("2026-12-07 07:55")])
+        self.assertIsNone(measure(frame,b))
+
+if __name__=="__main__":
+    unittest.main()
