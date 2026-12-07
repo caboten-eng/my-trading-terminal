@@ -36,7 +36,7 @@ def confirmed_caps(targets, days):
     delayed=raw.rolling(days,min_periods=days).max().fillna(1.)
     return delayed.to_numpy()
 
-def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None,exit_rule="time40",high=None,exit_signals=None,atr=None):
+def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None,exit_rule="time40",high=None,exit_signals=None,atr=None,initial_rule="7",risk_pct=0,prior_low=None):
     breadth = np.full(len(op),"unknown") if breadth is None else breadth
     breadth_improving = np.zeros(len(op),dtype=bool) if breadth_improving is None else breadth_improving
     delay=int(mode[-2]) if mode.endswith(("3d","5d")) else 1
@@ -86,10 +86,16 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
                 o=op[i,j]
                 if j in pos or len(pos)>=10 or not np.isfinite(o) or o<=0:continue
                 budget=min(cash,equity/10,max(0,equity*target-gross))
+                initial=entry_stop(o,initial_rule,atr[i-1,j] if atr is not None else np.nan,prior_low[i,j] if prior_low is not None else np.nan)
+                if not np.isfinite(initial) or initial<=0 or initial>=o:continue
+                initial=max(initial,stop_level(o,o,exit_rule,initial))
                 shares=int(budget/(o*(1+FEE)))
+                if risk_pct:
+                    loss=o*(1+FEE)-initial*(1-FEE)
+                    shares=min(shares,int(equity*risk_pct/100/loss))
                 if shares<=0:continue
                 cost=shares*o*(1+FEE);cash-=cost;gross+=shares*o
-                pos[j]=(shares,o,i,cost,o); peaks[j]=o; stops[j]=stop_level(o,o,exit_rule); partial[j]=None; turnover+=shares*o
+                pos[j]=(shares,o,i,cost,o); peaks[j]=o; stops[j]=initial; partial[j]=None; turnover+=shares*o
         # Intraday stops occur AFTER opening orders; proceeds not available at open.
         for j,p in list(pos.items()):
             shares,entry,day,cost,last=p
@@ -102,7 +108,7 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
             elif high is not None and np.isfinite(high[i,j]) and high[i,j]>=take:
                 px=take
             if px is not None:
-                proceeds=shares*px*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);held.append(i-day+1);turnover+=shares*px;del pos[j];peaks.pop(j); stops.pop(j); partial.pop(j)
+                proceeds=shares*px*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost+(partial[j] or 0));held.append(i-day+1);turnover+=shares*px;del pos[j];peaks.pop(j); stops.pop(j); partial.pop(j)
             elif exit_rule.startswith("partial") and partial[j] is None and shares>=2 and high is not None and np.isfinite(high[i,j]) and high[i,j]>=entry*1.20:
                 qty=shares//2; basis=cost*qty/shares
                 proceeds=qty*entry*1.20*(1-FEE)
@@ -121,15 +127,22 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
                 if partial[j] is not None:
                     stops[j]=max(stops[j],peaks[j]*(1-int(exit_rule.split("trail")[1])/100))
             else:
-                stops[j]=max(stops[j],stop_level(entry,peaks[j],exit_rule))
+                stops[j]=max(stops[j],stop_level(entry,peaks[j],exit_rule,stops[j]))
             pos[j]=(shares,entry,day,cost,last);gross+=shares*last
         eq=cash+gross;curve.append(eq);invested.append(gross/eq if eq>0 else 0)
         pending=np.flatnonzero(hits[i]) if targets[i]>0 else []
     a=np.array(curve);peak=np.maximum.accumulate(np.r_[INITIAL,a])[1:]
     return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),regime_exits=regime_exits,partial_count=partial_count,avg_hold=round(float(np.mean(held)),2) if held else None,turnover=round(turnover/INITIAL,2),win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
 
-def stop_level(entry,peak,rule):
-    level=entry*.93
+def entry_stop(entry,rule,atr,low):
+    if rule.startswith("atr"):
+        return entry-int(rule[3:])*atr
+    if rule=="low10":
+        return low
+    return entry*(1-int(rule)/100)
+
+def stop_level(entry,peak,rule,initial=None):
+    level=entry*.93 if initial is None else initial
     if rule.startswith("trail"):
         level=max(level,peak*(1-int(rule[5:])/100))
     if rule=="breakeven10" and peak>=entry*1.10:
@@ -203,6 +216,7 @@ def main():
     prev=np.vstack([np.full((1,cl.shape[1]),np.nan),cl[:-1]])
     tr=np.maximum(high-lo,np.maximum(np.abs(high-prev),np.abs(lo-prev)))
     atr=pd.DataFrame(tr).ewm(alpha=1/14,adjust=False,min_periods=14).mean().to_numpy()
+    prior_low=pd.DataFrame(lo).shift(1).rolling(10,min_periods=10).min().to_numpy()
     # All 17 regime variants retained; exit sweep limited to 3 representative modes.
     exit_cache={rule:close_exit_signals(cl,lo,rule) for rule in EXIT_RULES}
     for key in KEYS:
@@ -210,14 +224,25 @@ def main():
         for mode in MODES:
             r=simulate(op,lo,cl,h,reg,improving,mode,first,bs.to_numpy(),bi.to_numpy())
             r.update(strategy=key,label=LABELS[key],mode=mode)
-            r["exit_rule"]="time40"
+            r.update(exit_rule="time40",initial_rule="7",risk_pct=0)
             rows.append(r)
         for rule in EXIT_RULES[1:]:
             for mode in ("all","bull","breadth_trim_3d"):
                 r=simulate(op,lo,cl,h,reg,improving,mode,first,bs.to_numpy(),bi.to_numpy(),rule,high,exit_cache[rule],atr)
-                r.update(strategy=key,label=LABELS[key],mode=mode,exit_rule=rule)
+                r.update(strategy=key,label=LABELS[key],mode=mode,exit_rule=rule,initial_rule="7",risk_pct=0)
                 rows.append(r)
+        # Focused risk sweep: keep exit and market rules fixed for fair comparisons.
+        for rule in ("trail10","ma20","atr3","partial20trail10"):
+            for mode in ("bull","breadth_trim_3d"):
+                for initial_rule in ("3","5","7","10","15","atr2","atr3","low10"):
+                    for risk_pct in (0,.5,1):
+                        if initial_rule=="7" and risk_pct==0:continue
+                        r=simulate(op,lo,cl,h,reg,improving,mode,first,bs.to_numpy(),bi.to_numpy(),rule,high,exit_cache[rule],atr,initial_rule,risk_pct,prior_low)
+                        r.update(strategy=key,label=LABELS[key],mode=mode,exit_rule=rule,initial_rule=initial_rule,risk_pct=risk_pct)
+                        # Keep summary only for expanded grid; daily curves retained for baseline.
+                        r.pop("curve")
+                        rows.append(r)
     p=Path("results/regime_portfolio.json")
-    p.write_text(json.dumps(dict(updated_at=datetime.now(timezone.utc).isoformat(),dates=[str(x.date()) for x in dates[first:]],covered=len(frames),rows=rows,breadth=dict(above50=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b50.iloc[first:]],above200=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b200.iloc[first:]],newhigh=nh.iloc[first:].astype(int).tolist(),newlow=nl.iloc[first:].astype(int).tolist(),eligible=count.iloc[first:].astype(int).tolist(),state=bs.iloc[first:].tolist())),ensure_ascii=False,allow_nan=False),encoding="utf-8")
+    p.write_text(json.dumps(dict(updated_at=datetime.now(timezone.utc).isoformat(),dates=[str(x.date()) for x in dates[first:]],covered=len(frames),rows=[r for r in rows if "curve" in r],risk_rows=[r for r in rows if "curve" not in r],breadth=dict(above50=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b50.iloc[first:]],above200=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b200.iloc[first:]],newhigh=nh.iloc[first:].astype(int).tolist(),newlow=nl.iloc[first:].astype(int).tolist(),eligible=count.iloc[first:].astype(int).tolist(),state=bs.iloc[first:].tolist())),ensure_ascii=False,allow_nan=False),encoding="utf-8")
 
 if __name__=="__main__":main()
