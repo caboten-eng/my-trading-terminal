@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-07T21:16:15.270751+00:00",
+  "session": "after",
+  "session_start": "2026-12-07T16:00:00-05:00",
+  "session_end": "2026-12-07T16:15:45.432267-05:00",
+  "threshold": 3.0,
+  "universe": 521,
+  "covered": 325,
+  "rows": [],
+  "history": [],
+  "iwb_cache": {},
+  "iwb_source": "unavailable",
+  "iwb_count": 0,
+  "cap_cache": {}
+}
