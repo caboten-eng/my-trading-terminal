@@ -9,11 +9,14 @@ from trade_backtest import universe
 from strategy_study import signals, regimes, LABELS
 
 KEYS=("vcp_proxy","pivot_volume","high52","momentum","pullback","squeeze")
-MODES=("all","bull","avoid_bear","recovery","allocation","breadth_bull","breadth_recovery","breadth_allocation")
+MODES=("all","bull","avoid_bear","recovery","allocation","breadth_bull","breadth_recovery","breadth_allocation","spy_trim","breadth_trim","breadth_trim_soft")
 INITIAL=100000
 FEE=.001
 
 def exposure(mode, regime, improving, breadth="unknown", breadth_improving=False):
+    if mode=="spy_trim": return {"bull":1.,"neutral":.4,"bear":0.}.get(regime,0.)
+    if mode=="breadth_trim": return exposure("breadth_allocation",regime,improving,breadth,breadth_improving)
+    if mode=="breadth_trim_soft": return 1. if regime=="bull" and breadth=="bull" else .5 if regime!="bear" and breadth in ("bull","neutral") else .1 if breadth!="unknown" and regime!="unknown" else 0.
     if mode=="breadth_bull": return float(regime=="bull" and breadth=="bull")
     if mode=="breadth_recovery": return float((regime=="bull" and breadth=="bull") or (improving and breadth_improving))
     if mode=="breadth_allocation": return 1. if regime=="bull" and breadth=="bull" else .4 if regime!="bear" and breadth in ("bull","neutral") else 0.
@@ -26,7 +29,7 @@ def exposure(mode, regime, improving, breadth="unknown", breadth_improving=False
 def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None):
     breadth = np.full(len(op),"unknown") if breadth is None else breadth
     breadth_improving = np.zeros(len(op),dtype=bool) if breadth_improving is None else breadth_improving
-    cash=float(INITIAL); pos={}; pending=[]; curve=[]; pnl=[]; invested=[]
+    cash=float(INITIAL); pos={}; pending=[]; curve=[]; pnl=[]; invested=[]; regime_exits=0
     for i in range(first,len(op)):
         # Existing positions: opening exits before new opening orders.
         for j,p in list(pos.items()):
@@ -40,6 +43,18 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
             # Missing opens use last known close for conservative sizing.
             gross=sum(p[0]*(op[i,j] if np.isfinite(op[i,j]) else p[4]) for j,p in pos.items())
             equity=cash+gross
+            if mode in ("spy_trim","breadth_trim","breadth_trim_soft"):
+                # Sell whole positions, weakest return first, using prior close only for ranking.
+                # Opening prices determine execution and current exposure.
+                ranked=sorted(pos,key=lambda j:(pos[j][4]/pos[j][1]-1,j))
+                for j in ranked:
+                    if gross <= target*equity+1e-8: break
+                    shares,entry,day,cost,last=pos[j]
+                    o=op[i,j]
+                    if not np.isfinite(o) or o<=0: continue
+                    proceeds=shares*o*(1-FEE)
+                    cash+=proceeds; gross-=shares*o; equity-=shares*o*FEE
+                    pnl.append(proceeds-cost); del pos[j]; regime_exits+=1
             for j in pending:
                 o=op[i,j]
                 if j in pos or len(pos)>=10 or not np.isfinite(o) or o<=0:continue
@@ -62,7 +77,7 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
         eq=cash+gross;curve.append(eq);invested.append(gross/eq if eq>0 else 0)
         pending=np.flatnonzero(hits[i]) if exposure(mode,reg[i],improving[i],breadth[i],breadth_improving[i])>0 else []
     a=np.array(curve);peak=np.maximum.accumulate(np.r_[INITIAL,a])[1:]
-    return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
+    return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),regime_exits=regime_exits,win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
 
 def breadth_metrics(close, high, low, dates):
     c=pd.DataFrame(close,index=dates)
