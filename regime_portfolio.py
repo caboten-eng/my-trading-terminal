@@ -12,6 +12,7 @@ KEYS=("vcp_proxy","pivot_volume","high52","momentum","pullback","squeeze")
 MODES=("all","bull","avoid_bear","recovery","allocation","breadth_bull","breadth_recovery","breadth_allocation","spy_trim","breadth_trim","breadth_trim_soft")
 TRIM_MODES=("spy_trim","breadth_trim","breadth_trim_soft")
 MODES += tuple(f"{m}_{n}d" for m in TRIM_MODES for n in (3,5))
+EXIT_RULES=("time40","fixed15","fixed20","fixed25","fixed30","fixed50","trail5","trail8","trail10","trail15","ma10","ma20","ma50","ma20_2","ma20_3","low10","low20","breakeven10")
 INITIAL=100000
 FEE=.001
 
@@ -35,21 +36,23 @@ def confirmed_caps(targets, days):
     delayed=raw.rolling(days,min_periods=days).max().fillna(1.)
     return delayed.to_numpy()
 
-def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None):
+def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None,exit_rule="time40",high=None,exit_signals=None):
     breadth = np.full(len(op),"unknown") if breadth is None else breadth
     breadth_improving = np.zeros(len(op),dtype=bool) if breadth_improving is None else breadth_improving
     delay=int(mode[-2]) if mode.endswith(("3d","5d")) else 1
     base_mode=mode[:-3] if delay>1 else mode
     targets=np.array([exposure(base_mode,r,i,b,bi) for r,i,b,bi in zip(reg,improving,breadth,breadth_improving)])
     sell_caps=confirmed_caps(targets,delay)
-    cash=float(INITIAL); pos={}; pending=[]; curve=[]; pnl=[]; invested=[]; regime_exits=0
+    cash=float(INITIAL); pos={}; pending=[]; curve=[]; pnl=[]; invested=[]; regime_exits=0; held=[]; peaks={}; turnover=0.
     for i in range(first,len(op)):
         # Existing positions: opening exits before new opening orders.
         for j,p in list(pos.items()):
             shares,entry,day,cost,last=p
             o=op[i,j]
-            if np.isfinite(o) and (o<=entry*.93 or i-day>=40):
-                proceeds=shares*o*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);del pos[j]
+            level=stop_level(entry,peaks[j],exit_rule)
+            close_exit=exit_signals is not None and i>day and exit_signals[i-1,j]
+            if np.isfinite(o) and (o<=level or (exit_rule=="time40" and i-day>=40) or close_exit or (exit_rule.startswith("fixed") and o>=entry*(1+int(exit_rule[5:])/100))):
+                proceeds=shares*o*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);held.append(i-day+1);turnover+=shares*o;del pos[j];peaks.pop(j)
         if i>first:
             target=targets[i-1]
             # Existing positions are not forcibly sold when target falls.
@@ -67,7 +70,7 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
                     if not np.isfinite(o) or o<=0: continue
                     proceeds=shares*o*(1-FEE)
                     cash+=proceeds; gross-=shares*o; equity-=shares*o*FEE
-                    pnl.append(proceeds-cost); del pos[j]; regime_exits+=1
+                    pnl.append(proceeds-cost); held.append(i-day+1); turnover+=shares*o; del pos[j]; peaks.pop(j); regime_exits+=1
             for j in pending:
                 o=op[i,j]
                 if j in pos or len(pos)>=10 or not np.isfinite(o) or o<=0:continue
@@ -75,22 +78,50 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
                 shares=int(budget/(o*(1+FEE)))
                 if shares<=0:continue
                 cost=shares*o*(1+FEE);cash-=cost;gross+=shares*o
-                pos[j]=(shares,o,i,cost,o)
+                pos[j]=(shares,o,i,cost,o); peaks[j]=o; turnover+=shares*o
         # Intraday stops occur AFTER opening orders; proceeds not available at open.
         for j,p in list(pos.items()):
             shares,entry,day,cost,last=p
-            if np.isfinite(lo[i,j]) and lo[i,j]<=entry*.93:
-                px=min(entry*.93,op[i,j]) if np.isfinite(op[i,j]) else entry*.93
-                proceeds=shares*px*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);del pos[j]
+            level=stop_level(entry,peaks[j],exit_rule)
+            take=entry*(1+int(exit_rule[5:])/100) if exit_rule.startswith("fixed") else np.inf
+            px=None
+            # If both levels touched on one daily bar, assume stop first.
+            if np.isfinite(lo[i,j]) and lo[i,j]<=level:
+                px=min(level,op[i,j]) if np.isfinite(op[i,j]) else level
+            elif high is not None and np.isfinite(high[i,j]) and high[i,j]>=take:
+                px=take
+            if px is not None:
+                proceeds=shares*px*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);held.append(i-day+1);turnover+=shares*px;del pos[j];peaks.pop(j)
         gross=0
         for j,p in list(pos.items()):
             shares,entry,day,cost,last=p
             if np.isfinite(cl[i,j]):last=cl[i,j]
+            if high is not None and np.isfinite(high[i,j]):peaks[j]=max(peaks[j],high[i,j])
             pos[j]=(shares,entry,day,cost,last);gross+=shares*last
         eq=cash+gross;curve.append(eq);invested.append(gross/eq if eq>0 else 0)
         pending=np.flatnonzero(hits[i]) if targets[i]>0 else []
     a=np.array(curve);peak=np.maximum.accumulate(np.r_[INITIAL,a])[1:]
-    return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),regime_exits=regime_exits,win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
+    return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),regime_exits=regime_exits,avg_hold=round(float(np.mean(held)),2) if held else None,turnover=round(turnover/INITIAL,2),win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
+
+def stop_level(entry,peak,rule):
+    level=entry*.93
+    if rule.startswith("trail"):
+        level=max(level,peak*(1-int(rule[5:])/100))
+    if rule=="breakeven10" and peak>=entry*1.10:
+        level=max(level,entry)
+    return level
+
+def close_exit_signals(close,low,rule):
+    c=pd.DataFrame(close)
+    if rule.startswith("ma"):
+        parts=rule[2:].split("_")
+        n=int(parts[0]); consecutive=int(parts[1]) if len(parts)>1 else 1
+        below=c<c.rolling(n,min_periods=n).mean()
+        return (below.rolling(consecutive,min_periods=consecutive).sum()==consecutive).to_numpy()
+    if rule.startswith("low"):
+        n=int(rule[3:])
+        return (c<pd.DataFrame(low).shift(1).rolling(n,min_periods=n).min()).to_numpy()
+    return None
 
 def breadth_metrics(close, high, low, dates):
     c=pd.DataFrame(close,index=dates)
@@ -143,12 +174,21 @@ def main():
     op,lo,cl=np.stack(frames,axis=1).transpose(2,0,1)
     bs,bi,b50,b200,nh,nl,count=breadth_metrics(cl,np.stack(highs,axis=1),np.stack(lows,axis=1),dates)
     rows=[]
+    high=np.stack(highs,axis=1)
+    # All 17 regime variants retained; exit sweep limited to 3 representative modes.
+    exit_cache={rule:close_exit_signals(cl,lo,rule) for rule in EXIT_RULES}
     for key in KEYS:
         h=np.stack(hits[key],axis=1)
         for mode in MODES:
             r=simulate(op,lo,cl,h,reg,improving,mode,first,bs.to_numpy(),bi.to_numpy())
             r.update(strategy=key,label=LABELS[key],mode=mode)
+            r["exit_rule"]="time40"
             rows.append(r)
+        for rule in EXIT_RULES[1:]:
+            for mode in ("all","bull","breadth_trim_3d"):
+                r=simulate(op,lo,cl,h,reg,improving,mode,first,bs.to_numpy(),bi.to_numpy(),rule,high,exit_cache[rule])
+                r.update(strategy=key,label=LABELS[key],mode=mode,exit_rule=rule)
+                rows.append(r)
     p=Path("results/regime_portfolio.json")
     p.write_text(json.dumps(dict(updated_at=datetime.now(timezone.utc).isoformat(),dates=[str(x.date()) for x in dates[first:]],covered=len(frames),rows=rows,breadth=dict(above50=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b50.iloc[first:]],above200=[None if not np.isfinite(x) else round(float(x)*100,2) for x in b200.iloc[first:]],newhigh=nh.iloc[first:].astype(int).tolist(),newlow=nl.iloc[first:].astype(int).tolist(),eligible=count.iloc[first:].astype(int).tolist(),state=bs.iloc[first:].tolist())),ensure_ascii=False,allow_nan=False),encoding="utf-8")
 
