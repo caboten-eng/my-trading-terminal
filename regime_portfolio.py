@@ -10,6 +10,8 @@ from strategy_study import signals, regimes, LABELS
 
 KEYS=("vcp_proxy","pivot_volume","high52","momentum","pullback","squeeze")
 MODES=("all","bull","avoid_bear","recovery","allocation","breadth_bull","breadth_recovery","breadth_allocation","spy_trim","breadth_trim","breadth_trim_soft")
+TRIM_MODES=("spy_trim","breadth_trim","breadth_trim_soft")
+MODES += tuple(f"{m}_{n}d" for m in TRIM_MODES for n in (3,5))
 INITIAL=100000
 FEE=.001
 
@@ -26,9 +28,20 @@ def exposure(mode, regime, improving, breadth="unknown", breadth_improving=False
     if mode=="recovery": return float(regime=="bull" or improving)
     return {"bull":1.,"neutral":.4}.get(regime,0.)
 
+def confirmed_caps(targets, days):
+    """Lower cap only after N consecutive sessions at or below that cap.
+    Improvement raises cap immediately. All inputs are completed-close observations."""
+    raw=pd.Series(targets,dtype=float)
+    delayed=raw.rolling(days,min_periods=days).max().fillna(1.)
+    return delayed.to_numpy()
+
 def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improving=None):
     breadth = np.full(len(op),"unknown") if breadth is None else breadth
     breadth_improving = np.zeros(len(op),dtype=bool) if breadth_improving is None else breadth_improving
+    delay=int(mode[-2]) if mode.endswith(("3d","5d")) else 1
+    base_mode=mode[:-3] if delay>1 else mode
+    targets=np.array([exposure(base_mode,r,i,b,bi) for r,i,b,bi in zip(reg,improving,breadth,breadth_improving)])
+    sell_caps=confirmed_caps(targets,delay)
     cash=float(INITIAL); pos={}; pending=[]; curve=[]; pnl=[]; invested=[]; regime_exits=0
     for i in range(first,len(op)):
         # Existing positions: opening exits before new opening orders.
@@ -38,17 +51,17 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
             if np.isfinite(o) and (o<=entry*.93 or i-day>=40):
                 proceeds=shares*o*(1-FEE);cash+=proceeds;pnl.append(proceeds-cost);del pos[j]
         if i>first:
-            target=exposure(mode,reg[i-1],improving[i-1],breadth[i-1],breadth_improving[i-1])
+            target=targets[i-1]
             # Existing positions are not forcibly sold when target falls.
             # Missing opens use last known close for conservative sizing.
             gross=sum(p[0]*(op[i,j] if np.isfinite(op[i,j]) else p[4]) for j,p in pos.items())
             equity=cash+gross
-            if mode in ("spy_trim","breadth_trim","breadth_trim_soft"):
+            if base_mode in TRIM_MODES:
                 # Sell whole positions, weakest return first, using prior close only for ranking.
                 # Opening prices determine execution and current exposure.
                 ranked=sorted(pos,key=lambda j:(pos[j][4]/pos[j][1]-1,j))
                 for j in ranked:
-                    if gross <= target*equity+1e-8: break
+                    if gross <= sell_caps[i-1]*equity+1e-8: break
                     shares,entry,day,cost,last=pos[j]
                     o=op[i,j]
                     if not np.isfinite(o) or o<=0: continue
@@ -75,7 +88,7 @@ def simulate(op,lo,cl,hits,reg,improving,mode,first,breadth=None,breadth_improvi
             if np.isfinite(cl[i,j]):last=cl[i,j]
             pos[j]=(shares,entry,day,cost,last);gross+=shares*last
         eq=cash+gross;curve.append(eq);invested.append(gross/eq if eq>0 else 0)
-        pending=np.flatnonzero(hits[i]) if exposure(mode,reg[i],improving[i],breadth[i],breadth_improving[i])>0 else []
+        pending=np.flatnonzero(hits[i]) if targets[i]>0 else []
     a=np.array(curve);peak=np.maximum.accumulate(np.r_[INITIAL,a])[1:]
     return dict(equity=round(float(a[-1]),2),return_pct=round(float((a[-1]/INITIAL-1)*100),2),mdd=round(float((a/peak-1).min()*100),2),trades=len(pnl),regime_exits=regime_exits,win=round(100*sum(x>0 for x in pnl)/len(pnl),2) if pnl else None,exposure=round(float(np.mean(invested)*100),2),curve=[round(float(x),2) for x in a])
 
