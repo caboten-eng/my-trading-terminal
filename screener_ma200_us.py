@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from ma200_attempt_metadata import attempt_metadata
 
 LOOKBACK_CROSS = 20
 MAX_DISTANCE_PCT = 15.0
@@ -101,6 +102,7 @@ def detect(df):
     cross_i = crossings[-1]
     days_ago = len(close) - 1 - cross_i
     return {
+        **attempt_metadata(close),
         'BAR_DATE': str(pd.Timestamp(df.index[-1]).date()),
         'Price': round(last_close, 2),
         'MA200': round(last_ma, 2),
