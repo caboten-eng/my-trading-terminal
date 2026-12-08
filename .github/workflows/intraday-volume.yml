@@ -1,0 +1,48 @@
+name: US Intraday Volume Scanner
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - intraday_volume.py
+      - test_intraday_volume.py
+      - .github/workflows/intraday-volume.yml
+  schedule:
+    - cron: '7,22,37,52 13-20 * * 1-5'
+    - cron: '7,22 21 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: intraday-volume
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas numpy pandas_market_calendars
+      - run: python -m unittest -v test_intraday_volume.py
+      - run: python intraday_volume.py
+        if: github.event_name != 'push'
+      - name: Publish results
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          if [ ! -f results/intraday_volume.json ] || [ -z "$(git status --porcelain results/intraday_volume.json)" ]; then exit 0; fi
+          cp results/intraday_volume.json /tmp/intraday_volume.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p results
+            cp /tmp/intraday_volume.json results/intraday_volume.json
+            git add results/intraday_volume.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update intraday volume scanner'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
