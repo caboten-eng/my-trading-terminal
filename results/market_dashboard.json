@@ -1,93 +1,93 @@
 {
-  "updated_at": "2026-12-07T04:19:01.118482+00:00",
-  "price_date": "2026-12-04",
+  "updated_at": "2026-12-08T08:15:37.055807+00:00",
+  "price_date": "2026-12-07",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 520,
-  "priced_count": 519,
+  "priced_count": 520,
   "breadth": {
-    "advancing": 287,
-    "declining": 231,
-    "unchanged": 1,
-    "above_sma50": 326,
-    "above_sma50_pct": 62.8
+    "advancing": 134,
+    "declining": 382,
+    "unchanged": 4,
+    "above_sma50": 309,
+    "above_sma50_pct": 59.4
   },
   "high_low": {
-    "high_52w": 0,
+    "high_52w": 2,
     "low_52w": 0,
-    "eligible": 519
+    "eligible": 520
   },
   "sectors": [
     {
-      "ticker": "XLI",
-      "name": "資本財",
-      "week_pct": 3.07,
-      "month_pct": 0.7
-    },
-    {
-      "ticker": "XLE",
-      "name": "エネルギー",
-      "week_pct": 2.01,
-      "month_pct": -0.96
-    },
-    {
       "ticker": "XLU",
       "name": "公益",
-      "week_pct": 1.55,
-      "month_pct": 1.83
-    },
-    {
-      "ticker": "XLB",
-      "name": "素材",
-      "week_pct": 0.84,
-      "month_pct": -2.43
-    },
-    {
-      "ticker": "XLV",
-      "name": "ヘルスケア",
-      "week_pct": 0.64,
-      "month_pct": -2.26
-    },
-    {
-      "ticker": "XLC",
-      "name": "通信サービス",
-      "week_pct": 0.51,
-      "month_pct": 2.92
-    },
-    {
-      "ticker": "XLRE",
-      "name": "不動産",
-      "week_pct": 0.5,
-      "month_pct": -1.68
-    },
-    {
-      "ticker": "XLK",
-      "name": "情報技術",
-      "week_pct": 0.41,
-      "month_pct": -8.89
-    },
-    {
-      "ticker": "SMH",
-      "name": "半導体",
-      "week_pct": 0.17,
-      "month_pct": -12.59
-    },
-    {
-      "ticker": "XLY",
-      "name": "一般消費財",
-      "week_pct": -0.02,
-      "month_pct": -1.95
+      "week_pct": 1.38,
+      "month_pct": 1.99
     },
     {
       "ticker": "XLP",
       "name": "生活必需品",
-      "week_pct": -0.06,
-      "month_pct": 0.74
+      "week_pct": 1.36,
+      "month_pct": 1.32
+    },
+    {
+      "ticker": "XLRE",
+      "name": "不動産",
+      "week_pct": 1.14,
+      "month_pct": -0.25
+    },
+    {
+      "ticker": "XLV",
+      "name": "ヘルスケア",
+      "week_pct": 1.11,
+      "month_pct": 0.23
+    },
+    {
+      "ticker": "XLC",
+      "name": "通信サービス",
+      "week_pct": 0.59,
+      "month_pct": 5.34
+    },
+    {
+      "ticker": "XLE",
+      "name": "エネルギー",
+      "week_pct": 0.43,
+      "month_pct": 1.4
+    },
+    {
+      "ticker": "XLI",
+      "name": "資本財",
+      "week_pct": -0.02,
+      "month_pct": 2.73
+    },
+    {
+      "ticker": "XLB",
+      "name": "素材",
+      "week_pct": -0.23,
+      "month_pct": -1.17
     },
     {
       "ticker": "XLF",
       "name": "金融",
-      "week_pct": -1.24,
-      "month_pct": -4.65
+      "week_pct": -1.09,
+      "month_pct": -2.17
+    },
+    {
+      "ticker": "XLY",
+      "name": "一般消費財",
+      "week_pct": -2.46,
+      "month_pct": -0.26
+    },
+    {
+      "ticker": "XLK",
+      "name": "情報技術",
+      "week_pct": -2.85,
+      "month_pct": -3.17
+    },
+    {
+      "ticker": "SMH",
+      "name": "半導体",
+      "week_pct": -5.77,
+      "month_pct": -5.45
     }
   ],
   "rs_rankings": [
@@ -97,7 +97,7 @@
       "rs": 99,
       "price": 253.34,
       "trend_pass": true,
-      "high_52w_distance_pct": -5.82
+      "high_52w_distance_pct": -3.94
     },
     {
       "ticker": "PANW",
@@ -105,7 +105,7 @@
       "rs": 99,
       "price": 466.61,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
+      "high_52w_distance_pct": -2.46
     },
     {
       "ticker": "ZS",
@@ -113,7 +113,7 @@
       "rs": 98,
       "price": 296.94,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.92
+      "high_52w_distance_pct": -9.55
     },
     {
       "ticker": "OKTA",
@@ -121,7 +121,7 @@
       "rs": 98,
       "price": 228.41,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.62
+      "high_52w_distance_pct": -10.09
     },
     {
       "ticker": "CRWD",
@@ -129,7 +129,7 @@
       "rs": 97,
       "price": 267.31,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.14
+      "high_52w_distance_pct": -11.97
     },
     {
       "ticker": "FTNT",
@@ -137,7 +137,7 @@
       "rs": 97,
       "price": 178.25,
       "trend_pass": true,
-      "high_52w_distance_pct": -8.47
+      "high_52w_distance_pct": -13.54
     },
     {
       "ticker": "NET",
@@ -145,7 +145,7 @@
       "rs": 97,
       "price": 384.01,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
+      "high_52w_distance_pct": -5.65
     },
     {
       "ticker": "CRL",
@@ -153,7 +153,7 @@
       "rs": 97,
       "price": 363.49,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.35
+      "high_52w_distance_pct": -8.53
     },
     {
       "ticker": "VTRS",
@@ -161,7 +161,7 @@
       "rs": 96,
       "price": 20.46,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.25
+      "high_52w_distance_pct": -2.06
     },
     {
       "ticker": "BIIB",
@@ -169,7 +169,7 @@
       "rs": 96,
       "price": 301.54,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.18
+      "high_52w_distance_pct": -4.3
     },
     {
       "ticker": "HUM",
@@ -177,7 +177,7 @@
       "rs": 96,
       "price": 429.61,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.86
+      "high_52w_distance_pct": -7.3
     },
     {
       "ticker": "TGT",
@@ -193,7 +193,7 @@
       "rs": 94,
       "price": 157.53,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.98
+      "high_52w_distance_pct": -5.14
     },
     {
       "ticker": "TRGP",
@@ -201,7 +201,7 @@
       "rs": 94,
       "price": 312.09,
       "trend_pass": true,
-      "high_52w_distance_pct": -0.92
+      "high_52w_distance_pct": -1.78
     },
     {
       "ticker": "CBOE",
@@ -209,7 +209,7 @@
       "rs": 93,
       "price": 371.25,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.41
+      "high_52w_distance_pct": 0.0
     },
     {
       "ticker": "MSI",
@@ -217,7 +217,7 @@
       "rs": 93,
       "price": 566.97,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
+      "high_52w_distance_pct": -2.16
     },
     {
       "ticker": "HST",
@@ -225,7 +225,7 @@
       "rs": 93,
       "price": 25.8,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.19
+      "high_52w_distance_pct": -1.0
     },
     {
       "ticker": "REGN",
@@ -241,7 +241,7 @@
       "rs": 92,
       "price": 274.16,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.26
+      "high_52w_distance_pct": -3.99
     },
     {
       "ticker": "MAR",
@@ -249,7 +249,7 @@
       "rs": 92,
       "price": 423.03,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.26
+      "high_52w_distance_pct": -0.61
     }
   ],
   "market_regime": {
