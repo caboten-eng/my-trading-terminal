@@ -1,0 +1,42 @@
+name: MA200 Recovery Attempts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ma200_attempts.py
+      - .github/workflows/ma200-attempts.yml
+  schedule:
+    - cron: '0 4 * * 6'
+permissions:
+  contents: write
+concurrency:
+  group: ma200-attempts
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance pandas numpy lxml html5lib
+      - run: python -m py_compile ma200_attempts.py
+      - run: python ma200_attempts.py
+      - name: Publish comparison
+        run: |
+          set -euo pipefail
+          cp results/ma200_attempts.json /tmp/ma200_attempts.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/ma200_attempts.json results/ma200_attempts.json
+            git add results/ma200_attempts.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update MA200 attempt results'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
