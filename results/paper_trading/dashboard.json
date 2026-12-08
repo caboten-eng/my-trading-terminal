@@ -1,28 +1,90 @@
 {
-  "updated_at": "2026-12-05T04:46:27.231844+00:00",
-  "last_bar_date": "2026-12-04",
-  "cash_usd": 100000.0,
-  "equity_usd": 100000.0,
-  "positions": [],
-  "pending": [
+  "updated_at": "2026-12-08T15:23:30.683724+00:00",
+  "last_bar_date": "2026-12-07",
+  "cash_usd": 80059.7801,
+  "equity_usd": 99825.81,
+  "positions": [
     {
       "ticker": "CMS",
-      "signal_date": "2026-12-04"
+      "shares": 139,
+      "entry_price": 71.73999786376953,
+      "investment": 9981.831562767027,
+      "stop": 66.71819801330565,
+      "entry_date": "2026-12-07",
+      "days_held": 0,
+      "last_ma200": null,
+      "last_close": 71.66999816894531
     },
     {
       "ticker": "HIG",
-      "signal_date": "2026-12-04"
+      "shares": 73,
+      "entry_price": 136.27999877929688,
+      "investment": 9958.38835079956,
+      "stop": 126.74039886474608,
+      "entry_date": "2026-12-07",
+      "days_held": 0,
+      "last_ma200": null,
+      "last_close": 134.3000030517578
     }
   ],
-  "recent_events": [],
+  "pending": [
+    {
+      "ticker": "AZO",
+      "signal_date": "2026-12-07"
+    },
+    {
+      "ticker": "CHTR",
+      "signal_date": "2026-12-07"
+    },
+    {
+      "ticker": "CMCSA",
+      "signal_date": "2026-12-07"
+    },
+    {
+      "ticker": "DASH",
+      "signal_date": "2026-12-07"
+    },
+    {
+      "ticker": "FISV",
+      "signal_date": "2026-12-07"
+    },
+    {
+      "ticker": "HSY",
+      "signal_date": "2026-12-07"
+    }
+  ],
+  "recent_events": [
+    {
+      "date": "2026-12-07",
+      "ticker": "CMS",
+      "side": "BUY",
+      "price": 71.74,
+      "shares": 139,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-07",
+      "ticker": "HIG",
+      "side": "BUY",
+      "price": 136.28,
+      "shares": 73,
+      "reason": "ma200_cross"
+    }
+  ],
   "equity_history": [
     {
       "date": "2026-12-04",
       "equity_usd": 100000.0,
       "cash_usd": 100000.0,
       "positions": 0
+    },
+    {
+      "date": "2026-12-07",
+      "equity_usd": 99825.81,
+      "cash_usd": 80059.78,
+      "positions": 2
     }
   ],
   "closed_trades": 0,
-  "note": "Paper simulation only. Daily OHLC execution approximation."
+  "note": "Paper simulation only. Daily close OHLC execution approximation."
 }
