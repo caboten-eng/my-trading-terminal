@@ -1,21 +1,21 @@
 {
-  "as_of": "2026-12-07",
-  "updated_at": "2026-12-08T15:24:06.061085+00:00",
+  "as_of": "2026-12-08",
+  "updated_at": "2026-12-09T17:49:10.191635+00:00",
   "rows": [
     {
       "id": "ma200",
       "label": "200日線上抜け",
       "start": "2026-12-04",
-      "last_bar_date": "2026-12-07",
+      "last_bar_date": "2026-12-08",
       "initial_usd": 100000.0,
-      "equity_usd": 99825.81,
-      "return_pct": -0.174,
+      "equity_usd": 99964.52,
+      "return_pct": -0.035,
       "max_drawdown_pct": -0.174,
-      "cash_usd": 80059.78,
-      "positions": 2,
-      "pending": 6,
-      "closed_trades": 0,
-      "win_rate_pct": null,
+      "cash_usd": 29957.1,
+      "positions": 7,
+      "pending": 5,
+      "closed_trades": 1,
+      "win_rate_pct": 0.0,
       "history": [
         {
           "date": "2026-12-04",
@@ -24,6 +24,10 @@
         {
           "date": "2026-12-07",
           "equity_usd": 99825.81
+        },
+        {
+          "date": "2026-12-08",
+          "equity_usd": 99964.52
         }
       ]
     },
@@ -31,14 +35,14 @@
       "id": "vcp",
       "label": "VCPセットアップ",
       "start": "2026-12-04",
-      "last_bar_date": "2026-12-07",
+      "last_bar_date": "2026-12-08",
       "initial_usd": 100000.0,
-      "equity_usd": 100023.76,
-      "return_pct": 0.024,
+      "equity_usd": 100056.74,
+      "return_pct": 0.057,
       "max_drawdown_pct": 0.0,
-      "cash_usd": 80216.32,
-      "positions": 2,
-      "pending": 1,
+      "cash_usd": 70391.5,
+      "positions": 3,
+      "pending": 0,
       "closed_trades": 0,
       "win_rate_pct": null,
       "history": [
@@ -49,6 +53,10 @@
         {
           "date": "2026-12-07",
           "equity_usd": 100023.76
+        },
+        {
+          "date": "2026-12-08",
+          "equity_usd": 100056.74
         }
       ]
     },
@@ -56,14 +64,14 @@
       "id": "high52",
       "label": "52週高値突破",
       "start": "2026-12-04",
-      "last_bar_date": "2026-12-07",
+      "last_bar_date": "2026-12-08",
       "initial_usd": 100000.0,
-      "equity_usd": 98899.17,
-      "return_pct": -1.101,
+      "equity_usd": 99724.68,
+      "return_pct": -0.275,
       "max_drawdown_pct": -1.101,
-      "cash_usd": 21631.86,
-      "positions": 8,
-      "pending": 2,
+      "cash_usd": 1819.01,
+      "positions": 10,
+      "pending": 1,
       "closed_trades": 0,
       "win_rate_pct": null,
       "history": [
@@ -74,6 +82,10 @@
         {
           "date": "2026-12-07",
           "equity_usd": 98899.17
+        },
+        {
+          "date": "2026-12-08",
+          "equity_usd": 99724.68
         }
       ]
     }

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initial_usd": 100000.0,
-  "cash_usd": 21631.86,
-  "last_bar_date": "2026-12-07",
+  "cash_usd": 1819.007,
+  "last_bar_date": "2026-12-08",
   "positions": {
     "ADP": {
       "shares": 30,
@@ -10,9 +10,9 @@
       "investment": 9744.43440673828,
       "stop": 301.77569091796875,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 247.51214752197265,
-      "last_close": 320.55999755859375
+      "days_held": 1,
+      "last_ma200": 248.1145977783203,
+      "last_close": 321.7099914550781
     },
     "GEN": {
       "shares": 303,
@@ -20,9 +20,9 @@
       "investment": 9978.66916280365,
       "stop": 30.597001419067382,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 24.904636993408204,
-      "last_close": 31.549999237060547
+      "days_held": 1,
+      "last_ma200": 24.961927461624146,
+      "last_close": 32.810001373291016
     },
     "MAS": {
       "shares": 112,
@@ -30,9 +30,9 @@
       "investment": 9930.881165283203,
       "stop": 82.37940170288086,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 72.02711248397827,
-      "last_close": 85.69999694824219
+      "days_held": 1,
+      "last_ma200": 72.08897148132324,
+      "last_close": 85.23999786376953
     },
     "OMC": {
       "shares": 105,
@@ -40,9 +40,9 @@
       "investment": 9952.392706604003,
       "stop": 88.06170227050781,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 79.0384321975708,
-      "last_close": 94.44000244140625
+      "days_held": 1,
+      "last_ma200": 79.12152511596679,
+      "last_close": 94.91999816894531
     },
     "REGN": {
       "shares": 9,
@@ -50,9 +50,9 @@
       "investment": 9178.909608032225,
       "stop": 947.5397863769531,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 760.2057943725586,
-      "last_close": 1035.22998046875
+      "days_held": 1,
+      "last_ma200": 761.5874444580078,
+      "last_close": 1060.47998046875
     },
     "WAT": {
       "shares": 20,
@@ -60,9 +60,9 @@
       "investment": 9709.699999999999,
       "stop": 451.04999999999995,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 382.00275131225584,
-      "last_close": 481.6499938964844
+      "days_held": 1,
+      "last_ma200": 382.7648013305664,
+      "last_close": 480.19000244140625
     },
     "WELL": {
       "shares": 39,
@@ -70,9 +70,9 @@
       "investment": 9996.32624468994,
       "stop": 238.13579772949217,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 223.55289810180665,
-      "last_close": 254.49000549316406
+      "days_held": 1,
+      "last_ma200": 223.79192924499512,
+      "last_close": 254.39999389648438
     },
     "YUM": {
       "shares": 58,
@@ -80,19 +80,35 @@
       "investment": 9876.82667651367,
       "stop": 158.21159545898436,
       "entry_date": "2026-12-07",
+      "days_held": 1,
+      "last_ma200": 152.6184634399414,
+      "last_close": 168.5399932861328
+    },
+    "CBOE": {
+      "shares": 26,
+      "entry_price": 381.30999755859375,
+      "investment": 9923.97399645996,
+      "stop": 354.61829772949216,
+      "entry_date": "2026-12-08",
       "days_held": 0,
-      "last_ma200": 152.59610778808593,
-      "last_close": 167.25999450683594
+      "last_ma200": 302.500481338501,
+      "last_close": 388.739990234375
+    },
+    "DIS": {
+      "shares": 74,
+      "entry_price": 133.5,
+      "investment": 9888.878999999999,
+      "stop": 124.15499999999999,
+      "entry_date": "2026-12-08",
+      "days_held": 0,
+      "last_ma200": 104.94518939971924,
+      "last_close": 133.07000732421875
     }
   },
   "pending": [
     {
-      "ticker": "CBOE",
-      "signal_date": "2026-12-07"
-    },
-    {
-      "ticker": "DIS",
-      "signal_date": "2026-12-07"
+      "ticker": "NDAQ",
+      "signal_date": "2026-12-08"
     }
   ],
   "trades": [],
@@ -108,6 +124,12 @@
       "equity_usd": 98899.17,
       "cash_usd": 21631.86,
       "positions": 8
+    },
+    {
+      "date": "2026-12-08",
+      "equity_usd": 99724.68,
+      "cash_usd": 1819.01,
+      "positions": 10
     }
   ],
   "events": [
@@ -173,6 +195,22 @@
       "side": "BUY",
       "price": 170.12,
       "shares": 58,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-08",
+      "ticker": "CBOE",
+      "side": "BUY",
+      "price": 381.31,
+      "shares": 26,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-08",
+      "ticker": "DIS",
+      "side": "BUY",
+      "price": 133.5,
+      "shares": 74,
       "reason": "ma200_cross"
     }
   ]

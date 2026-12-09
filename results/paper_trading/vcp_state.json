@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initial_usd": 100000.0,
-  "cash_usd": 80216.3162,
-  "last_bar_date": "2026-12-07",
+  "cash_usd": 70391.501,
+  "last_bar_date": "2026-12-08",
   "positions": {
     "RCL": {
       "shares": 30,
@@ -10,9 +10,9 @@
       "investment": 9819.81,
       "stop": 304.10999999999996,
       "entry_date": "2026-12-07",
-      "days_held": 0,
-      "last_ma200": 285.7200037384033,
-      "last_close": 324.760009765625
+      "days_held": 1,
+      "last_ma200": 285.8808338165283,
+      "last_close": 329.8800048828125
     },
     "RVTY": {
       "shares": 64,
@@ -20,17 +20,22 @@
       "investment": 9963.873841796874,
       "stop": 144.6428988647461,
       "entry_date": "2026-12-07",
+      "days_held": 1,
+      "last_ma200": 118.09074256896973,
+      "last_close": 155.05999755859375
+    },
+    "PTC": {
+      "shares": 50,
+      "entry_price": 196.3000030517578,
+      "investment": 9824.815152740477,
+      "stop": 182.55900283813475,
+      "entry_date": "2026-12-08",
       "days_held": 0,
-      "last_ma200": 117.8001431274414,
-      "last_close": 157.25999450683594
+      "last_ma200": 152.02390045166015,
+      "last_close": 196.89999389648438
     }
   },
-  "pending": [
-    {
-      "ticker": "PTC",
-      "signal_date": "2026-12-07"
-    }
-  ],
+  "pending": [],
   "trades": [],
   "history": [
     {
@@ -44,6 +49,12 @@
       "equity_usd": 100023.76,
       "cash_usd": 80216.32,
       "positions": 2
+    },
+    {
+      "date": "2026-12-08",
+      "equity_usd": 100056.74,
+      "cash_usd": 70391.5,
+      "positions": 3
     }
   ],
   "events": [
@@ -61,6 +72,14 @@
       "side": "BUY",
       "price": 155.53,
       "shares": 64,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-08",
+      "ticker": "PTC",
+      "side": "BUY",
+      "price": 196.3,
+      "shares": 50,
       "reason": "ma200_cross"
     }
   ]
