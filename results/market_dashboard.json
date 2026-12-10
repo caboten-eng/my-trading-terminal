@@ -683,12 +683,14 @@
       ]
     }
   },
-  "updated_at": "2026-12-10T06:48:12.394523+00:00",
+  "updated_at": "2026-12-10T06:54:37.575269+00:00",
   "price_date": "2026-12-09",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
   "priced_count": 522,
   "breadth": {
+    "open_return_mean_pct": 0.496,
+    "open_return_count": 522,
     "advancing": 256,
     "declining": 265,
     "unchanged": 1,
