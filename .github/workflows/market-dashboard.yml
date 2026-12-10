@@ -2,8 +2,13 @@ name: US Market Dashboard
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - market_dashboard.py
+      - .github/workflows/market-dashboard.yml
   schedule:
-    - cron: '20 23 * * 0-4'
+    - cron: '20 23 * * 1-5'
 
 permissions:
   contents: write
