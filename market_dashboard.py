@@ -43,10 +43,10 @@ def bars_for(symbols, period='18mo'):
                     else:
                         continue
                     cols = {str(c).lower(): c for c in sub.columns}
-                    if not {'close','high','low'}.issubset(cols):
+                    if not {'open','close','high','low'}.issubset(cols):
                         continue
-                    v = sub[[cols['close'], cols['high'], cols['low']]].copy()
-                    v.columns = ['Close','High','Low']
+                    v = sub[[cols['close'], cols['high'], cols['low'], cols['open']]].copy()
+                    v.columns = ['Close','High','Low','Open']
                     v = v.apply(pd.to_numeric, errors='coerce').dropna()
                     if len(v) >= 5:
                         frames[symbol] = v
@@ -178,13 +178,22 @@ def main():
     reference=etfs.get("SPY")
     lights=market_lights(prices,reference.index[-60:]) if reference is not None else []
     dist={sym:distribution(f) for sym,f in etfs.items()}
+    open_returns=[]
+    if reference is not None and len(reference):
+        target=pd.Timestamp(reference.index[-1]).date()
+        for f in prices.values():
+            matches=f[pd.DatetimeIndex(f.index).date==target]
+            if matches.empty:continue
+            op=float(matches.Open.iloc[-1]);cl=float(matches.Close.iloc[-1])
+            if np.isfinite(op) and np.isfinite(cl) and op>0 and cl>0:
+                open_returns.append(100*(cl/op-1))
     output={
         'market_lights':lights,'distribution':dist,
         'updated_at':datetime.now(timezone.utc).isoformat(),
         'price_date':max(dates) if dates else None,
         'universe_label':'現在の米国株スクリーナー対象銘柄',
         'requested_count':len(symbols),'priced_count':len(prices),
-        'breadth':{'advancing':up,'declining':down,'unchanged':flat,
+        'breadth':{'open_return_mean_pct':round(float(np.mean(open_returns)),3) if open_returns else None,'open_return_count':len(open_returns),'advancing':up,'declining':down,'unchanged':flat,
                    'above_sma50':above50,'above_sma50_pct':round(100*above50/len(prices),1)},
         'high_low':{'high_52w':high52,'low_52w':low52,'eligible':eligible52},
         'sectors':sector_rows,
