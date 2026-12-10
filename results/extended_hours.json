@@ -1,13 +1,47 @@
 {
-  "updated_at": "2026-12-10T11:09:42.086141+00:00",
+  "updated_at": "2026-12-10T13:06:34.987224+00:00",
   "session": "pre",
   "session_start": "2026-12-10T04:00:00-05:00",
-  "session_end": "2026-12-10T06:09:20.737683-05:00",
+  "session_end": "2026-12-10T08:05:57.123702-05:00",
   "threshold": 3.0,
   "universe": 523,
-  "covered": 184,
-  "rows": [],
+  "covered": 297,
+  "rows": [
+    {
+      "ticker": "NSC",
+      "name": "Norfolk Southern",
+      "market_cap": 74256030224.0,
+      "market_cap_at": "2026-11-12",
+      "extended_volume": null,
+      "reference": 329.71,
+      "price": 348.0,
+      "change_pct": 5.55,
+      "peak_pct": 5.55,
+      "peak_at": "2026-12-10T07:20:00-05:00",
+      "first_hit_at": "2026-12-10T07:20:00-05:00",
+      "quote_at": "2026-12-10T07:20:00-05:00",
+      "session": "pre",
+      "session_start": "2026-12-10T04:00:00-05:00",
+      "quote_missing": false
+    }
+  ],
   "history": [
+    {
+      "ticker": "NSC",
+      "name": "Norfolk Southern",
+      "market_cap": 74256030224.0,
+      "market_cap_at": "2026-11-12",
+      "extended_volume": null,
+      "reference": 329.71,
+      "price": 348.0,
+      "change_pct": 5.55,
+      "peak_pct": 5.55,
+      "peak_at": "2026-12-10T07:20:00-05:00",
+      "first_hit_at": "2026-12-10T07:20:00-05:00",
+      "quote_at": "2026-12-10T07:20:00-05:00",
+      "session": "pre",
+      "session_start": "2026-12-10T04:00:00-05:00"
+    },
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing",
