@@ -62,6 +62,62 @@ def perf(series, n):
     if len(series) <= n or series.iloc[-(n+1)] <= 0: return None
     return round(100 * (float(series.iloc[-1])/float(series.iloc[-(n+1)])-1), 2)
 
+
+def market_lights(prices, dates):
+    dates=pd.DatetimeIndex(dates).normalize()
+    counts=pd.DataFrame(0,index=dates,columns=["high","low","eligible"])
+    for f in prices.values():
+        f=f.copy();f.index=pd.DatetimeIndex(f.index).normalize()
+        c=f.Close.reindex(dates.union(f.index).sort_values())
+        hi=c.rolling(252).max();lo=c.rolling(252).min()
+        valid=hi.notna()&lo.notna()&(lo>0)
+        for name,mask in [("high",valid&(c>=hi*.95)),("low",valid&(c<=lo*1.05)),("eligible",valid)]:
+            counts[name]+=mask.reindex(dates,fill_value=False).astype(int)
+    return [dict(date=str(d.date()),**{k:int(v) for k,v in r.items()}) for d,r in counts.iterrows()]
+
+def distribution(f):
+    f=f[["Close","Low","Volume"]].dropna().sort_index()
+    f=f[(f.Close>0)&(f.Low>0)&(f.Volume>0)]
+    if len(f)<60:return None
+    active=[];history=[];anchor=None;ftd=None;prior_count=None;invalidated=None
+    # Rally attempt begins on first up-close after a new 20-session low;
+    # a break of that low invalidates the rally and any previous FTD.
+    for i in range(1,len(f)):
+        c=float(f.Close.iloc[i]);p=float(f.Close.iloc[i-1]);low=float(f.Low.iloc[i])
+        higher=f.Volume.iloc[i]>f.Volume.iloc[i-1]
+        ret=c/p-1
+        active=[j for j in active if i-j<25 and c<float(f.Close.iloc[j])*1.05]
+        if anchor is not None and low<anchor[1]:
+            if ftd is not None and invalidated is None:invalidated=i
+            anchor=None
+        if anchor is None and i>=20:
+            recent=f.Low.iloc[i-20:i+1]
+            # Most recent lowest low within the lookback; rally starts on up-close.
+            j=i-20+int(np.argmin(recent.to_numpy()))
+            if ret>0 and i-j<=3:anchor=(i,float(recent.min()))
+        is_ftd=anchor is not None and i-anchor[0]>=3 and i-anchor[0]<=20 and ret>=.0125 and higher and (ftd is None or invalidated is not None)
+        is_dist=ret<=-.002 and higher
+        if is_ftd:
+            prior_count=len(active);active=[];ftd=i;invalidated=None
+        if is_dist:active.append(i)
+        history.append(dict(i=i,date=str(f.index[i].date()),kind="ftd" if is_ftd else "dist" if is_dist else "none",change=round(ret*100,2)))
+    for r in history:r["active"]=r["i"] in active;r.pop("i")
+    return dict(date=str(f.index[-1].date()),count=len(active),ftd_date=str(f.index[ftd].date()) if ftd is not None else None,
+                ftd_age=len(f)-1-ftd if ftd is not None else None,prior_count=prior_count,
+                invalidated_date=str(f.index[invalidated].date()) if invalidated is not None else None,
+                days=history[-25:])
+
+def completed_etfs():
+    result={}
+    for symbol in ("QQQ","SPY"):
+        f=yf.download(symbol,period="2y",auto_adjust=True,progress=False,threads=False,timeout=30)
+        if isinstance(f.columns,pd.MultiIndex):f.columns=f.columns.get_level_values(0)
+        now=pd.Timestamp.now(tz="America/New_York")
+        if now.hour<16 or (now.hour==16 and now.minute<30):
+            f=f[f.index.date<now.date()]
+        if not f.empty:result[symbol]=f
+    return result
+
 def main():
     if not SCREEN.exists():
         raise SystemExit('Run US Stock Screener first: results/screening.json is missing')
@@ -118,7 +174,12 @@ def main():
                         'rs':round(float(s['RS'])), 'price':s.get('Price'),
                         'trend_pass':True,
                         'high_52w_distance_pct':high_distance})
+    etfs=completed_etfs()
+    reference=etfs.get("SPY")
+    lights=market_lights(prices,reference.index[-60:]) if reference is not None else []
+    dist={sym:distribution(f) for sym,f in etfs.items()}
     output={
+        'market_lights':lights,'distribution':dist,
         'updated_at':datetime.now(timezone.utc).isoformat(),
         'price_date':max(dates) if dates else None,
         'universe_label':'現在の米国株スクリーナー対象銘柄',
