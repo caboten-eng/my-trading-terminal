@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-10T19:29:49.409286+00:00",
-  "last_bar_date": "2026-12-09",
-  "cash_usd": 301.7725,
-  "equity_usd": 99008.61,
+  "updated_at": "2026-12-11T20:43:13.045246+00:00",
+  "last_bar_date": "2026-12-10",
+  "cash_usd": 7930.4388,
+  "equity_usd": 95158.77,
   "positions": [
     {
       "ticker": "APP",
@@ -11,9 +11,9 @@
       "investment": 9644.424951293944,
       "stop": 407.28885681152343,
       "entry_date": "2026-12-09",
-      "days_held": 0,
-      "last_ma200": null,
-      "last_close": 437.0
+      "days_held": 1,
+      "last_ma200": 404.1398006439209,
+      "last_close": 438.3699951171875
     },
     {
       "ticker": "BX",
@@ -22,9 +22,9 @@
       "investment": 9888.418640197753,
       "stop": 112.0371011352539,
       "entry_date": "2026-12-09",
-      "days_held": 0,
-      "last_ma200": null,
-      "last_close": 118.93000030517578
+      "days_held": 1,
+      "last_ma200": 119.71996147155761,
+      "last_close": 112.44000244140625
     },
     {
       "ticker": "CBRE",
@@ -33,9 +33,9 @@
       "investment": 9920.800629730224,
       "stop": 129.81869659423828,
       "entry_date": "2026-12-09",
-      "days_held": 0,
-      "last_ma200": null,
-      "last_close": 140.47000122070312
+      "days_held": 1,
+      "last_ma200": 138.11445079803468,
+      "last_close": 132.66000366210938
     },
     {
       "ticker": "CHTR",
@@ -44,9 +44,9 @@
       "investment": 9885.885973953245,
       "stop": 155.67269943237304,
       "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 154.72205028533935,
-      "last_close": 182.07000732421875
+      "days_held": 2,
+      "last_ma200": 154.46610027313233,
+      "last_close": 174.55999755859375
     },
     {
       "ticker": "CMCSA",
@@ -55,82 +55,59 @@
       "investment": 9988.368593679426,
       "stop": 24.356700496673582,
       "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 24.877659769058226,
-      "last_close": 27.170000076293945
+      "days_held": 2,
+      "last_ma200": 24.861222867965697,
+      "last_close": 26.280000686645508
     },
     {
-      "ticker": "CSGP",
-      "shares": 286,
-      "entry_price": 34.900001525878906,
-      "investment": 9991.381836837767,
-      "stop": 32.45700141906738,
-      "entry_date": "2026-12-09",
+      "ticker": "DHI",
+      "shares": 68,
+      "entry_price": 145.66000366210938,
+      "investment": 9914.785129272459,
+      "stop": 135.46380340576172,
+      "entry_date": "2026-12-10",
       "days_held": 0,
       "last_ma200": null,
-      "last_close": 33.68000030517578
+      "last_close": 143.22999572753906
     },
     {
-      "ticker": "DASH",
-      "shares": 56,
-      "entry_price": 175.5,
-      "investment": 9837.828,
-      "stop": 163.21499999999997,
-      "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 180.34975028991698,
-      "last_close": 172.5050048828125
+      "ticker": "DOV",
+      "shares": 48,
+      "entry_price": 205.07000732421875,
+      "investment": 9853.203711914062,
+      "stop": 190.7151068115234,
+      "entry_date": "2026-12-10",
+      "days_held": 0,
+      "last_ma200": null,
+      "last_close": 195.6300048828125
     },
     {
-      "ticker": "FISV",
-      "shares": 183,
-      "entry_price": 54.529998779296875,
-      "investment": 9988.968766387938,
-      "stop": 50.71289886474609,
-      "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 54.19680013656616,
-      "last_close": 51.58000183105469
+      "ticker": "PHM",
+      "shares": 79,
+      "entry_price": 126.0,
+      "investment": 9963.954,
+      "stop": 117.17999999999999,
+      "entry_date": "2026-12-10",
+      "days_held": 0,
+      "last_ma200": null,
+      "last_close": 123.69000244140625
     },
     {
-      "ticker": "HIG",
-      "shares": 73,
-      "entry_price": 136.27999877929688,
-      "investment": 9958.38835079956,
-      "stop": 126.74039886474608,
-      "entry_date": "2026-12-07",
-      "days_held": 2,
-      "last_ma200": 134.09329082489015,
-      "last_close": 133.3699951171875
-    },
-    {
-      "ticker": "HSY",
-      "shares": 55,
-      "entry_price": 180.2100067138672,
-      "investment": 9921.461919631956,
-      "stop": 167.59530624389646,
-      "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 181.60065338134766,
-      "last_close": 178.27999877929688
+      "ticker": "SNPS",
+      "shares": 22,
+      "entry_price": 454.0,
+      "investment": 9997.988,
+      "stop": 422.21999999999997,
+      "entry_date": "2026-12-10",
+      "days_held": 0,
+      "last_ma200": null,
+      "last_close": 442.3699951171875
     }
   ],
   "pending": [
     {
-      "ticker": "DHI",
-      "signal_date": "2026-12-09"
-    },
-    {
-      "ticker": "DOV",
-      "signal_date": "2026-12-09"
-    },
-    {
-      "ticker": "PHM",
-      "signal_date": "2026-12-09"
-    },
-    {
-      "ticker": "SNPS",
-      "signal_date": "2026-12-09"
+      "ticker": "CPRT",
+      "signal_date": "2026-12-10"
     }
   ],
   "recent_events": [
@@ -249,6 +226,88 @@
       "price": 34.9,
       "shares": 286,
       "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "CSGP",
+      "side": "SELL",
+      "price": 32.457,
+      "shares": 286,
+      "reason": "stop",
+      "pnl_usd": -717.96,
+      "entry_date": "2026-12-09"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "DASH",
+      "side": "SELL",
+      "price": 168.57,
+      "shares": 56,
+      "reason": "below_ma200",
+      "pnl_usd": -407.35,
+      "entry_date": "2026-12-08"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "FISV",
+      "side": "SELL",
+      "price": 51.13,
+      "shares": 183,
+      "reason": "below_ma200",
+      "pnl_usd": -641.54,
+      "entry_date": "2026-12-08"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "HIG",
+      "side": "SELL",
+      "price": 131.58,
+      "shares": 73,
+      "reason": "below_ma200",
+      "pnl_usd": -362.65,
+      "entry_date": "2026-12-07"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "HSY",
+      "side": "SELL",
+      "price": 176.75,
+      "shares": 55,
+      "reason": "below_ma200",
+      "pnl_usd": -209.93,
+      "entry_date": "2026-12-08"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "DHI",
+      "side": "BUY",
+      "price": 145.66,
+      "shares": 68,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "DOV",
+      "side": "BUY",
+      "price": 205.07,
+      "shares": 48,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "PHM",
+      "side": "BUY",
+      "price": 126.0,
+      "shares": 79,
+      "reason": "ma200_cross"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "SNPS",
+      "side": "BUY",
+      "price": 454.0,
+      "shares": 22,
+      "reason": "ma200_cross"
     }
   ],
   "equity_history": [
@@ -275,8 +334,14 @@
       "equity_usd": 99008.61,
       "cash_usd": 301.77,
       "positions": 10
+    },
+    {
+      "date": "2026-12-10",
+      "equity_usd": 95158.77,
+      "cash_usd": 7930.44,
+      "positions": 9
     }
   ],
-  "closed_trades": 2,
+  "closed_trades": 7,
   "note": "Paper simulation only. Daily close OHLC execution approximation."
 }

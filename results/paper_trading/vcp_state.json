@@ -2,7 +2,7 @@
   "version": 1,
   "initial_usd": 100000.0,
   "cash_usd": 70391.501,
-  "last_bar_date": "2026-12-09",
+  "last_bar_date": "2026-12-10",
   "positions": {
     "RCL": {
       "shares": 30,
@@ -10,9 +10,9 @@
       "investment": 9819.81,
       "stop": 304.10999999999996,
       "entry_date": "2026-12-07",
-      "days_held": 2,
-      "last_ma200": 286.0057386016846,
-      "last_close": 336.3299865722656
+      "days_held": 3,
+      "last_ma200": 286.0985619354248,
+      "last_close": 326.4700012207031
     },
     "RVTY": {
       "shares": 64,
@@ -20,9 +20,9 @@
       "investment": 9963.873841796874,
       "stop": 144.6428988647461,
       "entry_date": "2026-12-07",
-      "days_held": 2,
-      "last_ma200": 118.36124656677246,
-      "last_close": 151.5399932861328
+      "days_held": 3,
+      "last_ma200": 118.6119002532959,
+      "last_close": 147.52000427246094
     },
     "PTC": {
       "shares": 50,
@@ -30,9 +30,9 @@
       "investment": 9824.815152740477,
       "stop": 182.55900283813475,
       "entry_date": "2026-12-08",
-      "days_held": 1,
-      "last_ma200": 152.24030044555664,
-      "last_close": 196.85000610351562
+      "days_held": 2,
+      "last_ma200": 152.45065040588378,
+      "last_close": 196.17999267578125
     }
   },
   "pending": [],
@@ -59,6 +59,12 @@
     {
       "date": "2026-12-09",
       "equity_usd": 100022.46,
+      "cash_usd": 70391.5,
+      "positions": 3
+    },
+    {
+      "date": "2026-12-10",
+      "equity_usd": 99435.88,
       "cash_usd": 70391.5,
       "positions": 3
     }
