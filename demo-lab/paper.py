@@ -8,6 +8,25 @@ BOOK_JPY=5_000_000
 COST=.001 # combined model cost per side, not an actual brokerage fee
 SLOTS=5
 RULES=('trend200','absorption')
+# Official JPX/NYSE calendar, verified for the initial paper period. See README.
+CALENDAR_THROUGH='2026-12-31'
+HOLIDAYS={'JP':{'2026-12-31'},'US':{'2026-12-25'}}
+EARLY_CLOSES={'US':{'2026-12-24':dt.time(13,30)}} # published close + verification buffer
+def official_sessions(m,first,last):
+ if last>CALENDAR_THROUGH:raise ValueError(f'{last}: refresh official exchange calendar')
+ d=dt.date.fromisoformat(first);end=dt.date.fromisoformat(last)
+ while d<=end:
+  k=d.isoformat()
+  if d.weekday()<5 and k not in HOLIDAYS[m]:yield k
+  d+=dt.timedelta(days=1)
+def verified_todo(m,last,target,bm):
+ first=(dt.date.fromisoformat(last)+dt.timedelta(days=1)).isoformat() if last else START
+ expected=list(official_sessions(m,first,target))
+ extras=sorted(set(d for d in bm if first<=d<=target)-set(expected))
+ if extras:raise ValueError(f'{extras[0]} unexpected benchmark session')
+ for d in expected:
+  if not price(bm.get(d),4):raise ValueError(f'{d} official session missing benchmark close; market paused')
+ return expected
 def read(path): return json.loads(path.read_text())
 def bars(cache,s):
  p=cache/f'{s}.json'
@@ -18,7 +37,12 @@ def bars(cache,s):
 def price(r,col):
  return r is not None and isinstance(r[col],(float,int)) and math.isfinite(r[col]) and r[col]>0
 def valid(r):return r is not None and all(price(r,i) for i in range(1,6)) and r[3]<=min(r[1],r[4]) and max(r[1],r[4])<=r[2]
-def tradable(r):return valid(r) and r[2]>r[3] # reject zero-volume and locked/single-price bars conservatively
+def tradable(r):return valid(r) and r[2]>r[3] # conservative proxy for fifth-close exits only
+def buy_order(symbol,date,ref,lot,budget):
+ q=math.floor(budget/(ref*(1+COST)*lot))*lot
+ if q:
+  return dict(symbol=symbol,side='BUY',signal_date=date,qty=q,budget=budget,
+              max_open=budget/(q*(1+COST)))
 def seed(m,rule):
  c=BOOK_JPY if m=='JP' else BOOK_JPY/FX0
  return dict(market=m,strategy=rule,currency='JPY' if m=='JP' else 'USD',initial_cash=c,initial_jpy=BOOK_JPY,
@@ -29,15 +53,14 @@ def sell(b,s,date,px,why):
  x=b['positions'].pop(s);fee=x['qty']*px*COST
  b['cash']+=x['qty']*px-fee
  b['trades'].append(dict(date=date,symbol=s,side='SELL',qty=x['qty'],price=px,fee=fee,reason=why))
-def buy(b,s,date,r,lot,budget):
- px=r[1]
- q=math.floor(budget/(px*(1+COST)*lot))*lot
- if not q: return 0.0
+def buy(b,s,date,r,p):
+ if not price(r,1) or r[1]>p['max_open']:return False
+ px=r[1];q=p['qty']
  fee=q*px*COST
  b['positions'][s]=dict(qty=q,price=r[4],entry=px,entry_date=date,days=0)
- b['trades'].append(dict(date=date,symbol=s,side='BUY',qty=q,price=px,fee=fee,reason='next_open'))
+ b['trades'].append(dict(date=date,symbol=s,side='BUY',qty=q,price=px,fee=fee,reason='daily_open_proxy'))
  spend=q*px+fee;b['cash']-=spend
- return spend
+ return True
 def m200(hist):
  if len(hist)<200:return None
  return st.mean(x[4] for x in hist[-200:])
@@ -87,7 +110,6 @@ def step(b,date,dates,bm,allbars,events,lots,fx,anchor):
  if fx is None:raise ValueError(f'{date} FX reference unavailable')
  for s in needed:
   if any(e['session']==date and e['kind']=='splits' for e in events[s]):raise ValueError(f'{date} split on held/pending {s}; reconcile before advance')
- pre_cash=b['cash']
  # Dividends accrued on ex-date to prior-close holders; no reuse on same morning.
  for s,x in b['positions'].items():
   for e in events[s]:
@@ -97,16 +119,14 @@ def step(b,date,dates,bm,allbars,events,lots,fx,anchor):
  for p in b['pending']:
   s=p['symbol'];r=allbars[s].get(date)
   if p['side']!='SELL' or s not in b['positions']:continue
-  if tradable(r):sell(b,s,date,r[1],'trend_exit_next_open')
+  if price(r,1):sell(b,s,date,r[1],'trend_exit_open_proxy')
   else:track(b,s,date,'sell deferred: no tradable print')
  for p in b['pending']:
   s=p['symbol'];r=allbars[s].get(date)
   if p['side']!='BUY' or s in b['positions']:continue
-  if len(b['positions'])>=SLOTS or not tradable(r):
-   track(b,s,date,'buy expired: slots or no tradable print');continue
-  spend=buy(b,s,date,r,lots[s],min(pre_cash,b['nav']/SLOTS))
-  pre_cash-=spend
-  if spend==0:track(b,s,date,'buy expired: minimum lot or opening cash')
+  if len(b['positions'])>=SLOTS or 'qty' not in p or 'max_open' not in p:
+   raise ValueError(f'{date} invalid frozen order for {s}')
+  if not buy(b,s,date,r,p):track(b,s,date,'buy expired: opening price absent or above pre-set cap')
  for s,x in list(b['positions'].items()):
   r=allbars[s][date];x['price']=r[4];x['days']+=1
   if b['strategy']=='absorption' and x['days']>=5:
@@ -117,7 +137,7 @@ def step(b,date,dates,bm,allbars,events,lots,fx,anchor):
  b['nav_jpy']=b['nav']*fx
  b['last_session']=date;b['status']='active'
  b['curve'].append(dict(date=date,nav=b['nav'],nav_jpy=b['nav_jpy'],benchmark=100*bm[date][4]/anchor))
- p=[]
+ p=[]; ranked=[]
  def order(s,side):return dict(symbol=s,side=side,signal_date=date)
  if b['strategy']=='trend200':
   for s,x in sorted(b['positions'].items()):
@@ -128,13 +148,20 @@ def step(b,date,dates,bm,allbars,events,lots,fx,anchor):
    if s in b['positions']:continue
    dist=recovery200(z)
    if dist is not None:cand.append((dist,s))
-  p.extend(order(s,'BUY') for _,s in sorted(cand))
+  ranked=[s for _,s in sorted(cand)]
  elif i>0 and bm[date][4]/bm[dates[i-1]][4]-1<=-.01:
   cand=[]
   for s,z in h.items():
    a=impulse(z)
    if a and s not in b['positions']:cand.append((-a[0],-a[1],s))
-  p.extend(order(s,'BUY') for _,_,s in sorted(cand))
+  ranked=[s for _,_,s in sorted(cand)]
+ # Reserve prior-close cash and slots; nothing freed by a next-open sale is assumed.
+ available=b['cash'];slots=SLOTS-len(b['positions'])
+ for s in ranked:
+  if slots<=0 or available<=0:break
+  o=buy_order(s,date,h[s][-1][4],lots[s],min(available,b['nav']/SLOTS))
+  if o:
+   p.append(o);available-=o['budget'];slots-=1
  b['pending']=p
  b['weeks']=week_summary(b)
  return len(h)
@@ -147,18 +174,18 @@ def run(state,cache,u,targets):
   subset=[b for b in state['books'] if b['market']==m]
   row=coverage[m]=dict(requested=len(info['symbols']),eligible=sum(valid(bars(cache,s).get(target)) for s in info['symbols']),session=target)
   local=cdt.astimezone(ZoneInfo('Asia/Tokyo' if m=='JP' else 'America/New_York'))
-  cutoff=dt.time(16,0) if m=='JP' else dt.time(16,30)
+  cutoff=EARLY_CLOSES.get(m,{}).get(target,dt.time(16,0) if m=='JP' else dt.time(16,30))
   if target>local.date().isoformat() or (target==local.date().isoformat() and local.time()<cutoff):
    row['error']='session not known completed';continue
-  if not price(bm.get(target),4) or not price(bm.get(ANCHOR),4):
-   row['error']='benchmark date unavailable';continue
+  if not price(bm.get(ANCHOR),4):
+   row['error']='benchmark anchor unavailable';continue
   ab={s:bars(cache,s) for s in info['symbols']}
   ev={s:read(cache/f'{s}.events') if (cache/f'{s}.events').exists() else [] for s in ab}
   fxbook=bars(cache,'JPY=X') if m=='US' else {}
   snapshot=copy.deepcopy(subset)
   try:
    for i,b in enumerate(snapshot):
-    todo=[d for d in dates if max(START,b['last_session'] or '')<=d<=target and d!=b['last_session']]
+    todo=verified_todo(m,b['last_session'],target,bm)
     for d in todo:
      ix=dates.index(d);pr=bm[dates[ix-1]][4]
      if not .55 <= bm[d][4]/pr <= 1.8:raise ValueError(f'{d} benchmark price scale discontinuity')

@@ -1,5 +1,5 @@
 import datetime as dt,math,unittest
-from paper import seed,step,impulse,recovery200,COST,tradable,START
+from paper import seed,step,impulse,recovery200,COST,tradable,START,buy_order,buy,verified_todo
 def mk():
  start=dt.date(2025,1,1)
  ds=[(start+dt.timedelta(days=x)).isoformat() for x in range(400)]
@@ -17,7 +17,7 @@ class Lab(unittest.TestCase):
   ds,d,make=mk(); bm=make(100); bars={s:make(100) for s in ['A','B']}
   b=seed('JP','trend200');b['cash']=100;b['nav']=500_000
   b['positions']={'A':dict(qty=10000,price=100,entry=100,entry_date=ds[-3],days=2)}
-  b['pending']=[dict(symbol='A',side='SELL',signal_date=ds[-2]),dict(symbol='B',side='BUY',signal_date=ds[-2])]
+  b['pending']=[dict(symbol='A',side='SELL',signal_date=ds[-2])]
   step(b,d,ds,bm,bars,{'A':[],'B':[]},{'A':100,'B':100},1,100)
   self.assertEqual([(x['side'],x['symbol'],x['price']) for x in b['trades']],[('SELL','A',100)])
   self.assertFalse(b['positions'])
@@ -25,7 +25,7 @@ class Lab(unittest.TestCase):
  def test_trade_tranches(self):
   ds,d,make=mk();bars={'A':make(100)}
   b=seed('JP','absorption')
-  b['pending']=[dict(symbol='A',side='BUY',signal_date=ds[-2])]
+  b['pending']=[buy_order('A',ds[-2],100,100,1_000_000)]
   step(b,d,ds,make(100),bars,{'A':[]},{'A':100},1,100)
   self.assertEqual(b['trades'][0]['qty']%100,0)
   self.assertEqual(b['positions']['A']['days'],1)
@@ -35,6 +35,24 @@ class Lab(unittest.TestCase):
  def test_locked_and_missing(self):
   self.assertFalse(tradable(['2026-12-14',100,100,100,100,2000]))
   self.assertFalse(tradable(None))
+ def test_presized_open_and_cap(self):
+  b=seed('JP','trend200')
+  o=buy_order('A','2026-12-14',2000,100,1_000_000)
+  self.assertEqual(o['qty'],400)
+  self.assertFalse(buy(b,'A',START,[START,2500,2600,2300,2350,100],o))
+  self.assertEqual(b['trades'],[])
+  for high,low in [(1900,1700),(1800,1800)]:
+   b=seed('JP','trend200')
+   self.assertTrue(buy(b,'A',START,[START,1800,high,low,1800,2000],o))
+   self.assertEqual((b['trades'][0]['qty'],b['trades'][0]['price']),(400,1800))
+ def test_missing_session_halts_pending_order(self):
+  target='2026-12-16'
+  def row(d):return [d,100,101,99,100,20]
+  with self.assertRaisesRegex(ValueError,'2026-12-15 official session missing'):
+   verified_todo('JP',START,target,{target:row(target)})
+  self.assertEqual(verified_todo('US','2026-12-24','2026-12-28',{'2026-12-28':row('2026-12-28')}),['2026-12-28'])
+  with self.assertRaisesRegex(ValueError,'refresh official'):
+   verified_todo('JP','2026-12-30','2027-01-01',{})
  def test_fixed_rules(self):
   ds,d,make=mk(); h=list(make(100).values())[-22:]
   h[-1]=[d,98.8,99.9,98.5,99.8,150]
