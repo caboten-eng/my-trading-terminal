@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日米株 デモトレード研究室</title>
+<style>
+:root{color-scheme:dark;--bg:#101917;--panel:#172421;--line:#344640;--ink:#f2f4eb;--muted:#abbab1;--accent:#e8df96;--green:#9ce6bd;--blue:#aebdff;--red:#ffb6ae}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 56px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,44px);line-height:1.16;letter-spacing:.015em;margin:8px 0 12px}h2{font-size:19px;margin:0 0 12px}a{color:var(--blue)}.eyebrow{font:700 12px system-ui;letter-spacing:.15em;color:var(--accent)}.intro,.muted{color:var(--muted)}.intro{max-width:68ch}.status{margin:20px 0 0;color:var(--accent)}.filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0}.filters label{display:grid;gap:4px;color:var(--muted);font-size:13px}.filters select,.filters button{background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;padding:7px 12px;border-radius:7px;min-height:43px}.filters button{cursor:pointer}select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.section{margin-top:14px}.card .amount{font-size:25px;font-weight:700;line-height:1.2;margin:8px 0;font-variant-numeric:tabular-nums}.card .muted{font-size:13px}.statusText{display:inline-block;color:var(--accent);font-size:12px;margin-top:6px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:8px}th,td{border-bottom:1px solid var(--line);padding:8px 10px}th{font-size:13px;color:var(--muted);font-weight:600}td{font-size:14px}.positive{color:var(--green)}.negative{color:var(--red)}.chart{width:100%;min-height:110px}.chart svg{display:block;width:100%;height:auto}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 4px;font-size:13px}.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 0;background:var(--c)}.research-list{padding-left:1.35em;margin:0}.research-list li+li{margin-top:8px}.error{color:var(--red)}footer{margin-top:18px;font-size:13px;color:var(--muted)}@media(max-width:540px){main{padding:22px 12px 42px}.card,.section{padding:13px}.filters{gap:8px}.filters select{max-width:100%}th,td{padding:7px}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">MY TRADING TERMINAL / PAPER RESEARCH</div><h1>日米株 デモトレード研究室</h1><p class="intro">日本株・米国株それぞれ仮想1,000万円相当から検証。2つの戦略に半分ずつ配分し、既存のデモ口座とは分けて記録します。実資金は使いません。</p></header>
+<p class="status" id="status" role="status" aria-live="polite">データを読み込み中…</p><noscript>このダッシュボードを見るにはJavaScriptを有効にしてください。</noscript>
+<div hidden id="dashboard">
+<div class="filters"><label>市場<select id="market"><option value="JP">日本株</option><option value="US">米国株</option></select></label><label>戦略<select id="strategy"><option value="all">両戦略を比較</option><option value="trend200">200日線上抜け</option><option value="absorption">急落日の売り吸収</option></select></label><button type="button" id="reload">表示を更新</button></div>
+<p class="muted" id="coverage"></p><div class="grid" id="cards"></div>
+<section class="section"><h2>資産推移（現地通貨）</h2><div class="legend" id="legend"></div><div class="chart" id="chart"></div><p class="muted">開始時を100として比較。円換算の成績は週次成績に別表示しています。</p></section>
+<section class="section"><h2>週次成績</h2><div id="weeks"></div></section>
+<section class="section"><h2>保有・次の注文</h2><div id="positions"></div></section>
+<section class="section"><h2>仮想売買履歴</h2><div id="trades"></div></section>
+<section class="section"><h2>研究ログ</h2><div id="research"></div></section>
+</div>
+<footer>投資助言ではありません。パイロットの成績は対象銘柄・取得範囲・約定の仮定に依存します。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), nf=new Intl.NumberFormat('ja-JP'), pf=new Intl.NumberFormat('ja-JP',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'});
+const names={trend200:'200日線上抜け',absorption:'急落日の売り吸収'};
+const colors={trend200:'#9ce6bd',absorption:'#aebdff',benchmark:'#e8df96'};
+const entries=x=>x&&typeof x==='object'?Object.entries(x):[];
+const arr=x=>Array.isArray(x)?x:[];
+const side=x=>({BUY:'買い',SELL:'売り'}[String(x??'').toUpperCase()]??x??'—');
+const sideIsBuy=x=>String(x??'').toUpperCase()==='BUY';
+const valid=x=>typeof x==='number'&&Number.isFinite(x);
+const name=x=>names[x]??String(x??'—');
+const num=x=>valid(x)?nf.format(x):'—';
+const pct=x=>valid(x)?pf.format(x):'—';
+const money=(x,c)=>valid(x)?new Intl.NumberFormat('ja-JP',{style:'currency',currency:c==='USD'?'USD':'JPY'}).format(x):'—';
+let state=null;
+function el(tag,txt='',cls=''){const n=document.createElement(tag);if(txt!=='')n.textContent=String(txt);if(cls)n.className=cls;return n}
+function empty(t){return el('p',t,'muted')}
+function percentCell(x){return [pct(x),valid(x)?(x>0?'positive':x<0?'negative':''):'']}
+function table(headers,rows,label){const box=el('div','','scroll');const t=el('table'); t.setAttribute('aria-label',label);const h=el('thead'),r=el('tr');for(const col of headers){const th=el('th',col);th.scope='col';r.append(th)}h.append(r);t.append(h);const b=el('tbody');for(const row of rows){const tr=el('tr');for(const c of row){const [v,cls]=Array.isArray(c)?c:[c,''];tr.append(el('td',v??'—',cls))}b.append(tr)}t.append(b);box.append(t);return box}
+function svg(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of entries(attrs))n.setAttribute(k,String(v));return n}
+function marketChart(books){
+ const root=$('chart'),legend=$('legend');root.replaceChildren();legend.replaceChildren();
+ const data=books.map(b=>({label:name(b.strategy),color:colors[b.strategy]??'#fff',pts:arr(b.curve).filter(r=>valid(r.nav)&&valid(b.initial_cash)&&b.initial_cash>0&&r.date).map(r=>[r.date,100*r.nav/b.initial_cash])}));
+ const bench=new Map();for(const b of books)for(const r of arr(b.curve))if(r.date&&valid(r.benchmark)&&r.benchmark>0)bench.set(r.date,r.benchmark);
+ if(bench.size)data.push({label:'市場指数',color:colors.benchmark,pts:[...bench]});
+ const series=data.filter(s=>s.pts.length);
+ if(!series.length){root.append(empty('運用開始後、現地の確定日足で資産推移を表示します。'));return}
+ const dates=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort(), index=new Map(dates.map((d,i)=>[d,i]));
+ const values=series.flatMap(s=>s.pts.map(p=>p[1]));const lo=Math.min(100,...values),hi=Math.max(100,...values);const pad=Math.max(.5,(hi-lo)*.10),min=lo-pad,max=hi+pad;
+ const width=800,height=247,left=50,right=766,top=12,bottom=208;
+ const x=d=>dates.length===1?(left+right)/2:left+index.get(d)/(dates.length-1)*(right-left);
+ const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+ const chart=svg('svg',{viewBox:'0 0 800 247',role:'img','aria-label':'各戦略の資産と市場指数、開始時を100とした推移'});for(let i=0;i<5;i++){const v=min+(max-min)*i/4, yy=y(v), t=svg('text',{x:left-7,y:yy+4,fill:'#abbab1','font-size':12,'text-anchor':'end'});t.textContent=v.toFixed(1);chart.append(svg('line',{x1:left,y1:yy,x2:right,y2:yy,stroke:'#344640'}),t)}
+ for(const d of dates.length===1?[dates[0]]:[dates[0],dates.at(-1)]){const t=svg('text',{x:x(d),y:230,fill:'#abbab1','font-size':12,'text-anchor':dates.length===1?'middle':d===dates[0]?'start':'end'});t.textContent=d;chart.append(t)}
+ for(const s of series){const mark=el('span',s.label);mark.style.setProperty('--c',s.color);legend.append(mark);const pts=s.pts.slice().sort((a,b)=>String(a[0]).localeCompare(String(b[0])));if(pts.length>1){chart.append(svg('polyline',{fill:'none',stroke:s.color,'stroke-width':2.5,'vector-effect':'non-scaling-stroke','stroke-dasharray':s.label==='市場指数'?'6 4':'none',points:pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}))}
+ for(const p of pts.length>45?[pts.at(-1)]:pts){const dot=svg('circle',{cx:x(p[0]),cy:y(p[1]),r:3,fill:s.color});const title=svg('title',{});title.textContent=s.label+' '+p[0]+'：'+p[1].toFixed(2);dot.append(title);chart.append(dot)}}
+ root.append(chart);if(dates.length===1)root.append(empty('基準日のみ。日次データが増えると推移線が表示されます。'))
+}
+function render(){
+ const market=$('market').value||'JP',strategy=$('strategy').value, all=arr(state.books).filter(b=>b?.market===market), books=all.filter(b=>strategy==='all'||b.strategy===strategy);
+ const c=state.coverage?.[market]??{}, base=all.reduce((s,b)=>s+(valid(b.initial_jpy)?b.initial_jpy:0),0);$('coverage').textContent=(base?'開始枠 '+money(base,'JPY')+' ｜ ':'')+'価格取得：'+(valid(c.eligible)&&valid(c.requested)?num(c.eligible)+' / '+num(c.requested)+' 銘柄':'未集計')+(c.session?'（'+c.session+'）':'');
+ const cards=$('cards');cards.replaceChildren();for(const b of books){const card=el('article','','card');const ret=valid(b.nav)&&valid(b.initial_cash)&&b.initial_cash>0?b.nav/b.initial_cash-1:null;const jret=valid(b.nav_jpy)&&valid(b.initial_jpy)&&b.initial_jpy>0?b.nav_jpy/b.initial_jpy-1:null;
+ card.append(el('strong',name(b.strategy)),el('p',money(b.nav,b.currency),'amount'),el('p','現地通貨 '+pct(ret)+' ｜ 円換算 '+money(b.nav_jpy,'JPY')+'（'+pct(jret)+'）','muted'),el('p','現金 '+money(b.cash,b.currency)+' ｜ 最終処理 '+(b.last_session??'未処理'),'muted'));
+ if(b.status)card.append(el('span',({ready:'運用開始待ち',running:'検証中',awaiting_session:'次回取引待ち',incomplete:'取得未完了',active:'検証中',initialized:'初期化済み'}[b.status]??b.status),'statusText'));cards.append(card)}
+ if(!books.length)cards.append(empty('この市場・戦略のデータはまだありません。'));
+ marketChart(books);
+ const w=books.flatMap(b=>arr(b.weeks).map(x=>({b,x}))).sort((a,b)=>String(b.x.week).localeCompare(String(a.x.week)));
+ $('weeks').replaceChildren(w.length?table(['週','戦略','現地リターン','円換算','指数','約定数','最大DD'],w.map(({b,x})=>[x.week,name(b.strategy),percentCell(x.local_return),percentCell(x.jpy_return),percentCell(x.benchmark_return),num(x.trades),percentCell(x.max_drawdown)]),'週次成績'):empty('最初の週次集計はまだありません。'));
+ const holdings=books.flatMap(b=>entries(b.positions).map(([s,p])=>[name(b.strategy),s,num(p?.qty),money(p?.entry,b.currency),money(p?.price,b.currency),p?.entry_date]));
+ const pending=books.flatMap(b=>arr(b.pending).map(p=>[name(b.strategy),p.symbol,side(p.side),p.signal_date]));
+ $('positions').replaceChildren(holdings.length?table(['戦略','銘柄','株数','取得値','最終評価','約定日'],holdings,'保有'):empty('現在の保有はありません。'));
+ if(pending.length){$('positions').append(el('p','仮想注文（約定前）','muted'),table(['戦略','銘柄','売買','シグナル日'],pending,'仮想注文'));}else $('positions').append(empty('未約定の仮想注文はありません。'));
+ const tr=books.flatMap(b=>arr(b.trades).map(t=>({b,t}))).sort((a,b)=>String(b.t.date).localeCompare(String(a.t.date)));
+ $('trades').replaceChildren(tr.length?table(['約定日','戦略','銘柄','売買','株数','約定値','費用','理由'],tr.map(({b,t})=>[t.date,name(b.strategy),t.symbol,[side(t.side),sideIsBuy(t.side)?'positive':''],num(t.qty),money(t.price,b.currency),money(t.fee,b.currency),t.reason]),'仮想売買履歴'):empty('仮想約定はまだありません。予定注文は約定履歴に含めません。'));
+ const research=el('ul','','research-list');for(const r of arr(state.research)){const li=el('li');const text=[r.id,r.status,r.summary].filter(x=>x!=null&&x!=='').join(' ｜ ');li.append(document.createTextNode(text));const path=String(r.path??'');if(/^(?:\.\/)?[A-Za-z0-9_-][A-Za-z0-9_./-]*\.(?:md|json|csv|html)$/.test(path)&&!path.includes('..')){const a=el('a','詳細');a.href=path;li.append(document.createTextNode('　'),a)}research.append(li)}
+ $('research').replaceChildren(research.children.length?research:empty('研究結果はまだ登録されていません。'))
+}
+async function load(){
+ $('reload').disabled=true;
+ $('status').classList.remove('error');
+ $('status').textContent='データを読み込み中…';
+ try{const r=await fetch('state.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const next=await r.json();if(next.schema!==1||!Array.isArray(next.books))throw new Error('データ形式が不正');state=next;render();$('dashboard').hidden=false;$('status').textContent='最終更新：'+(next.updated_at&&Number.isFinite(Date.parse(next.updated_at))?new Date(next.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST':'未記録')}
+ catch(e){$('status').classList.add('error');$('status').textContent='データを読み込めませんでした（'+e.message+'）。'+(state?'表示は前回取得分です。':'ページを再読み込みしてください。')}
+ finally{$('reload').disabled=false}
+}
+$('reload').addEventListener('click',load);$('market').addEventListener('change',render);$('strategy').addEventListener('change',render);load();
+</script></body></html>
+

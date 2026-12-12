@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "books": [
+    {
+      "market": "JP",
+      "strategy": "trend200",
+      "currency": "JPY",
+      "initial_cash": 5000000,
+      "initial_jpy": 5000000,
+      "cash": 5000000,
+      "nav": 5000000,
+      "nav_jpy": 5000000,
+      "last_session": null,
+      "status": "awaiting_first_session",
+      "positions": {},
+      "pending": [],
+      "trades": [],
+      "curve": [
+        {
+          "date": "2026-12-11",
+          "nav": 5000000,
+          "nav_jpy": 5000000,
+          "benchmark": 100.0
+        }
+      ],
+      "weeks": [],
+      "skips": []
+    },
+    {
+      "market": "JP",
+      "strategy": "absorption",
+      "currency": "JPY",
+      "initial_cash": 5000000,
+      "initial_jpy": 5000000,
+      "cash": 5000000,
+      "nav": 5000000,
+      "nav_jpy": 5000000,
+      "last_session": null,
+      "status": "awaiting_first_session",
+      "positions": {},
+      "pending": [],
+      "trades": [],
+      "curve": [
+        {
+          "date": "2026-12-11",
+          "nav": 5000000,
+          "nav_jpy": 5000000,
+          "benchmark": 100.0
+        }
+      ],
+      "weeks": [],
+      "skips": []
+    },
+    {
+      "market": "US",
+      "strategy": "trend200",
+      "currency": "USD",
+      "initial_cash": 31009.6750186058,
+      "initial_jpy": 5000000,
+      "cash": 31009.6750186058,
+      "nav": 31009.6750186058,
+      "nav_jpy": 5000000,
+      "last_session": null,
+      "status": "awaiting_first_session",
+      "positions": {},
+      "pending": [],
+      "trades": [],
+      "curve": [
+        {
+          "date": "2026-12-11",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5000000,
+          "benchmark": 100.0
+        }
+      ],
+      "weeks": [],
+      "skips": []
+    },
+    {
+      "market": "US",
+      "strategy": "absorption",
+      "currency": "USD",
+      "initial_cash": 31009.6750186058,
+      "initial_jpy": 5000000,
+      "cash": 31009.6750186058,
+      "nav": 31009.6750186058,
+      "nav_jpy": 5000000,
+      "last_session": null,
+      "status": "awaiting_first_session",
+      "positions": {},
+      "pending": [],
+      "trades": [],
+      "curve": [
+        {
+          "date": "2026-12-11",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5000000,
+          "benchmark": 100.0
+        }
+      ],
+      "weeks": [],
+      "skips": []
+    }
+  ],
+  "research": [
+    {
+      "id": "absorption-v1",
+      "status": "探索・前向き検証待ち",
+      "summary": "急落日に下げを戻した銘柄。日米各15銘柄、2016年12月～2026年12月。同日ギャップ安の対照群比は日本 −0.20ポイント、米国 +0.76ポイント（5日、日付等ウェイト）。両市場とも95%区間はゼロを含み、優位性は未確認。",
+      "path": "studies/absorption-v1.json"
+    },
+    {
+      "id": "industry-laggard",
+      "status": "仮説登録",
+      "summary": "業種全体が上がる日に一時安値を割った出遅れ株は、同日同業種の対照群より反転するか。"
+    },
+    {
+      "id": "index-auction-flow",
+      "status": "データ確認待ち",
+      "summary": "指数の定期入れ替えで、予告された機械的な引け需給は翌日以降に部分的に反転するか。正式な入替発表と引け約定のデータが必要。"
+    }
+  ],
+  "coverage": {
+    "JP": {
+      "requested": 15,
+      "eligible": 15,
+      "session": "2026-12-11",
+      "data_sha256": "65171a8a4ef9926892c94799162e41b5f53498f53d8a9edef7fb55f1b51a82c0"
+    },
+    "US": {
+      "requested": 15,
+      "eligible": 15,
+      "session": "2026-12-11",
+      "data_sha256": "ea5511651e13ddca9acf7b582d75811590fa60fe57a338b815a4ab0943eec09a"
+    }
+  },
+  "updated_at": "2026-12-12T07:58:02+00:00",
+  "terminal_sources": {
+    "JP": {
+      "git": "5b0234471cb7d63a3388f3900e03970bc1a7366b",
+      "scanner": "results/ma200_jp.json",
+      "updated_at": "2026-12-12T04:25:37.501332+00:00",
+      "sha256": "ff3cbd0f4bfbabe81a3b16f0c8dc738a3629f6806484972b06cd2cbdcb9d7694",
+      "analyzed": 1536,
+      "matching_bar_rows": 42,
+      "matching_same_day_crosses": 3
+    },
+    "US": {
+      "git": "5b0234471cb7d63a3388f3900e03970bc1a7366b",
+      "scanner": "results/ma200_us.json",
+      "updated_at": "2026-12-11T18:54:45.142324+00:00",
+      "sha256": "f9e5ebb7f6eb2d8121ee1425407f9e514ab7b595f700d5fde8760c8dfc401c95",
+      "analyzed": 525,
+      "matching_bar_rows": 0,
+      "matching_same_day_crosses": 0
+    }
+  },
+  "production_comparisons": {
+    "legacy_paper": "../compare.html",
+    "historical_backtest": "../backtest.html"
+  }
+}

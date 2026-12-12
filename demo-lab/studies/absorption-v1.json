@@ -1,0 +1,336 @@
+{
+  "experiment": "absorption_v1",
+  "status": "exploratory",
+  "cutoff": "2026-12-11",
+  "generated_at": "2026-12-12T07:58:01.269987+00:00",
+  "rule": "Benchmark -1% or worse, negative gap >= half trailing ATR20, finishes in top quarter of range but no higher than prior close; next open to fifth close.",
+  "control": "Same-date weak-gap names failing only the close-location rule, or benchmark on identical holding dates. Modeled round-trip cost on both legs.",
+  "limitations": [
+    "Current curated surviving universe: no point-in-time membership, delisting returns, or untouched historical holdout.",
+    "Missing/untradable returns and windows crossing a price-scale discontinuity are excluded and counted; may bias results. E.g. 1306.T appears on a mismatched scale on March 30–31, 2026 around its split.",
+    "Price-only OHLC, does not model market impact or dividends. Not a capital-constrained portfolio test.",
+    "Five-shock-date block bootstrap is descriptive; no interval below 20 dates."
+  ],
+  "markets": {
+    "JP": {
+      "benchmark": "1306.T",
+      "requested_symbols": 15,
+      "covered_symbols": 15,
+      "per_symbol_availability": {
+        "1605.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "485f96cd1a97b7e51d15304e7b2c80e83a1ea78194b1f198dd185484ead840ff"
+        },
+        "1928.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "45607b34dc0bce3b07a2480da64093bad062bd8097a2c0b204941bbf974580cc"
+        },
+        "2502.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "9d06baa6a9b89935fb4a34ece35fd55174b6462731368e03b826ed7575e0b439"
+        },
+        "4502.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "9817ef9ea31c41533a35901791c6177855b67765666f1686d6d115d314403275"
+        },
+        "5803.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "4bb1b9a115157ba3b0a5de63d70abd829eb90b976ff416bb43479613084ae100"
+        },
+        "6501.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "402a3247bd78a1af9a310dcb1b2e8d9cfe30e87c80f84f4e08521920114e74c7"
+        },
+        "6701.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "192823a6e8005f94fdd83437f3722a592539bc980ca31deaabfbfa92b20bf7a3"
+        },
+        "6758.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "ce25c464922fe57e3d419fc229bf18073148c254c721d2751addb584ce4e32d7"
+        },
+        "6857.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "837d2b1272d7021c3ff4576be2534a0be01904941d88c89bb9870f1ec1c75375"
+        },
+        "7011.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "d7aef42a6d6a2714922451f4ad72133c4420c1c01d9c8ee6305631151c03ca74"
+        },
+        "7203.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "c70fc4ce3709b71994192a930a75563f1ca4f64b5e91ef73c2998d92c0ccd2c7"
+        },
+        "7751.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "eacc47d390223d2b33a1e47c2879ef7be82fbbf2fa0136d8a0e3816d969b2d5a"
+        },
+        "8035.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "df155ddb2c0bf60ac96336dacf0149860790aecf1d49f3f27460b4860ba6485f"
+        },
+        "8306.T": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2463,
+          "sha256": "a5887fb15ac506d0b1bc882b547c1f43e5bdee3217880f01b68baba73f0d1477"
+        },
+        "9434.T": {
+          "start": "2018-12-19",
+          "end": "2026-12-11",
+          "rows": 1944,
+          "sha256": "2a857e7d0960e35264fe7a3b320d8619aaa0b1f814f1029edf3e9b1a6433e4fe"
+        }
+      },
+      "benchmark_start": "2016-12-12",
+      "benchmark_end": "2026-12-11",
+      "shock_dates": 335,
+      "signals": 297,
+      "same_date_control_dates": 106,
+      "outcome_availability": {
+        "signals_before_outcome_checks": 301,
+        "missing_or_untradable_forward_bars": 1,
+        "scale_discontinuity_forward_window": 3
+      },
+      "net_returns_fraction": {
+        "20": {
+          "benchmark": {
+            "signal_count": 297,
+            "signal_dates": 109,
+            "excess_date_mean": 0.0012139579177657589,
+            "strategy_date_mean": 0.0033085154363191103,
+            "control_date_mean": 0.0020945575185533517,
+            "excess_trade_mean": 0.0019047612222325172,
+            "excess_date_block_bootstrap_95ci": [
+              -0.005393321363541051,
+              0.0077818811090900235
+            ]
+          },
+          "same_date_weak_gap": {
+            "signal_count": 284,
+            "signal_dates": 106,
+            "excess_date_mean": -0.0020151792950681468,
+            "strategy_date_mean": 0.002955259118200751,
+            "control_date_mean": 0.004970438413268897,
+            "excess_trade_mean": -0.0023688275150334326,
+            "excess_date_block_bootstrap_95ci": [
+              -0.009905879702202906,
+              0.005803468181602851
+            ]
+          }
+        },
+        "40": {
+          "benchmark": {
+            "signal_count": 297,
+            "signal_dates": 109,
+            "excess_date_mean": 0.001211532422574445,
+            "strategy_date_mean": 0.0013038990126371976,
+            "control_date_mean": 9.236659006275268e-05,
+            "excess_trade_mean": 0.001900955497900964,
+            "excess_date_block_bootstrap_95ci": [
+              -0.005382545475150553,
+              0.007766332864020423
+            ]
+          },
+          "same_date_weak_gap": {
+            "signal_count": 284,
+            "signal_dates": 106,
+            "excess_date_mean": -0.0020111529547656173,
+            "strategy_date_mean": 0.0009513485027584506,
+            "control_date_mean": 0.002962501457524068,
+            "excess_trade_mean": -0.0023640945834690437,
+            "excess_date_block_bootstrap_95ci": [
+              -0.009886087695221443,
+              0.005791872817413119
+            ]
+          }
+        }
+      }
+    },
+    "US": {
+      "benchmark": "SPY",
+      "requested_symbols": 15,
+      "covered_symbols": 15,
+      "per_symbol_availability": {
+        "AAPL": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "9938168fa1b8b224e002a6b1dc2540f7d4feb3e4e7228801862492bcf35abfb3"
+        },
+        "AMD": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "978d403ba9babae755b4261a64d54a6974c75f4c7f5576b99ff6cf56ff171d96"
+        },
+        "AMZN": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "1fea60b32a1b3c80f465576fa794b9b7781aac3b2e1e19f2349a5c836439c5c2"
+        },
+        "AVGO": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "b622d1f51a18fea8629c6e73ccf857d479cf0658d65a3cfa35797ad0318e1b42"
+        },
+        "CAT": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "c6a8cc4b2cacf7a55700f761e1678e2ceb77d11fa7cd61c51c1efe3138f2aadf"
+        },
+        "COST": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "dcd7654d38e21d5c0b3a9a1b794163ba5ae7d690eb701d7fedb2eb2f47c0cd9c"
+        },
+        "GLW": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "24e1efafb05c8dc5f745040d8a6a4773956b735ce94fbb92f8a9256b7c90b878"
+        },
+        "GOOGL": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "9feca0ff9c85d9d7dd06992d9b4d773eb3c01e082a2c6bfe1321f9e13e1bf364"
+        },
+        "JPM": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "6a03f11d9dcf497c4688ca08b0dcfa4e657f32bc0930a1043fd529f090571a1b"
+        },
+        "META": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "e4c8ae51f22f846c3cec46ae40819bf026a83a857a4cc57b9cb6dfd2c2aa500b"
+        },
+        "MSFT": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "2f85df9481fbcb46b80d6e8233bdaeba8058d25890745bae8a21fbd5184b007e"
+        },
+        "MU": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "0fde78337c93e98c8d0a17be5d24f12e31d3cb678402de0d202e79f4f4bd5ab2"
+        },
+        "NVDA": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "52bdb64b1c0cc9d7e5e7ce31369a5fcb0ca7a5d90a0cab57d0162243a88aaae6"
+        },
+        "PWR": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "56585e451def42b9b91ad69e11d6abdd67e0a2fd29f6ce3144c973ff48c769c4"
+        },
+        "UNH": {
+          "start": "2016-12-12",
+          "end": "2026-12-11",
+          "rows": 2514,
+          "sha256": "405fd223bdb0e21a7bd77b950d61bd83b88c506de17d6fbbc3ea42f277d2a9eb"
+        }
+      },
+      "benchmark_start": "2016-12-12",
+      "benchmark_end": "2026-12-11",
+      "shock_dates": 286,
+      "signals": 69,
+      "same_date_control_dates": 36,
+      "outcome_availability": {
+        "signals_before_outcome_checks": 69
+      },
+      "net_returns_fraction": {
+        "20": {
+          "benchmark": {
+            "signal_count": 69,
+            "signal_dates": 40,
+            "excess_date_mean": 0.00960925343487591,
+            "strategy_date_mean": 0.014306796026495261,
+            "control_date_mean": 0.004697542591619352,
+            "excess_trade_mean": 0.011787107720795062,
+            "excess_date_block_bootstrap_95ci": [
+              -0.006723532196220658,
+              0.031981794622915054
+            ]
+          },
+          "same_date_weak_gap": {
+            "signal_count": 64,
+            "signal_dates": 36,
+            "excess_date_mean": 0.0075540171434317835,
+            "strategy_date_mean": 0.01780909867834326,
+            "control_date_mean": 0.010255081534911475,
+            "excess_trade_mean": 0.0037435114579026114,
+            "excess_date_block_bootstrap_95ci": [
+              -0.012069031556697179,
+              0.03262774312565597
+            ]
+          }
+        },
+        "40": {
+          "benchmark": {
+            "signal_count": 69,
+            "signal_dates": 40,
+            "excess_date_mean": 0.009590054088953354,
+            "strategy_date_mean": 0.012280204972314213,
+            "control_date_mean": 0.002690150883360859,
+            "excess_trade_mean": 0.011763557008963829,
+            "excess_date_block_bootstrap_95ci": [
+              -0.0067100985386185094,
+              0.03191789480568678
+            ]
+          },
+          "same_date_weak_gap": {
+            "signal_count": 64,
+            "signal_dates": 36,
+            "excess_date_mean": 0.007538924171930441,
+            "strategy_date_mean": 0.015775510002484946,
+            "control_date_mean": 0.008236585830554505,
+            "excess_trade_mean": 0.0037360318995859846,
+            "excess_date_block_bootstrap_95ci": [
+              -0.012044917559353165,
+              0.03256255269944989
+            ]
+          }
+        }
+      }
+    }
+  }
+}
