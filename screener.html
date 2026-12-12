@@ -432,6 +432,7 @@ tr.favorite-missing{opacity:.82}
 株価はGitHub Actionsで取得した確定日足に基づき、リアルタイムではありません。
 RSはスクリーニング対象内の相対順位です。
 「ブレイク前監視候補」はシンプルVCP候補のうち、直近10営業日でそれ以前の20日高値を終値突破していない銘柄です。
+米国株の「厳選候補」はブレイク前監視候補をRS 90以上に絞った表示です。「全候補（ブレイク前）」で従来の一覧に戻せます。候補の判定条件は変わりません。
 「新規候補」は前回の確定日足では対象外、今回新たにブレイク前監視候補となった銘柄です。初回は比較できず、同じ日足の再実行でも新規表示は維持されます。
 これはVCP確定や未突破の保証ではなく、より以前のブレイクを含む場合があります。
 「暫定高値距離」は過去20営業日高値との距離で、ミネルヴィニの正式Pivotではありません。最終判断はチャートで行ってください。
@@ -452,7 +453,9 @@ const $ = id => document.getElementById(id);
 
 let data = null;
 let market = 'US';
-let filter = 'no_recent_break';
+const US_SHORTLIST_MIN_RS = 90;
+const defaultFilter = forMarket => forMarket === 'US' ? 'us_shortlist' : 'no_recent_break';
+let filter = defaultFilter(market);
 let sortKey = 'RS';
 let capFilterEnabled = false;
 let desc = true;
@@ -492,6 +495,7 @@ function toggleFavorite(s){
 const filters = [
   ['favorites','★ お気に入り'],
   ['new_prebreak','★ 新規候補'],
+  ['us_shortlist',`厳選候補（RS ${US_SHORTLIST_MIN_RS}以上）`],
   ['no_recent_break','ブレイク前監視候補'],
   ['simple_vcp','監視候補（全件）'],
   ['recent_break','直近高値突破あり（参考）'],
@@ -541,7 +545,8 @@ function validate(obj){
 function load(raw,label){
   data=validate(safeParse(raw));
   selected=null;
-  if(filter!=='favorites')filter='no_recent_break';
+  const keepUSPrebreakView = market === 'US' && (filter === 'us_shortlist' || filter === 'no_recent_break');
+  if(filter !== 'favorites' && !keepUSPrebreakView) filter = defaultFilter(market);
   $('search').value='';
 
   const barDates = data.stocks
@@ -559,11 +564,12 @@ function load(raw,label){
 }
 
 async function autoLoad(){
-  $('status').textContent=(market === 'JP' ? '日本株' : '米国株')+'：データ取得中…';
+  const requestedMarket = market;
+  $('status').textContent=(requestedMarket === 'JP' ? '日本株' : '米国株')+'：データ取得中…';
 
   try{
     const resp=await fetch(
-      (market === 'JP' ? 'results/screening_jp.json' : 'results/screening.json')+'?ts='+Date.now(),
+      (requestedMarket === 'JP' ? 'results/screening_jp.json' : 'results/screening.json')+'?ts='+Date.now(),
       {cache:'no-store'}
     );
 
@@ -571,13 +577,20 @@ async function autoLoad(){
       throw new Error('HTTP '+resp.status);
     }
 
-    load(await resp.text(),(market === 'JP' ? '日本株' : '米国株')+'／自動取得');
+    const raw = await resp.text();
+    if(market !== requestedMarket) return;
+    load(raw,(requestedMarket === 'JP' ? '日本株' : '米国株')+'／自動取得');
 
   }catch(err){
+    if(market !== requestedMarket) return;
     $('status').textContent=
       '自動取得失敗: '+err.message+
       '。JSONを手動取込で確認できます。';
   }
+}
+
+function isPrebreakCandidate(s){
+  return s.SIMPLE_VCP_CANDIDATE === true && s.RECENT_20D_HIGH_BREAK === false;
 }
 
 function match(s){
@@ -586,8 +599,10 @@ function match(s){
       return isFavorite(s);
     case 'simple_vcp':
       return s.SIMPLE_VCP_CANDIDATE === true;
+    case 'us_shortlist':
+      return market === 'US' && isPrebreakCandidate(s) && Number.isFinite(s.RS) && s.RS >= US_SHORTLIST_MIN_RS;
     case 'no_recent_break':
-      return s.SIMPLE_VCP_CANDIDATE === true && s.RECENT_20D_HIGH_BREAK === false;
+      return isPrebreakCandidate(s);
     case 'new_prebreak':
       return s.NEW_PREBREAK_CANDIDATE === true;
     case 'recent_break':
@@ -694,7 +709,7 @@ function render(){
     ['対象銘柄',stocks.length],
     ['TT＋RS70',stocks.filter(s=>s.Trend_PASS===true && s.RS>=70).length],
     ['監視候補（全件）',stocks.filter(s=>s.SIMPLE_VCP_CANDIDATE===true).length],
-    ['ブレイク前監視候補',stocks.filter(s=>s.SIMPLE_VCP_CANDIDATE===true && s.RECENT_20D_HIGH_BREAK===false).length],
+    ['ブレイク前監視候補',stocks.filter(isPrebreakCandidate).length],
     ['新規候補', data.comparison_available ? stocks.filter(s=>s.NEW_PREBREAK_CANDIDATE===true).length : '—']
   ];
 
@@ -723,11 +738,13 @@ function render(){
     ? ' / 前回比較：'+(data.comparison_bar_date||'前回日足不明')
     : ' / 新規候補：次回の日足更新から判定';
 
-  $('filters').replaceChildren(...filters.map(([id,label])=>{
+  const visibleFilters = filters.filter(([id]) => id !== 'us_shortlist' || market === 'US');
+  $('filters').replaceChildren(...visibleFilters.map(([id,label])=>{
     const e=document.createElement('button');
-    e.textContent=label;
+    e.textContent=market === 'US' && id === 'no_recent_break' ? '全候補（ブレイク前）' : label;
     e.type='button';
     e.className=id===filter?'selected':'';
+    e.setAttribute('aria-pressed', String(id===filter));
     e.onclick=()=>{
       filter=id;
       render();
@@ -1070,11 +1087,13 @@ function switchMarket(next){
   if(market === next) return;
   hideChart();
   market=next;
+  if(filter !== 'favorites') filter = defaultFilter(market);
   data=null;
   selected=null;
   $('market-us').classList.toggle('selected', market==='US');
   $('market-jp').classList.toggle('selected', market==='JP');
   $('rows').replaceChildren();
+  $('filters').replaceChildren();
   $('stats').replaceChildren();
   $('count').textContent='';
   autoLoad();
