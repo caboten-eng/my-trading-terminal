@@ -1,12 +1,6 @@
 {
   "market_lights": [
     {
-      "date": "2026-09-17",
-      "high": 66,
-      "low": 63,
-      "eligible": 521
-    },
-    {
       "date": "2026-09-18",
       "high": 53,
       "low": 77,
@@ -359,23 +353,23 @@
       "high": 78,
       "low": 57,
       "eligible": 522
+    },
+    {
+      "date": "2026-12-11",
+      "high": 72,
+      "low": 59,
+      "eligible": 522
     }
   ],
   "distribution": {
     "QQQ": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "count": 6,
       "ftd_date": "2025-04-22",
-      "ftd_age": 412,
+      "ftd_age": 413,
       "prior_count": 4,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-05",
-          "kind": "dist",
-          "change": -6.49,
-          "active": false
-        },
         {
           "date": "2026-11-06",
           "kind": "none",
@@ -519,23 +513,23 @@
           "kind": "dist",
           "change": -3.23,
           "active": true
+        },
+        {
+          "date": "2026-12-11",
+          "kind": "none",
+          "change": 1.26,
+          "active": false
         }
       ]
     },
     "SPY": {
-      "date": "2026-12-10",
-      "count": 8,
+      "date": "2026-12-11",
+      "count": 7,
       "ftd_date": "2025-04-22",
-      "ftd_age": 412,
+      "ftd_age": 413,
       "prior_count": 5,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-05",
-          "kind": "dist",
-          "change": -4.41,
-          "active": true
-        },
         {
           "date": "2026-11-06",
           "kind": "none",
@@ -679,101 +673,107 @@
           "kind": "dist",
           "change": -2.93,
           "active": true
+        },
+        {
+          "date": "2026-12-11",
+          "kind": "none",
+          "change": 0.25,
+          "active": false
         }
       ]
     }
   },
-  "updated_at": "2026-12-11T12:04:33.711188+00:00",
-  "price_date": "2026-12-10",
+  "updated_at": "2026-12-12T12:22:05.008431+00:00",
+  "price_date": "2026-12-11",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
   "priced_count": 522,
   "breadth": {
-    "open_return_mean_pct": -1.938,
+    "open_return_mean_pct": -0.237,
     "open_return_count": 522,
-    "advancing": 31,
-    "declining": 491,
-    "unchanged": 0,
-    "above_sma50": 216,
-    "above_sma50_pct": 41.4
+    "advancing": 251,
+    "declining": 269,
+    "unchanged": 2,
+    "above_sma50": 210,
+    "above_sma50_pct": 40.2
   },
   "high_low": {
     "high_52w": 0,
-    "low_52w": 1,
+    "low_52w": 3,
     "eligible": 522
   },
   "sectors": [
     {
       "ticker": "XLC",
       "name": "通信サービス",
-      "week_pct": 0.83,
-      "month_pct": 1.64
+      "week_pct": 2.73,
+      "month_pct": 2.19
     },
     {
       "ticker": "XLRE",
       "name": "不動産",
-      "week_pct": -1.18,
-      "month_pct": -2.71
-    },
-    {
-      "ticker": "XLV",
-      "name": "ヘルスケア",
-      "week_pct": -1.58,
-      "month_pct": -4.89
-    },
-    {
-      "ticker": "XLE",
-      "name": "エネルギー",
-      "week_pct": -1.66,
-      "month_pct": -0.68
-    },
-    {
-      "ticker": "XLP",
-      "name": "生活必需品",
-      "week_pct": -1.95,
-      "month_pct": -1.23
-    },
-    {
-      "ticker": "XLF",
-      "name": "金融",
-      "week_pct": -3.41,
-      "month_pct": -6.21
-    },
-    {
-      "ticker": "XLU",
-      "name": "公益",
-      "week_pct": -3.96,
-      "month_pct": -1.94
-    },
-    {
-      "ticker": "XLB",
-      "name": "素材",
-      "week_pct": -4.69,
-      "month_pct": -5.87
-    },
-    {
-      "ticker": "XLY",
-      "name": "一般消費財",
-      "week_pct": -5.31,
-      "month_pct": -5.53
-    },
-    {
-      "ticker": "XLI",
-      "name": "資本財",
-      "week_pct": -5.71,
-      "month_pct": -3.72
+      "week_pct": -1.78,
+      "month_pct": -2.29
     },
     {
       "ticker": "XLK",
       "name": "情報技術",
-      "week_pct": -7.71,
-      "month_pct": -8.71
+      "week_pct": -2.95,
+      "month_pct": -10.49
     },
     {
       "ticker": "SMH",
       "name": "半導体",
-      "week_pct": -11.87,
-      "month_pct": -14.5
+      "week_pct": -3.12,
+      "month_pct": -15.77
+    },
+    {
+      "ticker": "XLV",
+      "name": "ヘルスケア",
+      "week_pct": -3.19,
+      "month_pct": -5.02
+    },
+    {
+      "ticker": "XLP",
+      "name": "生活必需品",
+      "week_pct": -3.61,
+      "month_pct": -2.37
+    },
+    {
+      "ticker": "XLF",
+      "name": "金融",
+      "week_pct": -3.79,
+      "month_pct": -7.37
+    },
+    {
+      "ticker": "XLY",
+      "name": "一般消費財",
+      "week_pct": -3.9,
+      "month_pct": -4.73
+    },
+    {
+      "ticker": "XLI",
+      "name": "資本財",
+      "week_pct": -4.17,
+      "month_pct": -4.35
+    },
+    {
+      "ticker": "XLB",
+      "name": "素材",
+      "week_pct": -5.19,
+      "month_pct": -5.96
+    },
+    {
+      "ticker": "XLU",
+      "name": "公益",
+      "week_pct": -5.85,
+      "month_pct": -4.59
+    },
+    {
+      "ticker": "XLE",
+      "name": "エネルギー",
+      "week_pct": -6.5,
+      "month_pct": -7.18
     }
   ],
   "rs_rankings": [
@@ -781,197 +781,197 @@
       "ticker": "MRNA",
       "name": "Moderna",
       "rs": 99,
-      "price": 250.36,
+      "price": 238.7,
       "trend_pass": true,
-      "high_52w_distance_pct": -11.26
+      "high_52w_distance_pct": -12.6
     },
     {
       "ticker": "SN",
       "name": "SharkNinja",
       "rs": 99,
-      "price": 248.93,
+      "price": 246.83,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.59
+      "high_52w_distance_pct": -8.7
     },
     {
       "ticker": "PANW",
       "name": "Palo Alto Networks",
       "rs": 98,
-      "price": 455.87,
+      "price": 439.12,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.79
+      "high_52w_distance_pct": -6.64
     },
     {
       "ticker": "ZS",
       "name": "Zscaler",
-      "rs": 98,
-      "price": 275.07,
-      "trend_pass": true,
-      "high_52w_distance_pct": -13.35
-    },
-    {
-      "ticker": "OKTA",
-      "name": "Okta, Inc.",
-      "rs": 98,
-      "price": 208.56,
-      "trend_pass": true,
-      "high_52w_distance_pct": -15.46
-    },
-    {
-      "ticker": "FTNT",
-      "name": "Fortinet",
       "rs": 97,
-      "price": 175.81,
+      "price": 262.33,
       "trend_pass": true,
-      "high_52w_distance_pct": -11.99
-    },
-    {
-      "ticker": "HUM",
-      "name": "Humana",
-      "rs": 97,
-      "price": 424.0,
-      "trend_pass": true,
-      "high_52w_distance_pct": -7.8
+      "high_52w_distance_pct": -14.79
     },
     {
       "ticker": "BIIB",
       "name": "Biogen",
       "rs": 97,
-      "price": 302.15,
+      "price": 301.41,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.22
+      "high_52w_distance_pct": -2.08
     },
     {
-      "ticker": "VTRS",
-      "name": "Viatris",
-      "rs": 96,
-      "price": 20.19,
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "rs": 97,
+      "price": 171.39,
       "trend_pass": true,
-      "high_52w_distance_pct": -7.75
+      "high_52w_distance_pct": -11.11
     },
     {
-      "ticker": "CRL",
-      "name": "Charles River Laboratories",
-      "rs": 96,
-      "price": 341.34,
+      "ticker": "HUM",
+      "name": "Humana",
+      "rs": 97,
+      "price": 425.25,
       "trend_pass": true,
-      "high_52w_distance_pct": -12.88
-    },
-    {
-      "ticker": "HAS",
-      "name": "Hasbro",
-      "rs": 96,
-      "price": 120.2,
-      "trend_pass": true,
-      "high_52w_distance_pct": -4.83
+      "high_52w_distance_pct": -10.08
     },
     {
       "ticker": "REGN",
       "name": "Regeneron Pharmaceuticals",
       "rs": 96,
-      "price": 1052.01,
+      "price": 1035.6,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.35
+      "high_52w_distance_pct": -1.83
     },
     {
-      "ticker": "CRWD",
-      "name": "CrowdStrike",
+      "ticker": "VTRS",
+      "name": "Viatris",
       "rs": 96,
-      "price": 246.37,
+      "price": 19.31,
       "trend_pass": true,
-      "high_52w_distance_pct": -15.88
+      "high_52w_distance_pct": -8.27
     },
     {
-      "ticker": "TGT",
-      "name": "Target Corporation",
+      "ticker": "HAS",
+      "name": "Hasbro",
       "rs": 95,
-      "price": 171.77,
+      "price": 117.33,
       "trend_pass": true,
-      "high_52w_distance_pct": -7.67
-    },
-    {
-      "ticker": "MAR",
-      "name": "Marriott International",
-      "rs": 95,
-      "price": 426.33,
-      "trend_pass": true,
-      "high_52w_distance_pct": -2.5
+      "high_52w_distance_pct": -3.6
     },
     {
       "ticker": "CBOE",
       "name": "Cboe Global Markets",
       "rs": 95,
-      "price": 383.82,
+      "price": 373.58,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.9
+      "high_52w_distance_pct": -3.67
     },
     {
       "ticker": "PTC",
       "name": "PTC Inc.",
       "rs": 95,
-      "price": 196.85,
+      "price": 196.18,
       "trend_pass": true,
-      "high_52w_distance_pct": -0.37
+      "high_52w_distance_pct": -0.36
+    },
+    {
+      "ticker": "MAR",
+      "name": "Marriott International",
+      "rs": 94,
+      "price": 421.29,
+      "trend_pass": true,
+      "high_52w_distance_pct": -3.3
     },
     {
       "ticker": "AMGN",
       "name": "Amgen",
       "rs": 94,
-      "price": 481.92,
+      "price": 471.67,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.82
+      "high_52w_distance_pct": -2.68
+    },
+    {
+      "ticker": "TGT",
+      "name": "Target Corporation",
+      "rs": 94,
+      "price": 164.99,
+      "trend_pass": true,
+      "high_52w_distance_pct": -8.06
     },
     {
       "ticker": "HST",
       "name": "Host Hotels & Resorts",
       "rs": 93,
-      "price": 25.66,
+      "price": 25.28,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.18
+      "high_52w_distance_pct": -4.02
+    },
+    {
+      "ticker": "TRGP",
+      "name": "Targa Resources",
+      "rs": 93,
+      "price": 307.6,
+      "trend_pass": true,
+      "high_52w_distance_pct": -7.67
+    },
+    {
+      "ticker": "MSI",
+      "name": "Motorola Solutions",
+      "rs": 92,
+      "price": 544.66,
+      "trend_pass": true,
+      "high_52w_distance_pct": -3.17
     },
     {
       "ticker": "LH",
       "name": "Labcorp",
-      "rs": 93,
-      "price": 386.38,
+      "rs": 92,
+      "price": 378.08,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.15
+      "high_52w_distance_pct": -2.18
+    },
+    {
+      "ticker": "GILD",
+      "name": "Gilead Sciences",
+      "rs": 91,
+      "price": 169.39,
+      "trend_pass": true,
+      "high_52w_distance_pct": -6.76
     }
   ],
   "market_regime": {
     "model": "US market monitor (experimental, not Minervini proprietary model)",
-    "regime": "中立",
-    "score": 2,
+    "regime": "警戒",
+    "score": 1,
     "max_score": 4,
     "indexes": {
       "SPY": {
         "label": "S&P500（SPY）",
-        "bar_date": "2026-12-09",
-        "close": 724.75,
-        "ma50": 751.28,
-        "ma200": 733.06,
+        "bar_date": "2026-12-10",
+        "close": 703.5,
+        "ma50": 750.09,
+        "ma200": 733.13,
         "above_ma50": false,
         "above_ma200": false,
         "trend_positive": false
       },
       "QQQ": {
         "label": "NASDAQ100（QQQ）",
-        "bar_date": "2026-12-09",
-        "close": 653.69,
-        "ma50": 692.87,
-        "ma200": 685.01,
+        "bar_date": "2026-12-10",
+        "close": 632.6,
+        "ma50": 690.73,
+        "ma200": 685.1,
         "above_ma50": false,
         "above_ma200": false,
         "trend_positive": false
       }
     },
-    "breadth_above_ma50_pct": 57.1,
+    "breadth_above_ma50_pct": 41.4,
     "breadth_coverage": 522,
-    "leader_count": 94,
-    "leader_pct": 18.0,
+    "leader_count": 70,
+    "leader_pct": 13.4,
     "universe_count": 522,
-    "caution_streak_days": 0,
-    "caution_streak_since": null
+    "caution_streak_days": 1,
+    "caution_streak_since": "2026-12-10"
   },
   "methodology": "Adjusted daily prices; 252-session close high for leadership distance; sector ETF 5 and 21 sessions; RS unchanged; RS leaderboard limited to current TT-passing stocks."
 }
