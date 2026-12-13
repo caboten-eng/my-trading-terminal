@@ -1,0 +1,216 @@
+{
+  "window": [
+    "2025-05-28",
+    "2025-06-30"
+  ],
+  "sessions": 23,
+  "benchmark_sha256": "a22a1152d36e924cb1a1dc4ef50f553913643a60bea0f6a9ace3c8fde1f62c80",
+  "warmup_sessions_expected": 63,
+  "complete_ids": 22,
+  "eligible_ids": 23,
+  "rows": [
+    {
+      "cusip": "007903107",
+      "ticker": "AMD",
+      "sha256": "51cd75eecf03d15805dd96800d1a568aa368b60ee3aaf88f54691c2ba391abb8",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "032654105",
+      "ticker": "ADI",
+      "sha256": "13327851fe3991d324c5724126bf95432159c148c135aee6e6304b014109f817",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "038222105",
+      "ticker": "AMAT",
+      "sha256": "72e28cfebf1443e728fa0e7b23cafafa60a24f51db69b65aea9bc93eec22c2d5",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "11135F101",
+      "ticker": "AVGO",
+      "sha256": "6d75b8bd7c190feec80ea03ef68dd5b3ceac638b2b4467585c869bdf375c88df",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "29362U104",
+      "ticker": "ENTG",
+      "sha256": "6c43e6f213bc41901d27da745a8bad4b0da23a0b731d7d45034420c681693f0f",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "458140100",
+      "ticker": "INTC",
+      "sha256": "7789e7ea56c082c4af1417ac0000896ba3164f10e7fb54981b53c7c9053af779",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "482480100",
+      "ticker": "KLAC",
+      "sha256": "f881ed39de9b0da34d2b38cebd678e4f84d8815b443df508a7242ba449bf8b6c",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "512807306",
+      "ticker": "LRCX",
+      "sha256": "43a3a877e54b7a323934ee9ea9888a01fcda3f5e5451d741f9c8d45093d5f404",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "518415104",
+      "ticker": "LSCC",
+      "sha256": "636b59f3254d9bcef818bdbb26e67214df78cd311a83d4fc18702585dce6324f",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "55306N104",
+      "ticker": "MKSI",
+      "sha256": "a0a4974505126ab93355450d393115b8386aad88569dfea2a347fea0737d573e",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "573874104",
+      "ticker": "MRVL",
+      "sha256": "746b8f4d8b30176dbe86676f58980bd0a7c93b5e33e2747d3559bb44c42f9e0d",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "595017104",
+      "ticker": "MCHP",
+      "sha256": "f2183b36ae06a1f9ce614c3083cc6460a0fefe918c585bc073f6eed3a8cdf220",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "595112103",
+      "ticker": "MU",
+      "sha256": "222e184afb16837df56cc47b035bb7ff85cf22a92b73c8ae2d6af7e5ab2624af",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "609839105",
+      "ticker": "MPWR",
+      "sha256": "075515b88f0eef09d8e448856a6b8b41ddbe2099ab78f5e95b956b324718f9e0",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "67066G104",
+      "ticker": "NVDA",
+      "sha256": "ed50a2232e42c8728d459d280ad1c93b5000a44854dd0cf466892da5012827ea",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "682189105",
+      "ticker": "ON",
+      "sha256": "0011477146272cfdba346410a587489be32dd695f1883ee0c5a278ff2660bc81",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "683344105",
+      "ticker": "ONTO",
+      "sha256": "35559c16d98db121ca22537e577ff6918c8bf4ff7eafd9c34570fd19abdb64f4",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "74736K101",
+      "ticker": "QRVO",
+      "status": "price_unverified"
+    },
+    {
+      "cusip": "747525103",
+      "ticker": "QCOM",
+      "sha256": "5759fd1ab2e87e5b49b9d92fc59977af4ede2650b2c36351b1d11d63e6e92294",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "83088M102",
+      "ticker": "SWKS",
+      "sha256": "c45d28f455f5e026250396c773e6b2b305af3ffa809746f3c0fa4332f0d7350f",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "880770102",
+      "ticker": "TER",
+      "sha256": "6956a6b98b082c64388cd69b826de64566c35e4765d324bf11a296ced29686eb",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "882508104",
+      "ticker": "TXN",
+      "sha256": "aca8198ffb3adf690e13112ac59fb83c49431fc179581b25971e392d5568b489",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    },
+    {
+      "cusip": "91347P105",
+      "ticker": "OLED",
+      "sha256": "d826f1a88eb7a000ec5b1c9fabb25ab55483a33331ed6a037d9a86a1edeb6ad7",
+      "usable_days": 23,
+      "usable_warmup": 63,
+      "splits_in_pilot": [],
+      "status": "read"
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "proxy": "SOXX",
+  "session": "2025-05-28",
+  "fund_report_date": "2025-03-31",
+  "fund_xml_sha256": "4f246020f54ed1437a4ab910068a00d54ef183204c439eb1b9f510497e4bcf1f",
+  "eligible": 23,
+  "counts": {
+    "matched_issuer_and_single_common_class": 23
+  },
+  "rows": [
+    {
+      "cusip": "007903107",
+      "issuer_in_fund_xml": [
+        "Advanced Micro Devices, Inc."
+      ],
+      "weight_pct": 7.286041,
+      "locator_hint": "AMD",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000047/amd-20250329.htm",
+        "filing_date": "2025-05-07",
+        "form": "10-Q",
+        "cik": 2488
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "AMD",
+      "common_stock_title": "Common Stock, $0.01 par value per share",
+      "exchange_as_filed": "The Nasdaq Global Select Market",
+      "source_sha256": "3e64e1da0d982951ac90f4732b4e6391b15fb0bea56ed46bd1487e0f96d18b8f"
+    },
+    {
+      "cusip": "032654105",
+      "issuer_in_fund_xml": [
+        "Analog Devices, Inc."
+      ],
+      "weight_pct": 3.88428,
+      "locator_hint": "ADI",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628125000125/adi-20250503.htm",
+        "filing_date": "2025-05-22",
+        "form": "10-Q",
+        "cik": 6281
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "ADI",
+      "common_stock_title": "Common Stock $0.16 2/3 par value per share",
+      "exchange_as_filed": "Nasdaq Global Select Market",
+      "source_sha256": "1d4993e09719a8a6dfdf5031d867c5bc2bebc1abc867d86d9bfb60b0c797ffa1"
+    },
+    {
+      "cusip": "038222105",
+      "issuer_in_fund_xml": [
+        "Applied Materials, Inc."
+      ],
+      "weight_pct": 4.068073,
+      "locator_hint": "AMAT",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/6951/000000695125000024/amat-20250427.htm",
+        "filing_date": "2025-05-22",
+        "form": "10-Q",
+        "cik": 6951
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "AMAT",
+      "common_stock_title": "Common Stock, par value $.01 per share",
+      "exchange_as_filed": "The NASDAQ Stock Market LLC",
+      "source_sha256": "d75ca1d0c6447799c1f750b69982e5fde53e2cfb951b2b7e1df1d8a9f90a7c58"
+    },
+    {
+      "cusip": "11135F101",
+      "issuer_in_fund_xml": [
+        "Broadcom, Inc."
+      ],
+      "weight_pct": 7.440164,
+      "locator_hint": "AVGO",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000021/avgo-20250202.htm",
+        "filing_date": "2025-03-12",
+        "form": "10-Q",
+        "cik": 1730168
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "AVGO",
+      "common_stock_title": "Common Stock, $0.001 par value",
+      "exchange_as_filed": "The NASDAQ Global Select Market",
+      "source_sha256": "096a4ac36266a18a2f3289e00e7f707c687cd9a76ceb46f6fd4bf1edc55943c5"
+    },
+    {
+      "cusip": "29362U104",
+      "issuer_in_fund_xml": [
+        "Entegris, Inc."
+      ],
+      "weight_pct": 1.967098,
+      "locator_hint": "ENTG",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1101302/000110130225000060/entg-20250329.htm",
+        "filing_date": "2025-05-07",
+        "form": "10-Q",
+        "cik": 1101302
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "ENTG",
+      "common_stock_title": "Common stock, $0.01 par value per share",
+      "exchange_as_filed": "The Nasdaq Stock Market LLC",
+      "source_sha256": "96b2e1b1ea2dce63f119a7da10c99a2a4f73210f97b8ff7c96b17f2995ea451d"
+    },
+    {
+      "cusip": "458140100",
+      "issuer_in_fund_xml": [
+        "Intel Corp."
+      ],
+      "weight_pct": 4.240622,
+      "locator_hint": "INTC",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000074/intc-20250329.htm",
+        "filing_date": "2025-04-25",
+        "form": "10-Q",
+        "cik": 50863
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "INTC",
+      "common_stock_title": "Common stock, $0.001 par value",
+      "exchange_as_filed": "Nasdaq Global Select Market",
+      "source_sha256": "47aa93be0210cfedb0ddbfd654d3888b7ab0a65e53657a2e6505e19498f79a8e"
+    },
+    {
+      "cusip": "482480100",
+      "issuer_in_fund_xml": [
+        "KLA Corp."
+      ],
+      "weight_pct": 4.249566,
+      "locator_hint": "KLAC",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000012/klac-20250331.htm",
+        "filing_date": "2025-05-01",
+        "form": "10-Q",
+        "cik": 319201
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "KLAC",
+      "common_stock_title": "Common Stock, $0.001 par value per share",
+      "exchange_as_filed": "The Nasdaq Stock Market, LLC",
+      "source_sha256": "57e90af3a4e6ee5655e72d82e26afd625e280c6ab860a281ef4db9901448e155"
+    },
+    {
+      "cusip": "512807306",
+      "issuer_in_fund_xml": [
+        "Lam Research Corp."
+      ],
+      "weight_pct": 4.197811,
+      "locator_hint": "LRCX",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000054/lrcx-20250330.htm",
+        "filing_date": "2025-04-25",
+        "form": "10-Q",
+        "cik": 707549
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "LRCX",
+      "common_stock_title": "Common Stock, Par Value $0.001 Per Share",
+      "exchange_as_filed": "The Nasdaq Stock Market",
+      "source_sha256": "49f8db472ea9ced64a2f80535ef900fde20aacc8995d9117cbe2d7177674b8c5"
+    },
+    {
+      "cusip": "518415104",
+      "issuer_in_fund_xml": [
+        "Lattice Semiconductor Corp."
+      ],
+      "weight_pct": 1.074028,
+      "locator_hint": "LSCC",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/855658/000143774925014540/lscc20250329_10q.htm",
+        "filing_date": "2025-05-05",
+        "form": "10-Q",
+        "cik": 855658
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "LSCC",
+      "common_stock_title": "Common Stock, $.01 par value",
+      "exchange_as_filed": "Nasdaq",
+      "source_sha256": "972d1f4d4c41bf4652551f16bf4c9e9809bec8c07dde158ad191db4c4684ac59"
+    },
+    {
+      "cusip": "55306N104",
+      "issuer_in_fund_xml": [
+        "MKS Instruments, Inc."
+      ],
+      "weight_pct": 0.808555,
+      "locator_hint": "MKSI",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1049502/000095017025066792/mksi-20250331.htm",
+        "filing_date": "2025-05-08",
+        "form": "10-Q",
+        "cik": 1049502
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "MKSI",
+      "common_stock_title": "Common Stock",
+      "exchange_as_filed": "Nasdaq Global Select Market",
+      "source_sha256": "966b41d7cc7d8d6a683135366007fdb907b699926ac46885ec5503f3c052f04e"
+    },
+    {
+      "cusip": "573874104",
+      "issuer_in_fund_xml": [
+        "Marvell Technology, Inc."
+      ],
+      "weight_pct": 2.971269,
+      "locator_hint": "MRVL",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563225000057/mrvl-20250201.htm",
+        "filing_date": "2025-03-12",
+        "form": "10-K",
+        "cik": 1835632
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "MRVL",
+      "common_stock_title": "Common stock, $0.002 par value per share",
+      "exchange_as_filed": "The Nasdaq Global Select Market",
+      "source_sha256": "906b767371c54156a1cc1dda2c478eb401b1bfd6ffdca397b81b88c40e29cfbe"
+    },
+    {
+      "cusip": "595017104",
+      "issuer_in_fund_xml": [
+        "Microchip Technology, Inc."
+      ],
+      "weight_pct": 3.644393,
+      "locator_hint": "MCHP",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/827054/000082705425000077/mchp-20250331.htm",
+        "filing_date": "2025-05-23",
+        "form": "10-K",
+        "cik": 827054
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "MCHP",
+      "common_stock_title": "Common Stock, $0.001 par value per share",
+      "exchange_as_filed": "NASDAQ Stock Market LLC",
+      "source_sha256": "be05b2c946f2232fc422704254ebe4faf26c909aebf1d97ac32080d96ee14797"
+    },
+    {
+      "cusip": "595112103",
+      "issuer_in_fund_xml": [
+        "Micron Technology, Inc."
+      ],
+      "weight_pct": 4.11211,
+      "locator_hint": "MU",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000009/mu-20250227.htm",
+        "filing_date": "2025-03-21",
+        "form": "10-Q",
+        "cik": 723125
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "MU",
+      "common_stock_title": "Common Stock, par value $0.10 per share",
+      "exchange_as_filed": "Nasdaq Global Select Market",
+      "source_sha256": "a993fe6c31c40ca598c89667969faf90256cd31329023a00eba6b38b35a1184d"
+    },
+    {
+      "cusip": "609839105",
+      "issuer_in_fund_xml": [
+        "Monolithic Power Systems, Inc."
+      ],
+      "weight_pct": 4.089913,
+      "locator_hint": "MPWR",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000143774925014522/mpwr20250331_10q.htm",
+        "filing_date": "2025-05-05",
+        "form": "10-Q",
+        "cik": 1280452
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "MPWR",
+      "common_stock_title": "Common Stock, par value $0.001 per share",
+      "exchange_as_filed": "NASDAQ",
+      "source_sha256": "b26b03f15ca9f81e6f30022d6adf7ae45f758be12b02d858a0da16f68af68b40"
+    },
+    {
+      "cusip": "67066G104",
+      "issuer_in_fund_xml": [
+        "NVIDIA Corp."
+      ],
+      "weight_pct": 7.68878,
+      "locator_hint": "NVDA",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+        "filing_date": "2025-02-26",
+        "form": "10-K",
+        "cik": 1045810
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "NVDA",
+      "common_stock_title": "Common Stock, $0.001 par value per share",
+      "exchange_as_filed": "The Nasdaq Global Select Market",
+      "source_sha256": "c61bc89fc37220c63c36bae2aa811021045e81b3c379559bdc09bde7126c70eb"
+    },
+    {
+      "cusip": "682189105",
+      "issuer_in_fund_xml": [
+        "ON Semiconductor Corp."
+      ],
+      "weight_pct": 2.565452,
+      "locator_hint": "ON",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1097864/000162828025022042/on-20250404.htm",
+        "filing_date": "2025-05-05",
+        "form": "10-Q",
+        "cik": 1097864
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "ON",
+      "common_stock_title": "Common Stock, par value $0.01 per share",
+      "exchange_as_filed": "The Nasdaq Stock Market LLC",
+      "source_sha256": "120a8caeb5c4728505be344b0b51f159a47eece033b50076cf6a407a5c2ac540"
+    },
+    {
+      "cusip": "683344105",
+      "issuer_in_fund_xml": [
+        "Onto Innovation, Inc."
+      ],
+      "weight_pct": 0.894247,
+      "locator_hint": "ONTO",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/704532/000095017025066934/onto-20250329.htm",
+        "filing_date": "2025-05-08",
+        "form": "10-Q",
+        "cik": 704532
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "ONTO",
+      "common_stock_title": "Common Stock, $0.001 par value per share",
+      "exchange_as_filed": "New York Stock Exchange",
+      "source_sha256": "1b1ef22fed918b69ed70a705adaae1454d152cf62f3b0b4bfca22930f396f4bb"
+    },
+    {
+      "cusip": "74736K101",
+      "issuer_in_fund_xml": [
+        "Qorvo, Inc."
+      ],
+      "weight_pct": 1.010913,
+      "locator_hint": "QRVO",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1604778/000160477825000041/rfmd-20250329.htm",
+        "filing_date": "2025-05-19",
+        "form": "10-K",
+        "cik": 1604778
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "QRVO",
+      "common_stock_title": "Common Stock, $0.0001 par value",
+      "exchange_as_filed": "The Nasdaq Stock Market LLC",
+      "source_sha256": "510b9196f8fbe3608071bc1d6b832517e152c3b3973462392ca3b1538d250504"
+    },
+    {
+      "cusip": "747525103",
+      "issuer_in_fund_xml": [
+        "QUALCOMM, Inc."
+      ],
+      "weight_pct": 6.921387,
+      "locator_hint": "QCOM",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000031/qcom-20250330.htm",
+        "filing_date": "2025-04-30",
+        "form": "10-Q",
+        "cik": 804328
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "QCOM",
+      "common_stock_title": "Common Stock, $0.0001 par value",
+      "exchange_as_filed": "The Nasdaq Stock Market LLC",
+      "source_sha256": "bacab8a4cb109ad2427d3e4312cf0aec288a22d6d286e5067bbcbd16e494faef"
+    },
+    {
+      "cusip": "83088M102",
+      "issuer_in_fund_xml": [
+        "Skyworks Solutions, Inc."
+      ],
+      "weight_pct": 1.558804,
+      "locator_hint": "SWKS",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/4127/000000412725000040/swks-20250328.htm",
+        "filing_date": "2025-05-07",
+        "form": "10-Q",
+        "cik": 4127
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "SWKS",
+      "common_stock_title": "Common Stock, par value $0.25 per share",
+      "exchange_as_filed": "Nasdaq Global Select Market",
+      "source_sha256": "b4f00f659e63d5e6caeeab4c66e88276b42df0585454e4bef4ea588df721c89b"
+    },
+    {
+      "cusip": "880770102",
+      "issuer_in_fund_xml": [
+        "Teradyne, Inc."
+      ],
+      "weight_pct": 1.959759,
+      "locator_hint": "TER",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/97210/000095017025062503/ter-20250330.htm",
+        "filing_date": "2025-05-02",
+        "form": "10-Q",
+        "cik": 97210
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "TER",
+      "common_stock_title": "Common Stock",
+      "exchange_as_filed": "Nasdaq Stock Market LLC",
+      "source_sha256": "e9716c11c0576b9ddad0907455047fdc9c13b03431bf11f4aa08d033da606b29"
+    },
+    {
+      "cusip": "882508104",
+      "issuer_in_fund_xml": [
+        "Texas Instruments, Inc."
+      ],
+      "weight_pct": 8.125584,
+      "locator_hint": "TXN",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000027/txn-20250331.htm",
+        "filing_date": "2025-04-24",
+        "form": "10-Q",
+        "cik": 97476
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "TXN",
+      "common_stock_title": "Common Stock, par value $1.00",
+      "exchange_as_filed": "The Nasdaq Global Select Market",
+      "source_sha256": "78de48e68afa6b8c41e488d5782b6416c5e6d37aa023d579611557d7acd5c8ba"
+    },
+    {
+      "cusip": "91347P105",
+      "issuer_in_fund_xml": [
+        "Universal Display Corp."
+      ],
+      "weight_pct": 0.919671,
+      "locator_hint": "OLED",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1005284/000095017025061835/oled-20250331.htm",
+        "filing_date": "2025-05-01",
+        "form": "10-Q",
+        "cik": 1005284
+      },
+      "status": "matched_issuer_and_single_common_class",
+      "ticker": "OLED",
+      "common_stock_title": "Common Stock, $0.01 par value",
+      "exchange_as_filed": "The Nasdaq Stock Market LLC",
+      "source_sha256": "eea216dc73689e74ec329591fcd1b20522ee2a4cf094dc113df90c0b7b737afa"
+    }
+  ]
+}
