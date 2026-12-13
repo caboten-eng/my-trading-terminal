@@ -68,7 +68,47 @@ def load(s,cache):
     ok=(f.Volume>0)&(f.Open>0)&(f.Low>0)&(f.Low<=f[['Open','Close']].min(axis=1))&(f.High>=f[['Open','Close']].max(axis=1))
     return f.where(ok)
 
-def study(stocks,cache):
+def shadow_entries(base,ranks,good,threshold=95):
+    """Classify transitions only across two observed, sufficiently covered sessions."""
+    visible=base&ranks.ge(threshold)
+    known_pair=ranks.notna()&ranks.shift().notna()
+    known_pair.loc[~(good&good.shift(fill_value=False)),:]=False
+    old_base=base.shift(fill_value=False)
+    old_visible=visible.shift(fill_value=False)
+    fresh=visible&~old_base&known_pair
+    promoted=visible&old_base&~old_visible&known_pair
+    persistent=visible&old_visible&known_pair
+    return dict(visible=visible,fresh=fresh,promoted=promoted,persistent=persistent,
+                unknown=visible&~known_pair,
+                base_fresh=base&~old_base&known_pair,base_continuing=base&old_base&known_pair)
+
+def shadow_stats(ex,masks,use):
+    flows={k:int(masks[k].loc[use].sum().sum()) for k in ('visible','fresh','promoted','persistent','unknown')}
+    flows['covered_days']=int(use.sum())
+    flows['mean_visible']=round(flows['visible']/flows['covered_days'],3) if flows['covered_days'] else None
+    rows={}
+    # Same-date comparisons: both a practical alternative (all visible) and a
+    # narrower alternative of the same age (e.g. other continuing base names).
+    for k,signals,age in (
+        ('fresh',masks['fresh'],masks['base_fresh']),
+        ('promoted',masks['promoted'],masks['base_continuing']),
+        ('first_rs95',masks['fresh']|masks['promoted'],None)):
+        def masked(m):return ex.where(m).loc[use]
+        e=masked(signals)
+        daily=e.mean(axis=1).dropna()
+        def pct(x):return round(100*float(x.mean()),3) if len(x) else None
+        def comparison(ctrl):
+            paired=daily.sub(masked(ctrl).mean(axis=1)).dropna()
+            # Sensitivity to a single favorable signal date; not a CI.
+            return dict(days=len(paired),mean_pct=pct(paired),
+                        omit_best_date_pct=pct(paired.drop(paired.idxmax())) if len(paired)>1 else None)
+        rows[k]=dict(signals=int(e.count().sum()),days=len(daily),unique_symbols=int(e.notna().any().sum()),
+                     excess_pct=pct(daily),
+                     relative_to_all_other_visible=comparison((masks['base_fresh']|masks['base_continuing'])&~masks['visible']),
+                     relative_to_same_age_other=comparison(age&~masks['visible']) if age is not None else None)
+    return dict(rows=rows,display_rows=flows)
+
+def study(stocks,cache,shadow=False):
     benchmark=load('1306.T',cache)
     ix=benchmark.index
     # Include only genuine dated bars. A mismatch around a split is not a return.
@@ -97,7 +137,8 @@ def study(stocks,cache):
     op=pd.DataFrame({s:f.Open for s,f in bars.items()},index=ix)
     stock_bad=~close.div(close.shift()).ge(.55)|~close.div(close.shift()).le(1.8)
     index_regime=np.where(benchmark.Close<benchmark.Close.rolling(200).mean(),'below_sma200','above_or_equal_sma200')
-    rows=[]
+    rows=[]; shadow_rows=[]
+    masks=shadow_entries(base,ranks,good) if shadow else None
     for n in HORIZONS:
         ok_market=~split_bad.rolling(n).sum().shift(-n).fillna(1).astype(bool)
         ok_stock=~stock_bad.rolling(n).sum().shift(-n).fillna(1).astype(bool)
@@ -120,14 +161,25 @@ def study(stocks,cache):
                             signals=int(e.count().sum()),signal_days=int(daily.size),
                             paired_vs_all_pct=round(100*float(paired.mean()),3) if len(paired) else None,
                             date_weighted_excess_pct=round(100*float(daily.mean()),3) if len(daily) else None))
-    return dict(status='exploratory_fixed_survivors',requested=len(stocks),loaded=len(bars),minimum_required=math.ceil(.8*len(stocks)),
+                    if masks is not None:
+                        shadow_rows.append(dict(phase=phase,regime=regime,horizon=n,round_trip_bps=int(fee*20_000),
+                                                **shadow_stats(ex,masks,use)))
+    result=dict(status='exploratory_fixed_survivors',requested=len(stocks),loaded=len(bars),minimum_required=math.ceil(.8*len(stocks)),
         eligible_days=int(good.loc[FIRST:].sum()),holdout_start=OOS,first=FIRST,cutoff=CUT,benchmark='1306.T',rows=rows)
+    if masks is not None:
+        result['rs95_shadow']=dict(rows=shadow_rows,mean_daily_counts_all_eligible_dates={
+            phase:{k:round(float(m.loc[good&(ix>=FIRST)&(ix>=OOS if phase=='holdout' else ix<OOS)].sum(axis=1).mean()),3)
+                   for k,m in masks.items() if k in ('visible','fresh','promoted','persistent','unknown')}
+            for phase in ('development','holdout')
+            if (good&(ix>=FIRST)&(ix>=OOS if phase=='holdout' else ix<OOS)).any()})
+    return result
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--snapshot',type=Path,default=ROOT/'results/screening_jp.json')
     p.add_argument('--download',action='store_true')
+    p.add_argument('--shadow',action='store_true',help='RS95 first-entry sensitivity, research only')
     p.add_argument('--snapshot-only',action='store_true')
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();a.cache.mkdir(parents=True,exist_ok=True)
@@ -137,7 +189,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=14) as ex:
             list(ex.map(lambda s:download(s,a.cache),['1306.T']+syms))
     result={'snapshot':live_snapshot(a.snapshot)}
-    if not a.snapshot_only:result['study']=study(syms,a.cache)
+    if not a.snapshot_only:result['study']=study(syms,a.cache,shadow=a.shadow)
     a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
 
 if __name__=='__main__':main()
