@@ -1,0 +1,13 @@
+{
+  "snapshot": {
+    "date": "2026-12-11",
+    "priced_symbols": 1536,
+    "all_snapshot_rows": 1537,
+    "counts": {
+      "70": 38,
+      "85": 19,
+      "90": 8,
+      "95": 2
+    }
+  }
+}
