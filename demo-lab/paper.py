@@ -9,9 +9,12 @@ COST=.001 # combined model cost per side, not an actual brokerage fee
 SLOTS=5
 RULES=('trend200','absorption')
 # Official JPX/NYSE calendar, verified for the initial paper period. See README.
-CALENDAR_THROUGH='2026-12-31'
-HOLIDAYS={'JP':{'2026-12-31'},'US':{'2026-12-25'}}
-EARLY_CLOSES={'US':{'2026-12-24':dt.time(13,30)}} # published close + verification buffer
+CALENDAR_THROUGH='2027-12-31'
+HOLIDAYS={
+ 'JP':{'2026-12-31',*('2027-'+x for x in '01-01 01-11 02-11 02-23 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23 12-31'.split())},
+ 'US':{'2026-12-25',*('2027-'+x for x in '01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-24'.split())},
+}
+EARLY_CLOSES={'US':{'2026-12-24':dt.time(13,30),'2027-11-26':dt.time(13,30)}} # published close + verification buffer
 def official_sessions(m,first,last):
  if last>CALENDAR_THROUGH:raise ValueError(f'{last}: refresh official exchange calendar')
  d=dt.date.fromisoformat(first);end=dt.date.fromisoformat(last)
@@ -37,6 +40,9 @@ def bars(cache,s):
 def price(r,col):
  return r is not None and isinstance(r[col],(float,int)) and math.isfinite(r[col]) and r[col]>0
 def valid(r):return r is not None and all(price(r,i) for i in range(1,6)) and r[3]<=min(r[1],r[4]) and max(r[1],r[4])<=r[2]
+def usable_open(r):
+ # Whole-day positive volume is a stale/non-trading bar check, not evidence of auction liquidity.
+ return price(r,1) and price(r,5)
 def tradable(r):return valid(r) and r[2]>r[3] # conservative proxy for fifth-close exits only
 def buy_order(symbol,date,ref,lot,budget):
  q=math.floor(budget/(ref*(1+COST)*lot))*lot
@@ -54,7 +60,7 @@ def sell(b,s,date,px,why):
  b['cash']+=x['qty']*px-fee
  b['trades'].append(dict(date=date,symbol=s,side='SELL',qty=x['qty'],price=px,fee=fee,reason=why))
 def buy(b,s,date,r,p):
- if not price(r,1) or r[1]>p['max_open']:return False
+ if not usable_open(r) or r[1]>p['max_open']:return False
  px=r[1];q=p['qty']
  fee=q*px*COST
  b['positions'][s]=dict(qty=q,price=r[4],entry=px,entry_date=date,days=0)
@@ -119,14 +125,14 @@ def step(b,date,dates,bm,allbars,events,lots,fx,anchor):
  for p in b['pending']:
   s=p['symbol'];r=allbars[s].get(date)
   if p['side']!='SELL' or s not in b['positions']:continue
-  if price(r,1):sell(b,s,date,r[1],'trend_exit_open_proxy')
+  if usable_open(r):sell(b,s,date,r[1],'trend_exit_open_proxy')
   else:track(b,s,date,'sell deferred: no tradable print')
  for p in b['pending']:
   s=p['symbol'];r=allbars[s].get(date)
   if p['side']!='BUY' or s in b['positions']:continue
   if len(b['positions'])>=SLOTS or 'qty' not in p or 'max_open' not in p:
    raise ValueError(f'{date} invalid frozen order for {s}')
-  if not buy(b,s,date,r,p):track(b,s,date,'buy expired: opening price absent or above pre-set cap')
+  if not buy(b,s,date,r,p):track(b,s,date,'buy expired: opening price absent, no recorded volume, or above pre-set cap')
  for s,x in list(b['positions'].items()):
   r=allbars[s][date];x['price']=r[4];x['days']+=1
   if b['strategy']=='absorption' and x['days']>=5:

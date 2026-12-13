@@ -1,5 +1,5 @@
 import datetime as dt,math,unittest
-from paper import seed,step,impulse,recovery200,COST,tradable,START,buy_order,buy,verified_todo
+from paper import seed,step,impulse,recovery200,COST,tradable,START,buy_order,buy,verified_todo,official_sessions,EARLY_CLOSES
 def mk():
  start=dt.date(2025,1,1)
  ds=[(start+dt.timedelta(days=x)).isoformat() for x in range(400)]
@@ -41,6 +41,8 @@ class Lab(unittest.TestCase):
   self.assertEqual(o['qty'],400)
   self.assertFalse(buy(b,'A',START,[START,2500,2600,2300,2350,100],o))
   self.assertEqual(b['trades'],[])
+  self.assertFalse(buy(b,'A',START,[START,1800,1800,1800,1800,0],o))
+  self.assertEqual(b['trades'],[])
   for high,low in [(1900,1700),(1800,1800)]:
    b=seed('JP','trend200')
    self.assertTrue(buy(b,'A',START,[START,1800,high,low,1800,2000],o))
@@ -52,7 +54,18 @@ class Lab(unittest.TestCase):
    verified_todo('JP',START,target,{target:row(target)})
   self.assertEqual(verified_todo('US','2026-12-24','2026-12-28',{'2026-12-28':row('2026-12-28')}),['2026-12-28'])
   with self.assertRaisesRegex(ValueError,'refresh official'):
-   verified_todo('JP','2026-12-30','2027-01-01',{})
+   verified_todo('JP','2027-12-30','2028-01-01',{})
+ def test_2027_calendar(self):
+  for m,n in [('JP',244),('US',251)]:
+   ds=list(official_sessions(m,'2027-01-01','2027-12-31'))
+   self.assertEqual(len(ds),n)
+   self.assertEqual(ds[0],'2027-01-04')
+   self.assertEqual(ds[-1],'2027-12-30' if m=='JP' else '2027-12-31')
+   with self.assertRaisesRegex(ValueError,'2027-01-04 official session missing'):
+    verified_todo(m,'2026-12-30' if m=='JP' else '2026-12-31','2027-01-05',{'2027-01-05':['2027-01-05',1,1,1,1,1]})
+  self.assertEqual(list(official_sessions('US','2027-11-25','2027-11-26')),['2027-11-26'])
+  self.assertEqual(EARLY_CLOSES['US']['2027-11-26'],dt.time(13,30))
+  self.assertEqual(list(official_sessions('US','2027-12-24','2027-12-26')),[])
  def test_fixed_rules(self):
   ds,d,make=mk(); h=list(make(100).values())[-22:]
   h[-1]=[d,98.8,99.9,98.5,99.8,150]
