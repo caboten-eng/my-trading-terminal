@@ -110,12 +110,15 @@ def study(stocks,cache):
                 sample=(ix>=FIRST)&((ix>=OOS) if phase=='holdout' else (ix<OOS))&good&ok_market&bm.notna()&exit_same_phase
                 for regime in ('all','below_sma200','above_or_equal_sma200'):
                     use=sample if regime=='all' else sample&(index_regime==regime)
+                    base_daily=ex.where(entry).loc[use].mean(axis=1)
                     for threshold in LEVELS:
                         e=ex.where(entry&ranks.ge(threshold)).loc[use]
                         daily=e.mean(axis=1).dropna()
+                        paired=daily.sub(base_daily.reindex(daily.index)).dropna()
                         rows.append(dict(phase=phase,regime=regime,horizon=n,round_trip_bps=int(fee*20_000),rs=threshold,
                             mean_candidates=round(float((base&ranks.ge(threshold)).sum(axis=1).loc[use].mean()),3) if use.any() else None,
                             signals=int(e.count().sum()),signal_days=int(daily.size),
+                            paired_vs_all_pct=round(100*float(paired.mean()),3) if len(paired) else None,
                             date_weighted_excess_pct=round(100*float(daily.mean()),3) if len(daily) else None))
     return dict(status='exploratory_fixed_survivors',requested=len(stocks),loaded=len(bars),minimum_required=math.ceil(.8*len(stocks)),
         eligible_days=int(good.loc[FIRST:].sum()),holdout_start=OOS,first=FIRST,cutoff=CUT,benchmark='1306.T',rows=rows)
