@@ -1,0 +1,47 @@
+[
+  {
+    "proxy": "XLK",
+    "series": "S000006415",
+    "period_of_report": "2024-12-31",
+    "fiscal_period_end": "2025-09-30",
+    "accepted_eastern": "2025-02-27T12:20:02",
+    "filed": "2025-02-27",
+    "index_url": "https://www.sec.gov/Archives/edgar/data/1064641/000175272425043813/0001752724-25-043813-index.htm",
+    "xml_sha256": "7dd303fda8610fb5b657d373403e79409868195c32876c9d76d6cd01238de5c3",
+    "eligible_equity_ids": 65,
+    "excluded": {
+      "outside_us_common_equity_proxy": 8
+    },
+    "eligible_pct_of_reported_net_assets": 96.31486
+  },
+  {
+    "proxy": "XLK",
+    "series": "S000006415",
+    "period_of_report": "2025-12-31",
+    "fiscal_period_end": "2026-09-30",
+    "accepted_eastern": "2026-02-26T16:47:04",
+    "filed": "2026-02-26",
+    "index_url": "https://www.sec.gov/Archives/edgar/data/1064641/000141036826020063/0001410368-26-020063-index.htm",
+    "xml_sha256": "01ce1b92b52f52176b26cde71c7d155e144fc94ee16bc8a50ba6e212dcc372b0",
+    "eligible_equity_ids": 66,
+    "excluded": {
+      "outside_us_common_equity_proxy": 7
+    },
+    "eligible_pct_of_reported_net_assets": 96.92089
+  },
+  {
+    "proxy": "SOXX",
+    "series": "S000004354",
+    "period_of_report": "2025-03-31",
+    "fiscal_period_end": "2025-03-31",
+    "accepted_eastern": "2025-05-27T10:41:20",
+    "filed": "2025-05-27",
+    "index_url": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425119804/0001752724-25-119804-index.htm",
+    "xml_sha256": "4f246020f54ed1437a4ab910068a00d54ef183204c439eb1b9f510497e4bcf1f",
+    "eligible_equity_ids": 23,
+    "excluded": {
+      "outside_us_common_equity_proxy": 11
+    },
+    "eligible_pct_of_reported_net_assets": 85.67852
+  }
+]
