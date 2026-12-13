@@ -688,6 +688,7 @@
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
   "priced_count": 522,
+  "broad_breadth": {"date": "2026-12-11", "requested": 4917, "current": 4819, "eligible": 4540, "high": 243, "low": 722, "by_exchange": {"NASDAQ": {"eligible": 2831, "high": 142, "low": 409}, "NYSE": {"eligible": 1518, "high": 99, "low": 283}, "AMEX": {"eligible": 191, "high": 2, "low": 30}}, "source": "TradingView", "method": "TV_US_COMMON_PRIMARY_52W_INTRADAY_EXTREMES_5PCT_V1"},
   "breadth": {
     "open_return_mean_pct": -0.237,
     "open_return_count": 522,

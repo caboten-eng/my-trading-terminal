@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from market_breadth import fetch as fetch_broad_breadth
 
 ROOT = Path(__file__).resolve().parent
 SCREEN = ROOT / 'results' / 'screening.json'
@@ -187,8 +188,22 @@ def main():
             op=float(matches.Open.iloc[-1]);cl=float(matches.Close.iloc[-1])
             if np.isfinite(op) and np.isfinite(cl) and op>0 and cl>0:
                 open_returns.append(100*(cl/op-1))
+    # Independent broad-market snapshot. Never replace good data with a stale or partial response.
+    broad = None
+    if OUT.exists():
+        try:
+            broad = json.loads(OUT.read_text(encoding='utf-8')).get('broad_breadth')
+        except (ValueError, OSError):
+            pass
+    if reference is not None and len(reference):
+        target = str(pd.Timestamp(reference.index[-1]).date())
+        if not broad or broad.get('date', '') < target:
+            try:
+                broad = fetch_broad_breadth(target)
+            except Exception as exc:
+                print("Broad-market data retained:", str(exc)[:180])
     output={
-        'market_lights':lights,'distribution':dist,
+        'market_lights':lights,'broad_breadth':broad,'distribution':dist,
         'updated_at':datetime.now(timezone.utc).isoformat(),
         'price_date':max(dates) if dates else None,
         'universe_label':'現在の米国株スクリーナー対象銘柄',
