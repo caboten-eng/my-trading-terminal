@@ -9,9 +9,9 @@
       "initial_jpy": 5000000,
       "cash": 5000000,
       "nav": 5000000,
-      "nav_jpy": 5000000,
-      "last_session": null,
-      "status": "awaiting_first_session",
+      "nav_jpy": 5000000.0,
+      "last_session": "2026-12-14",
+      "status": "active",
       "positions": {},
       "pending": [],
       "trades": [],
@@ -21,9 +21,24 @@
           "nav": 5000000,
           "nav_jpy": 5000000,
           "benchmark": 100.0
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 101.1337868655079
         }
       ],
-      "weeks": [],
+      "weeks": [
+        {
+          "week": "2026-W51",
+          "local_return": 0.0,
+          "jpy_return": 0.0,
+          "benchmark_return": 0.011337868655078909,
+          "trades": 0,
+          "max_drawdown": 0
+        }
+      ],
       "skips": []
     },
     {
@@ -34,9 +49,9 @@
       "initial_jpy": 5000000,
       "cash": 5000000,
       "nav": 5000000,
-      "nav_jpy": 5000000,
-      "last_session": null,
-      "status": "awaiting_first_session",
+      "nav_jpy": 5000000.0,
+      "last_session": "2026-12-14",
+      "status": "active",
       "positions": {},
       "pending": [],
       "trades": [],
@@ -46,9 +61,24 @@
           "nav": 5000000,
           "nav_jpy": 5000000,
           "benchmark": 100.0
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 101.1337868655079
         }
       ],
-      "weeks": [],
+      "weeks": [
+        {
+          "week": "2026-W51",
+          "local_return": 0.0,
+          "jpy_return": 0.0,
+          "benchmark_return": 0.011337868655078909,
+          "trades": 0,
+          "max_drawdown": 0
+        }
+      ],
       "skips": []
     },
     {
@@ -124,35 +154,35 @@
     "JP": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-11",
-      "data_sha256": "65171a8a4ef9926892c94799162e41b5f53498f53d8a9edef7fb55f1b51a82c0"
+      "session": "2026-12-14",
+      "data_sha256": "fa98a08f1cdeca3e422e75a438860f5eb17b096e7f24fa34864f13776de79729"
     },
     "US": {
       "requested": 15,
       "eligible": 15,
       "session": "2026-12-11",
-      "data_sha256": "ea5511651e13ddca9acf7b582d75811590fa60fe57a338b815a4ab0943eec09a"
+      "data_sha256": "da233bca88c1e507be5f641a78f6035029ae98dcbfef0bbf8b413c8f5bd1ff16"
     }
   },
-  "updated_at": "2026-12-12T07:58:02+00:00",
+  "updated_at": "2026-12-14T09:35:08+00:00",
   "terminal_sources": {
     "JP": {
-      "git": "5b0234471cb7d63a3388f3900e03970bc1a7366b",
+      "git": "b608f4b069c27abbbf5998e33a87f9a613f68eae",
       "scanner": "results/ma200_jp.json",
       "updated_at": "2026-12-12T04:25:37.501332+00:00",
       "sha256": "ff3cbd0f4bfbabe81a3b16f0c8dc738a3629f6806484972b06cd2cbdcb9d7694",
       "analyzed": 1536,
-      "matching_bar_rows": 42,
-      "matching_same_day_crosses": 3
-    },
-    "US": {
-      "git": "5b0234471cb7d63a3388f3900e03970bc1a7366b",
-      "scanner": "results/ma200_us.json",
-      "updated_at": "2026-12-11T18:54:45.142324+00:00",
-      "sha256": "f9e5ebb7f6eb2d8121ee1425407f9e514ab7b595f700d5fde8760c8dfc401c95",
-      "analyzed": 525,
       "matching_bar_rows": 0,
       "matching_same_day_crosses": 0
+    },
+    "US": {
+      "git": "b608f4b069c27abbbf5998e33a87f9a613f68eae",
+      "scanner": "results/ma200_us.json",
+      "updated_at": "2026-12-12T17:35:35.664323+00:00",
+      "sha256": "b1016a3dde8bfb3bb7d4b8207995cbe27647083acab96604e96e45f8e66f2362",
+      "analyzed": 524,
+      "matching_bar_rows": 27,
+      "matching_same_day_crosses": 2
     }
   },
   "production_comparisons": {
