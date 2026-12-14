@@ -1,0 +1,57 @@
+{
+  "audit": [
+    {
+      "proxy": "XLI",
+      "series": "S000006413",
+      "period_of_report": "2025-03-31",
+      "fiscal_period_end": "2025-09-30",
+      "accepted_eastern": "2025-05-28T13:34:02",
+      "filed": "2025-05-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1064641/000175272425125092/0001752724-25-125092-index.htm",
+      "xml_sha256": "8dbc5dd304dc3360f341af544a5a95a57c63906af5df540a6df072b97869ad15",
+      "eligible_equity_ids": 73,
+      "excluded": {
+        "outside_us_common_equity_proxy": 8
+      },
+      "eligible_pct_of_reported_net_assets": 93.39953,
+      "first_eligible_nyse_session": "2025-05-29",
+      "overlap_vs_soxx_2025_03_31": 0
+    },
+    {
+      "proxy": "XLI",
+      "series": "S000006413",
+      "period_of_report": "2025-06-30",
+      "fiscal_period_end": "2025-09-30",
+      "accepted_eastern": "2025-08-28T12:01:04",
+      "filed": "2025-08-28",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1064641/000175272425211044/0001752724-25-211044-index.htm",
+      "xml_sha256": "3825dfff22a5754753d180625b6da5d416a7510bedc6e0405a1b6c17cad06cf1",
+      "eligible_equity_ids": 74,
+      "excluded": {
+        "outside_us_common_equity_proxy": 8
+      },
+      "eligible_pct_of_reported_net_assets": 92.41272,
+      "first_eligible_nyse_session": "2025-08-29",
+      "overlap_vs_soxx_2025_03_31": 0
+    },
+    {
+      "proxy": "XLI",
+      "series": "S000006413",
+      "period_of_report": "2025-09-30",
+      "fiscal_period_end": "2025-09-30",
+      "accepted_eastern": "2025-11-26T10:18:19",
+      "filed": "2025-11-26",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1064641/000141036825031986/0001410368-25-031986-index.htm",
+      "xml_sha256": "29b4453f0cd880c351e83b91a383a77aeec37de954a8b5b455cb30cc3555f340",
+      "eligible_equity_ids": 74,
+      "excluded": {
+        "outside_us_common_equity_proxy": 9
+      },
+      "eligible_pct_of_reported_net_assets": 92.59515,
+      "first_eligible_nyse_session": "2025-11-28",
+      "overlap_vs_soxx_2025_03_31": 0
+    }
+  ],
+  "xli_shared_all_three": 73,
+  "xli_total_distinct": 75
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "proxy": "XLI",
+    "file": "000175272425125092.xml",
+    "expected_series": "S000006413",
+    "accepted_et": "2025-05-28T13:34:02",
+    "filed_date": "2025-05-28",
+    "index_report_date": "2025-03-31",
+    "source": "https://www.sec.gov/Archives/edgar/data/1064641/000175272425125092/0001752724-25-125092-index.htm"
+  },
+  {
+    "proxy": "XLI",
+    "file": "000175272425211044.xml",
+    "expected_series": "S000006413",
+    "accepted_et": "2025-08-28T12:01:04",
+    "filed_date": "2025-08-28",
+    "index_report_date": "2025-06-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/1064641/000175272425211044/0001752724-25-211044-index.htm"
+  },
+  {
+    "proxy": "XLI",
+    "file": "000141036825031986.xml",
+    "expected_series": "S000006413",
+    "accepted_et": "2025-11-26T10:18:19",
+    "filed_date": "2025-11-26",
+    "index_report_date": "2025-09-30",
+    "source": "https://www.sec.gov/Archives/edgar/data/1064641/000141036825031986/0001410368-25-031986-index.htm"
+  }
+]
