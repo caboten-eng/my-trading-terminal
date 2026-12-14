@@ -89,9 +89,9 @@
       "initial_jpy": 5000000,
       "cash": 31009.6750186058,
       "nav": 31009.6750186058,
-      "nav_jpy": 5000000,
-      "last_session": null,
-      "status": "awaiting_first_session",
+      "nav_jpy": 5009923.020298739,
+      "last_session": "2026-12-14",
+      "status": "active",
       "positions": {},
       "pending": [],
       "trades": [],
@@ -101,10 +101,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5000000,
           "benchmark": 100.0
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5009923.020298739,
+          "benchmark": 98.8855668453497
         }
       ],
-      "weeks": [],
-      "skips": []
+      "weeks": [
+        {
+          "week": "2026-W51",
+          "local_return": 0.0,
+          "jpy_return": 0.001984604059747763,
+          "benchmark_return": -0.011144331546502961,
+          "trades": 0,
+          "max_drawdown": 0
+        }
+      ],
+      "skips": [],
+      "fx_as_of": "2026-12-11",
+      "fx_rate": 161.55999755859375
     },
     {
       "market": "US",
@@ -114,9 +131,9 @@
       "initial_jpy": 5000000,
       "cash": 31009.6750186058,
       "nav": 31009.6750186058,
-      "nav_jpy": 5000000,
-      "last_session": null,
-      "status": "awaiting_first_session",
+      "nav_jpy": 5009923.020298739,
+      "last_session": "2026-12-14",
+      "status": "active",
       "positions": {},
       "pending": [],
       "trades": [],
@@ -126,10 +143,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5000000,
           "benchmark": 100.0
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5009923.020298739,
+          "benchmark": 98.8855668453497
         }
       ],
-      "weeks": [],
-      "skips": []
+      "weeks": [
+        {
+          "week": "2026-W51",
+          "local_return": 0.0,
+          "jpy_return": 0.001984604059747763,
+          "benchmark_return": -0.011144331546502961,
+          "trades": 0,
+          "max_drawdown": 0
+        }
+      ],
+      "skips": [],
+      "fx_as_of": "2026-12-11",
+      "fx_rate": 161.55999755859375
     }
   ],
   "research": [
@@ -155,19 +189,19 @@
       "requested": 15,
       "eligible": 15,
       "session": "2026-12-14",
-      "data_sha256": "fa98a08f1cdeca3e422e75a438860f5eb17b096e7f24fa34864f13776de79729"
+      "data_sha256": "df9b8368ccf53e9a2568205750f2a1b1ff434ce29038ed8eaada4a652a82ffea"
     },
     "US": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-11",
-      "data_sha256": "da233bca88c1e507be5f641a78f6035029ae98dcbfef0bbf8b413c8f5bd1ff16"
+      "session": "2026-12-14",
+      "data_sha256": "39e7d0b41468d12b180ad2f49047263cb26555e252a1d66d4abeee5f10b73484"
     }
   },
-  "updated_at": "2026-12-14T09:35:08+00:00",
+  "updated_at": "2026-12-14T21:35:14+00:00",
   "terminal_sources": {
     "JP": {
-      "git": "b608f4b069c27abbbf5998e33a87f9a613f68eae",
+      "git": "869534f694fdd619d306a59cb6346686bc9210c6",
       "scanner": "results/ma200_jp.json",
       "updated_at": "2026-12-12T04:25:37.501332+00:00",
       "sha256": "ff3cbd0f4bfbabe81a3b16f0c8dc738a3629f6806484972b06cd2cbdcb9d7694",
@@ -176,13 +210,13 @@
       "matching_same_day_crosses": 0
     },
     "US": {
-      "git": "b608f4b069c27abbbf5998e33a87f9a613f68eae",
+      "git": "869534f694fdd619d306a59cb6346686bc9210c6",
       "scanner": "results/ma200_us.json",
       "updated_at": "2026-12-12T17:35:35.664323+00:00",
       "sha256": "b1016a3dde8bfb3bb7d4b8207995cbe27647083acab96604e96e45f8e66f2362",
       "analyzed": 524,
-      "matching_bar_rows": 27,
-      "matching_same_day_crosses": 2
+      "matching_bar_rows": 0,
+      "matching_same_day_crosses": 0
     }
   },
   "production_comparisons": {
