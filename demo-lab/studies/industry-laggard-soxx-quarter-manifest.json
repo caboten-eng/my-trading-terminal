@@ -1,0 +1,83 @@
+[
+  {
+    "proxy": "SOXX",
+    "file": "000175272425043848.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2024-12-31",
+    "accepted_et": "2025-02-27 12:21:45",
+    "filed_date": "2025-02-27",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425043848/0001752724-25-043848-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000175272425119804.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2025-03-31",
+    "accepted_et": "2025-05-27 10:41:20",
+    "filed_date": "2025-05-27",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425119804/0001752724-25-119804-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000175272425210398.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2025-06-30",
+    "accepted_et": "2025-08-28 10:45:08",
+    "filed_date": "2025-08-28",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000175272425210398/0001752724-25-210398-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169125007653.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2025-09-30",
+    "accepted_et": "2025-11-26 12:01:37",
+    "filed_date": "2025-11-26",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169125007653/0002071691-25-007653-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169126004253.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2025-12-31",
+    "accepted_et": "2026-02-25 11:14:58",
+    "filed_date": "2026-02-25",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126004253/0002071691-26-004253-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169126012504.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2026-03-31",
+    "accepted_et": "2026-05-28 10:14:29",
+    "filed_date": "2026-05-28",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126012504/0002071691-26-012504-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169126015796.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2025-09-30",
+    "accepted_et": "2026-07-13 10:48:21",
+    "filed_date": "2026-07-13",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126015796/0002071691-26-015796-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169126019781.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2026-06-30",
+    "accepted_et": "2026-08-25 10:11:08",
+    "filed_date": "2026-08-25",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126019781/0002071691-26-019781-index.htm"
+  },
+  {
+    "proxy": "SOXX",
+    "file": "000207169126029080.xml",
+    "expected_series": "S000004354",
+    "index_report_date": "2026-09-30",
+    "accepted_et": "2026-11-27 13:42:54",
+    "filed_date": "2026-11-27",
+    "source": "https://www.sec.gov/Archives/edgar/data/1100663/000207169126029080/0002071691-26-029080-index.htm"
+  }
+]
