@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T08:57:27.709152+00:00",
+  "updated_at": "2026-12-16T05:11:49.027453+00:00",
   "total": 1537,
   "passed": 208,
   "setup_passed": 0,
@@ -555,9 +555,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 24537238626.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 19158732165.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -7999,7 +7999,7 @@
       "SIMPLE_RANGE_SHRINK": true,
       "SIMPLE_VOLUME_SHRINK": true,
       "SIMPLE_VCP_SHAPE": true,
-      "SIMPLE_RANGE_5D_PCT": 4.56,
+      "SIMPLE_RANGE_5D_PCT": 4.6,
       "SIMPLE_PREV_RANGE_5D_PCT": 8.13,
       "SIMPLE_VOLUME_5D_RATIO": 0.893,
       "SIMPLE_PIVOT_NEAR": false,
@@ -19370,9 +19370,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 1593701955656.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1672028330608.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -19912,9 +19912,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 41449362231.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 45324602667.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -30210,9 +30210,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 583422917801.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 658712689717.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -33462,9 +33462,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 10659776489681.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 11381823391125.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -34546,9 +34546,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 3264640777610.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 3541816317876.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -35088,9 +35088,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 50137419360.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 49625813040.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -36196,7 +36196,7 @@
         {
           "date": "2026-08-03",
           "close": 1666.28,
-          "ma200": 1322.88
+          "ma200": 1322.87
         },
         {
           "date": "2026-08-04",
@@ -36743,7 +36743,7 @@
         {
           "date": "2026-08-04",
           "close": 1909.08,
-          "ma200": 1388.14
+          "ma200": 1388.13
         },
         {
           "date": "2026-08-05",
@@ -39966,9 +39966,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 2635769761350.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 2808821312314.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -45928,9 +45928,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 385371338618.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 401800374747.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -52968,9 +52968,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 34496102850.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 31741275450.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -62724,9 +62724,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 105327705395.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 118428293465.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -63325,7 +63325,7 @@
         {
           "date": "2026-08-13",
           "close": 2917.0,
-          "ma200": 2367.52
+          "ma200": 2367.53
         },
         {
           "date": "2026-08-14",
@@ -64892,9 +64892,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 4723982082462.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 4895225312250.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -67851,7 +67851,7 @@
         {
           "date": "2026-10-09",
           "close": 4440.0,
-          "ma200": 3282.39
+          "ma200": 3282.38
         },
         {
           "date": "2026-10-13",
@@ -76812,9 +76812,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 52071685259.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 52412860656.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -78522,7 +78522,7 @@
         {
           "date": "2026-08-20",
           "close": 3686.58,
-          "ma200": 3021.0
+          "ma200": 3020.99
         },
         {
           "date": "2026-08-21",
@@ -88736,9 +88736,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 755149981635.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 766802370600.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -91988,9 +91988,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 3551175126450.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 3776459866956.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -92530,9 +92530,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 228626248500.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 245274929160.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -94698,9 +94698,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 49274312956.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 54688997790.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -102490,7 +102490,7 @@
         {
           "date": "2026-09-28",
           "close": 67850.0,
-          "ma200": 69416.51
+          "ma200": 69416.5
         },
         {
           "date": "2026-09-29",
@@ -103912,9 +103912,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 1407594776448.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1542590396172.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -104658,7 +104658,7 @@
         {
           "date": "2026-09-28",
           "close": 5035.0,
-          "ma200": 4573.94
+          "ma200": 4573.93
         },
         {
           "date": "2026-09-29",
@@ -107164,9 +107164,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 49668141116.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 58449082864.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -107706,9 +107706,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 2601196108272.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 2819937931394.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -108790,9 +108790,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 101831305265.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 108829529610.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -109874,9 +109874,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 4214672209996.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 4713766413440.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -110958,9 +110958,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 871815120912.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1002323439372.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -121798,9 +121798,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 56378001750.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 67653602100.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -124508,9 +124508,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 6315709891215.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 6524724765580.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -127218,9 +127218,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 209810818908.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 224101744622.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -133619,7 +133619,7 @@
         {
           "date": "2026-12-07",
           "close": 3620.0,
-          "ma200": 3133.46
+          "ma200": 3133.47
         },
         {
           "date": "2026-12-08",
@@ -139142,9 +139142,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 6050554231860.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 5854373373304.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -140768,9 +140768,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 445874904646.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 463115478891.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -144020,9 +144020,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 262731573000.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 289004730300.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -146188,9 +146188,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 523509368954.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 532132529370.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -151608,9 +151608,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 311701235400.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 296253720000.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -154318,9 +154318,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 77312126982.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 75741184158.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -155402,9 +155402,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 640799248658.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 636960615971.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -171120,9 +171120,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 1418235935175.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1511213882217.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -182526,7 +182526,7 @@
         {
           "date": "2026-08-03",
           "close": 2507.02,
-          "ma200": 2272.0
+          "ma200": 2271.99
         },
         {
           "date": "2026-08-04",
@@ -186292,9 +186292,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 215624995380.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 215979933644.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -186834,9 +186834,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 157282662030.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 195528933860.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -193647,7 +193647,7 @@
         {
           "date": "2026-10-28",
           "close": 5430.0,
-          "ma200": 5387.64
+          "ma200": 5387.65
         },
         {
           "date": "2026-10-29",
@@ -200926,9 +200926,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 223529843276.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 231687690664.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -203438,7 +203438,7 @@
         {
           "date": "2026-11-09",
           "close": 14316.0,
-          "ma200": 14299.18
+          "ma200": 14299.17
         },
         {
           "date": "2026-11-10",
@@ -211766,9 +211766,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 652661272683.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 603079728604.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -215560,9 +215560,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 132871978880.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 125757976356.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -242660,9 +242660,9 @@
       "UNIFIED_READY": false,
       "PASS": true,
       "SETUP_PASS": false,
-      "MarketCap": 3550127812569.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 3571586945222.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -249706,9 +249706,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 68006687400.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 58898355471.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -250248,9 +250248,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 323080289078.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 340105422878.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -262172,9 +262172,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 3711355356388.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 3797250341742.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -262611,7 +262611,7 @@
         {
           "date": "2026-12-07",
           "close": 2981.5,
-          "ma200": 2724.43
+          "ma200": 2724.42
         },
         {
           "date": "2026-12-08",
@@ -277522,7 +277522,7 @@
         {
           "date": "2026-09-15",
           "close": 2314.43,
-          "ma200": 2315.05
+          "ma200": 2315.06
         },
         {
           "date": "2026-09-16",
@@ -277890,9 +277890,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 1139539241952.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1145650632276.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -280600,9 +280600,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 143374766175.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 150041227650.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -282226,9 +282226,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 61138435386.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 63162993780.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -291982,9 +291982,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 35315942464.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 36895496176.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -307158,9 +307158,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 91711588514.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 91867666779.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -308784,9 +308784,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 286130706492.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 300519249054.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -310410,9 +310410,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 299924823770.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 312127332660.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -317456,9 +317456,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 560947670628.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 555287447090.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -319624,9 +319624,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 122262285600.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 119127355200.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -321250,9 +321250,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 115381094985.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 123960443325.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -321792,9 +321792,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 577271196900.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 565155676150.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -338052,9 +338052,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 28529377324.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 28321622425.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -341846,9 +341846,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 427470498928.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 412839937380.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -342388,9 +342388,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 57079844130.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 62978397180.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -350518,9 +350518,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 71930880286.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 81184592896.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -357564,9 +357564,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 62701309440.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 63599510016.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -358648,9 +358648,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 30628457184.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 29082606384.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -359190,9 +359190,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 90142348460.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 93360143784.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -380870,9 +380870,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 33539071140.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 36166874652.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -385797,7 +385797,7 @@
         {
           "date": "2026-08-10",
           "close": 2668.24,
-          "ma200": 2728.81
+          "ma200": 2728.8
         },
         {
           "date": "2026-08-12",
@@ -408512,9 +408512,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 24287179840.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 25209788220.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -409054,9 +409054,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 37020366820.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 36733246994.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -411222,9 +411222,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 18199438504.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 19246612165.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -416539,7 +416539,7 @@
         {
           "date": "2026-12-07",
           "close": 5070.0,
-          "ma200": 4630.19
+          "ma200": 4630.18
         },
         {
           "date": "2026-12-08",
@@ -422658,7 +422658,7 @@
         {
           "date": "2026-08-12",
           "close": 4831.69,
-          "ma200": 4949.01
+          "ma200": 4949.02
         },
         {
           "date": "2026-08-13",
@@ -428800,7 +428800,7 @@
         {
           "date": "2026-10-06",
           "close": 36020.0,
-          "ma200": 39439.85
+          "ma200": 39439.84
         },
         {
           "date": "2026-10-07",
@@ -432360,9 +432360,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 109928478520.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 96574441600.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -436696,9 +436696,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 34358642580.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 35669686500.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -438864,9 +438864,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 48347677611.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 45474503901.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -443319,7 +443319,7 @@
         {
           "date": "2026-08-31",
           "close": 1414.75,
-          "ma200": 1187.62
+          "ma200": 1187.61
         },
         {
           "date": "2026-09-01",
@@ -444284,9 +444284,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 143520913850.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 147117226620.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -444970,7 +444970,7 @@
         {
           "date": "2026-09-07",
           "close": 1851.0,
-          "ma200": 1899.44
+          "ma200": 1899.45
         },
         {
           "date": "2026-09-08",
@@ -452468,7 +452468,7 @@
         {
           "date": "2026-08-12",
           "close": 62744.73,
-          "ma200": 63315.9
+          "ma200": 63315.91
         },
         {
           "date": "2026-08-13",
@@ -452623,7 +452623,7 @@
         {
           "date": "2026-09-29",
           "close": 56680.0,
-          "ma200": 64577.17
+          "ma200": 64577.18
         },
         {
           "date": "2026-09-30",
@@ -455666,9 +455666,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 124071646210.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 120269057446.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -466506,9 +466506,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 290834490080.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 225020650730.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -473552,9 +473552,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 52640724348.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 52346313138.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -484934,9 +484934,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 11759294435382.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 11779041361386.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -497504,7 +497504,7 @@
         {
           "date": "2026-08-26",
           "close": 2480.31,
-          "ma200": 1677.74
+          "ma200": 1677.75
         },
         {
           "date": "2026-08-27",
@@ -502278,9 +502278,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 127232345250.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 133854570080.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -516370,9 +516370,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 591329644268.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 596053083800.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -526668,9 +526668,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 32144000658.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 30301755561.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -535340,9 +535340,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 385308517948.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 390186590815.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -540502,7 +540502,7 @@
         {
           "date": "2026-10-21",
           "close": 12465.0,
-          "ma200": 11940.82
+          "ma200": 11940.81
         },
         {
           "date": "2026-10-22",
@@ -545245,7 +545245,7 @@
         {
           "date": "2026-09-08",
           "close": 3298.03,
-          "ma200": 3458.21
+          "ma200": 3458.22
         },
         {
           "date": "2026-09-09",
@@ -551058,9 +551058,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 832256232834.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 810671935831.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -551929,7 +551929,7 @@
         {
           "date": "2026-11-04",
           "close": 11900.0,
-          "ma200": 12966.54
+          "ma200": 12966.55
         },
         {
           "date": "2026-11-05",
@@ -563535,7 +563535,7 @@
       "SIMPLE_RANGE_SHRINK": false,
       "SIMPLE_VOLUME_SHRINK": false,
       "SIMPLE_VCP_SHAPE": false,
-      "SIMPLE_RANGE_5D_PCT": 1.91,
+      "SIMPLE_RANGE_5D_PCT": 3.19,
       "SIMPLE_PREV_RANGE_5D_PCT": 1.71,
       "SIMPLE_VOLUME_5D_RATIO": 1.833,
       "SIMPLE_PIVOT_NEAR": true,
@@ -564006,14 +564006,14 @@
       "VCP_STAGE": "完成候補",
       "VCP_PB1_PCT": 5.88,
       "VCP_PB2_PCT": 5.79,
-      "VCP_PB3_PCT": 2.62,
+      "VCP_PB3_PCT": 3.09,
       "VCP_PB_SHRINK": true,
-      "VCP_PB_RATIO": 0.446,
+      "VCP_PB_RATIO": 0.526,
       "VCP_CANDIDATE": true,
       "SWING_VCP_SCORE": 3,
       "SWING_VCP_READY": false,
       "SWING_VCP_FINAL_TIGHT": true,
-      "SWING_VCP_RANGE_10D_PCT": 2.2,
+      "SWING_VCP_RANGE_10D_PCT": 3.19,
       "SWING_VCP_RANGE_TIGHT": true,
       "SWING_VCP_PIVOT_READY": true,
       "SWING_VCP_CANDIDATE": false,
@@ -569486,9 +569486,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 228623951168.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 218249057013.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -571112,9 +571112,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 17850496031.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 18377466750.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -581410,9 +581410,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 656186187522.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 633843274951.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -590082,9 +590082,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 867579026390.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 836177510440.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -590624,9 +590624,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 41864712792.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 41880808612.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -599365,7 +599365,7 @@
         {
           "date": "2026-08-17",
           "close": 3553.35,
-          "ma200": 3656.52
+          "ma200": 3656.53
         },
         {
           "date": "2026-08-18",
@@ -604716,9 +604716,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 311072186274.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 305608788930.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -605125,7 +605125,7 @@
         {
           "date": "2026-11-27",
           "close": 4058.0,
-          "ma200": 4258.73
+          "ma200": 4258.74
         },
         {
           "date": "2026-11-30",
@@ -622602,9 +622602,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 26041425225.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 26265437485.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -623144,9 +623144,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 260135893200.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 226789073280.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -632358,9 +632358,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 30919734440.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 31113274370.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -632911,7 +632911,7 @@
       "SIMPLE_RANGE_SHRINK": true,
       "SIMPLE_VOLUME_SHRINK": true,
       "SIMPLE_VCP_SHAPE": true,
-      "SIMPLE_RANGE_5D_PCT": 2.15,
+      "SIMPLE_RANGE_5D_PCT": 2.2,
       "SIMPLE_PREV_RANGE_5D_PCT": 3.68,
       "SIMPLE_VOLUME_5D_RATIO": 0.804,
       "SIMPLE_PIVOT_NEAR": false,
@@ -635068,9 +635068,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 170328419820.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 153840796875.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -643198,9 +643198,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 60088824570.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 68131416444.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -643740,9 +643740,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 19578767467.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 18851758051.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -660234,7 +660234,7 @@
         {
           "date": "2026-10-06",
           "close": 2211.0,
-          "ma200": 2401.48
+          "ma200": 2401.47
         },
         {
           "date": "2026-10-07",
@@ -661626,9 +661626,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 518207283812.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 504186644396.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -666504,9 +666504,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 86218923105.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 78483604185.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -668672,9 +668672,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 5047122459900.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 5322254406270.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -669214,9 +669214,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 32788355877.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 32949413416.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -675395,7 +675395,7 @@
         {
           "date": "2026-10-01",
           "close": 1724.0,
-          "ma200": 1724.29
+          "ma200": 1724.28
         },
         {
           "date": "2026-10-02",
@@ -679981,13 +679981,13 @@
         {
           "date": "2026-12-15",
           "close": 2514.0,
-          "ma200": 2521.82
+          "ma200": 2521.83
         }
       ],
       "Price": 2514.0,
       "MA50": 2568.28,
       "MA150": 2545.76,
-      "MA200": 2521.82,
+      "MA200": 2521.83,
       "Trend_PASS": false,
       "RS_raw": -0.0218,
       "VCP_SCORE": 0,
@@ -680054,9 +680054,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 54385937364.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 54536345298.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -685474,9 +685474,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 76168737571.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 75959886730.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -691436,9 +691436,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 60154297190.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 67849654650.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -693604,9 +693604,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 283710858151.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 276594856833.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -694146,9 +694146,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 29531611278.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 31552340787.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -697398,9 +697398,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 53882402700.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 49545119610.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -705528,9 +705528,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 82266184472.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 78756989778.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -711490,9 +711490,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 566541011883.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 581183670390.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -727432,7 +727432,7 @@
         {
           "date": "2026-10-02",
           "close": 4884.0,
-          "ma200": 5739.87
+          "ma200": 5739.88
         },
         {
           "date": "2026-10-05",
@@ -728834,9 +728834,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 140400357475.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 117627827765.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -733712,9 +733712,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 193784893852.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 173873687769.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -746522,7 +746522,7 @@
         {
           "date": "2026-11-09",
           "close": 40880.0,
-          "ma200": 59436.05
+          "ma200": 59436.06
         },
         {
           "date": "2026-11-10",
@@ -746542,7 +746542,7 @@
         {
           "date": "2026-11-13",
           "close": 44130.0,
-          "ma200": 59387.87
+          "ma200": 59387.88
         },
         {
           "date": "2026-11-16",
@@ -746647,13 +746647,13 @@
         {
           "date": "2026-12-15",
           "close": 44160.0,
-          "ma200": 58702.33
+          "ma200": 58702.34
         }
       ],
       "Price": 44160.0,
       "MA50": 47574.0,
       "MA150": 57480.17,
-      "MA200": 58702.33,
+      "MA200": 58702.34,
       "Trend_PASS": false,
       "RS_raw": -0.0497,
       "VCP_SCORE": 1,
@@ -749077,7 +749077,7 @@
         {
           "date": "2026-09-18",
           "close": 4545.0,
-          "ma200": 4749.44
+          "ma200": 4749.43
         },
         {
           "date": "2026-09-24",
@@ -749972,9 +749972,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 42958250640.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 43589641860.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -751056,9 +751056,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 78423193980.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 62013253968.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -759197,7 +759197,7 @@
       "SIMPLE_RANGE_SHRINK": false,
       "SIMPLE_VOLUME_SHRINK": false,
       "SIMPLE_VCP_SHAPE": false,
-      "SIMPLE_RANGE_5D_PCT": 7.74,
+      "SIMPLE_RANGE_5D_PCT": 7.79,
       "SIMPLE_PREV_RANGE_5D_PCT": 6.44,
       "SIMPLE_VOLUME_5D_RATIO": 1.08,
       "SIMPLE_PIVOT_NEAR": false,
@@ -759675,7 +759675,7 @@
       "SWING_VCP_SCORE": 1,
       "SWING_VCP_READY": false,
       "SWING_VCP_FINAL_TIGHT": false,
-      "SWING_VCP_RANGE_10D_PCT": 9.79,
+      "SWING_VCP_RANGE_10D_PCT": 9.84,
       "SWING_VCP_RANGE_TIGHT": true,
       "SWING_VCP_PIVOT_READY": false,
       "SWING_VCP_CANDIDATE": false,
@@ -768942,9 +768942,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 177269478120.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 163862328300.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -785172,9 +785172,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 34561194028.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 33613142427.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -785714,9 +785714,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 38791480000.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 37544611000.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -787882,9 +787882,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 38071326624.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 38376964650.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -788424,9 +788424,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 13631593600.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 13417484800.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -796012,9 +796012,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 29212465365.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 28623550304.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -797096,9 +797096,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 97803872271.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 87151965390.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -803058,9 +803058,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 90048377868.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 78317066280.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -815524,9 +815524,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 1408471688017.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 1221911921440.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -823112,9 +823112,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 11951391456.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 8005177296.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -823654,9 +823654,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 123220044720.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 97054800656.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -825822,9 +825822,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 12863292768.0,
-      "MarketCapCheckedAt": "2026-11-11",
-      "MarketCapAttemptedAt": "2026-11-11T18:55:40.127720+00:00",
+      "MarketCap": 11065198080.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -826906,9 +826906,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 138129292375.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 109475494980.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
@@ -830700,9 +830700,9 @@
       "UNIFIED_READY": false,
       "PASS": false,
       "SETUP_PASS": false,
-      "MarketCap": 21894174111.0,
-      "MarketCapCheckedAt": "2026-11-12",
-      "MarketCapAttemptedAt": "2026-11-12T06:08:52.919225+00:00",
+      "MarketCap": 22784344440.0,
+      "MarketCapCheckedAt": "2026-12-16",
+      "MarketCapAttemptedAt": "2026-12-16T05:11:45.554764+00:00",
       "MarketCapSource": "yfinance.fast_info.shares×daily_close"
     },
     {
