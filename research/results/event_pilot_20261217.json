@@ -1,0 +1,65 @@
+{
+  "method": "Exploratory 2024–2025, current selected stocks, overlapping events, next open to fifth close, 20bps cost, local currency, benchmark ETF same window, 2026 excluded; corporate action adjustment not verified; not portfolio or independent test",
+  "report": {
+    "US": {
+      "coverage": {
+        "AMEX:SPY": [
+          800,
+          "2023-10-10",
+          "2026-12-16"
+        ],
+        "NASDAQ:NVDA": [
+          0,
+          null,
+          null
+        ],
+        "NASDAQ:MSFT": [
+          0,
+          null,
+          null
+        ],
+        "NASDAQ:AAPL": [
+          0,
+          null,
+          null
+        ],
+        "NYSE:JPM": [
+          0,
+          null,
+          null
+        ]
+      },
+      "results": {}
+    },
+    "JP": {
+      "coverage": {
+        "TSE:1306": [
+          0,
+          null,
+          null
+        ],
+        "TSE:7203": [
+          0,
+          null,
+          null
+        ],
+        "TSE:6758": [
+          0,
+          null,
+          null
+        ],
+        "TSE:8306": [
+          0,
+          null,
+          null
+        ],
+        "TSE:8035": [
+          0,
+          null,
+          null
+        ]
+      },
+      "results": {}
+    }
+  }
+}
