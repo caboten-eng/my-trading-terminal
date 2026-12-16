@@ -10,7 +10,7 @@
       "cash": 5000000,
       "nav": 5000000,
       "nav_jpy": 5000000.0,
-      "last_session": "2026-12-15",
+      "last_session": "2026-12-16",
       "status": "active",
       "positions": {},
       "pending": [],
@@ -33,6 +33,12 @@
           "nav": 5000000,
           "nav_jpy": 5000000.0,
           "benchmark": 100.3779289551693
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 99.2441420896614
         }
       ],
       "weeks": [
@@ -40,7 +46,7 @@
           "week": "2026-W51",
           "local_return": 0.0,
           "jpy_return": 0.0,
-          "benchmark_return": 0.0037792895516930436,
+          "benchmark_return": -0.007558579103386087,
           "trades": 0,
           "max_drawdown": 0
         }
@@ -56,10 +62,27 @@
       "cash": 5000000,
       "nav": 5000000,
       "nav_jpy": 5000000.0,
-      "last_session": "2026-12-15",
+      "last_session": "2026-12-16",
       "status": "active",
       "positions": {},
-      "pending": [],
+      "pending": [
+        {
+          "symbol": "8306.T",
+          "side": "BUY",
+          "signal_date": "2026-12-16",
+          "qty": 300,
+          "budget": 1000000.0,
+          "max_open": 3330.0033300033306
+        },
+        {
+          "symbol": "6501.T",
+          "side": "BUY",
+          "signal_date": "2026-12-16",
+          "qty": 100,
+          "budget": 1000000.0,
+          "max_open": 9990.00999000999
+        }
+      ],
       "trades": [],
       "curve": [
         {
@@ -79,6 +102,12 @@
           "nav": 5000000,
           "nav_jpy": 5000000.0,
           "benchmark": 100.3779289551693
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 99.2441420896614
         }
       ],
       "weeks": [
@@ -86,7 +115,7 @@
           "week": "2026-W51",
           "local_return": 0.0,
           "jpy_return": 0.0,
-          "benchmark_return": 0.0037792895516930436,
+          "benchmark_return": -0.007558579103386087,
           "trades": 0,
           "max_drawdown": 0
         }
@@ -212,8 +241,8 @@
     "JP": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-15",
-      "data_sha256": "9b1a78ccfbe1aeeee1da3162b2bde7e3794c6942c650166e900928716d0a4a9b"
+      "session": "2026-12-16",
+      "data_sha256": "c80059552383e8db6e9af280ca9d67d8610e8d48d2d8d2c5fcabbac5102f54b8"
     },
     "US": {
       "requested": 15,
@@ -222,16 +251,16 @@
       "data_sha256": "95e33f368657c040fc98f6b0f39572be4330f8fc274ab1fb36158e4761398d9c"
     }
   },
-  "updated_at": "2026-12-15T21:31:49+00:00",
+  "updated_at": "2026-12-16T09:28:27+00:00",
   "terminal_sources": {
     "JP": {
-      "git": "fb7546424ff713ee51b3be310a1fdfa118ecabf9",
+      "git": "f3b58f1ffd9cece0dcd2deff086e6a169dcc0124",
       "scanner": "results/ma200_jp.json",
-      "updated_at": "2026-12-15T08:50:32.078534+00:00",
-      "sha256": "a22990a8fa4e230a0dd1ee14112a6a133a566af91fe87a47ddb8d0dac54aa384",
-      "analyzed": 1535,
-      "matching_bar_rows": 67,
-      "matching_same_day_crosses": 6
+      "updated_at": "2026-12-16T05:09:18.407780+00:00",
+      "sha256": "d4a051aef42d19eb4fd45b384b892fa7440aedd5c0805e3d23b8878baeab5e7b",
+      "analyzed": 1536,
+      "matching_bar_rows": 0,
+      "matching_same_day_crosses": 0
     },
     "US": {
       "git": "a4cd3b89ffd3d8ef740a2a7171acc7d15a9f96f3",
