@@ -10,7 +10,7 @@
       "cash": 5000000,
       "nav": 5000000,
       "nav_jpy": 5000000.0,
-      "last_session": "2026-12-16",
+      "last_session": "2026-12-17",
       "status": "active",
       "positions": {},
       "pending": [],
@@ -39,6 +39,12 @@
           "nav": 5000000,
           "nav_jpy": 5000000.0,
           "benchmark": 99.2441420896614
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 100.9574246331528
         }
       ],
       "weeks": [
@@ -46,7 +52,7 @@
           "week": "2026-W51",
           "local_return": 0.0,
           "jpy_return": 0.0,
-          "benchmark_return": -0.007558579103386087,
+          "benchmark_return": 0.009574246331528036,
           "trades": 0,
           "max_drawdown": 0
         }
@@ -59,31 +65,48 @@
       "currency": "JPY",
       "initial_cash": 5000000,
       "initial_jpy": 5000000,
-      "cash": 5000000,
-      "nav": 5000000,
-      "nav_jpy": 5000000.0,
-      "last_session": "2026-12-16",
+      "cash": 3571823.25,
+      "nav": 5029473.25,
+      "nav_jpy": 5029473.25,
+      "last_session": "2026-12-17",
       "status": "active",
-      "positions": {},
-      "pending": [
+      "positions": {
+        "8306.T": {
+          "qty": 300,
+          "price": 2992.5,
+          "entry": 2930.5,
+          "entry_date": "2026-12-17",
+          "days": 1
+        },
+        "6501.T": {
+          "qty": 100,
+          "price": 5599.0,
+          "entry": 5476.0,
+          "entry_date": "2026-12-17",
+          "days": 1
+        }
+      },
+      "pending": [],
+      "trades": [
         {
+          "date": "2026-12-17",
           "symbol": "8306.T",
           "side": "BUY",
-          "signal_date": "2026-12-16",
           "qty": 300,
-          "budget": 1000000.0,
-          "max_open": 3330.0033300033306
+          "price": 2930.5,
+          "fee": 879.15,
+          "reason": "daily_open_proxy"
         },
         {
+          "date": "2026-12-17",
           "symbol": "6501.T",
           "side": "BUY",
-          "signal_date": "2026-12-16",
           "qty": 100,
-          "budget": 1000000.0,
-          "max_open": 9990.00999000999
+          "price": 5476.0,
+          "fee": 547.6,
+          "reason": "daily_open_proxy"
         }
       ],
-      "trades": [],
       "curve": [
         {
           "date": "2026-12-11",
@@ -108,15 +131,21 @@
           "nav": 5000000,
           "nav_jpy": 5000000.0,
           "benchmark": 99.2441420896614
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 5029473.25,
+          "nav_jpy": 5029473.25,
+          "benchmark": 100.9574246331528
         }
       ],
       "weeks": [
         {
           "week": "2026-W51",
-          "local_return": 0.0,
-          "jpy_return": 0.0,
-          "benchmark_return": -0.007558579103386087,
-          "trades": 0,
+          "local_return": 0.00589464999999989,
+          "jpy_return": 0.00589464999999989,
+          "benchmark_return": 0.009574246331528036,
+          "trades": 2,
           "max_drawdown": 0
         }
       ],
@@ -253,8 +282,8 @@
     "JP": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-16",
-      "data_sha256": "c80059552383e8db6e9af280ca9d67d8610e8d48d2d8d2c5fcabbac5102f54b8"
+      "session": "2026-12-17",
+      "data_sha256": "5cc336f93d13e64684c17d970fca8730ee2f7cf5d42feecbeebe6fb86d6eb1a7"
     },
     "US": {
       "requested": 15,
@@ -263,7 +292,7 @@
       "data_sha256": "be4621ec5347c9485477a9c1aa4d27863ff2863a57ac38ccab71524118b39c3c"
     }
   },
-  "updated_at": "2026-12-16T21:30:17+00:00",
+  "updated_at": "2026-12-17T09:27:54+00:00",
   "terminal_sources": {
     "JP": {
       "git": "f3b58f1ffd9cece0dcd2deff086e6a169dcc0124",
