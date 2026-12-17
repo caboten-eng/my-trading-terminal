@@ -159,11 +159,20 @@
       "initial_jpy": 5000000,
       "cash": 31009.6750186058,
       "nav": 31009.6750186058,
-      "nav_jpy": 5016186.845950233,
-      "last_session": "2026-12-16",
+      "nav_jpy": 5017148.327573124,
+      "last_session": "2026-12-17",
       "status": "active",
       "positions": {},
-      "pending": [],
+      "pending": [
+        {
+          "symbol": "AVGO",
+          "side": "BUY",
+          "signal_date": "2026-12-17",
+          "qty": 15,
+          "budget": 6201.935003721161,
+          "max_open": 413.0492842971136
+        }
+      ],
       "trades": [],
       "curve": [
         {
@@ -189,21 +198,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5016186.845950233,
           "benchmark": 98.70408570970409
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5017148.327573124,
+          "benchmark": 101.9637364846487
         }
       ],
       "weeks": [
         {
           "week": "2026-W51",
           "local_return": 0.0,
-          "jpy_return": 0.0032373691900464685,
-          "benchmark_return": -0.012959142902959075,
+          "jpy_return": 0.003429665514624869,
+          "benchmark_return": 0.01963736484648715,
           "trades": 0,
           "max_drawdown": 0
         }
       ],
       "skips": [],
-      "fx_as_of": "2026-12-15",
-      "fx_rate": 161.76199340820312
+      "fx_as_of": "2026-12-16",
+      "fx_rate": 161.79299926757812
     },
     {
       "market": "US",
@@ -213,8 +228,8 @@
       "initial_jpy": 5000000,
       "cash": 31009.6750186058,
       "nav": 31009.6750186058,
-      "nav_jpy": 5016186.845950233,
-      "last_session": "2026-12-16",
+      "nav_jpy": 5017148.327573124,
+      "last_session": "2026-12-17",
       "status": "active",
       "positions": {},
       "pending": [],
@@ -243,21 +258,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5016186.845950233,
           "benchmark": 98.70408570970409
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5017148.327573124,
+          "benchmark": 101.9637364846487
         }
       ],
       "weeks": [
         {
           "week": "2026-W51",
           "local_return": 0.0,
-          "jpy_return": 0.0032373691900464685,
-          "benchmark_return": -0.012959142902959075,
+          "jpy_return": 0.003429665514624869,
+          "benchmark_return": 0.01963736484648715,
           "trades": 0,
           "max_drawdown": 0
         }
       ],
       "skips": [],
-      "fx_as_of": "2026-12-15",
-      "fx_rate": 161.76199340820312
+      "fx_as_of": "2026-12-16",
+      "fx_rate": 161.79299926757812
     }
   ],
   "research": [
@@ -288,11 +309,11 @@
     "US": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-16",
-      "data_sha256": "be4621ec5347c9485477a9c1aa4d27863ff2863a57ac38ccab71524118b39c3c"
+      "session": "2026-12-17",
+      "data_sha256": "d7318a0454b67302be68789dda4df0364c9bba24a7a4f1dfecf2a5e230525b59"
     }
   },
-  "updated_at": "2026-12-17T09:27:54+00:00",
+  "updated_at": "2026-12-17T21:30:33+00:00",
   "terminal_sources": {
     "JP": {
       "git": "f3b58f1ffd9cece0dcd2deff086e6a169dcc0124",
@@ -304,11 +325,11 @@
       "matching_same_day_crosses": 0
     },
     "US": {
-      "git": "26026ab1c4d31abd0090fe5b01512c6484a2b129",
+      "git": "4bc19a1b632c85d5571ea4143f3fe280871783d4",
       "scanner": "results/ma200_us.json",
-      "updated_at": "2026-12-16T13:52:39.516968+00:00",
-      "sha256": "0856390697451c659d5abce189d6e7ff85d8d4475886255733bbc4c41f748eff",
-      "analyzed": 525,
+      "updated_at": "2026-12-17T09:06:47.580808+00:00",
+      "sha256": "3db34c404fdd44b16d597eedcab76258d26de2efff7b8a6c0e06534d5f7e0d69",
+      "analyzed": 524,
       "matching_bar_rows": 0,
       "matching_same_day_crosses": 0
     }
