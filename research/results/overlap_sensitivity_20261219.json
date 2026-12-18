@@ -1,0 +1,47 @@
+{
+  "method": "Existing 2024-25 events, greedy chronological per symbol and strategy, minimum 7 calendar days between signals; approximate cooldown not exact trading-session overlap, cross-symbol overlap remains, no portfolio, no new market data, no 2026 test",
+  "stats": {
+    "US_breakout": {
+      "n": 20,
+      "mean": 0.008873511638751875,
+      "pf": 1.915575767131758,
+      "win": 0.65
+    },
+    "US_reclaim": {
+      "n": 84,
+      "mean": 0.0071152271677668065,
+      "pf": 1.8101750803014387,
+      "win": 0.6190476190476191
+    },
+    "US_resilience": {
+      "n": 30,
+      "mean": 0.0017741746325398784,
+      "pf": 1.148025871593617,
+      "win": 0.6
+    },
+    "US_absorption": {
+      "n": 1,
+      "mean": 0.020496334866791255,
+      "pf": null,
+      "win": 1
+    },
+    "JP_breakout": {
+      "n": 41,
+      "mean": 0.0022150499223531615,
+      "pf": 1.1147539799887,
+      "win": 0.4634146341463415
+    },
+    "JP_reclaim": {
+      "n": 61,
+      "mean": 0.006618002285295394,
+      "pf": 1.526065177904136,
+      "win": 0.4918032786885246
+    },
+    "JP_resilience": {
+      "n": 8,
+      "mean": 0.001167104206257652,
+      "pf": 1.151744561946854,
+      "win": 0.5
+    }
+  }
+}
