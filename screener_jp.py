@@ -2,6 +2,7 @@
 import yfinance as yf
 import pandas as pd
 from pathlib import Path
+from daily_bar_quality import completed_jp_ohlcv, expected_jp_weekday, sufficient_fresh_coverage
 
 # 標準モード：既存のTT/VCP/PASSは変更せず、SETUP_PASSを追加
 SCREEN_MODE = "simple_vcp_jp"
@@ -730,6 +731,9 @@ import math
 from datetime import datetime, timezone
 
 results = []
+expected_session = expected_jp_weekday(datetime.now(timezone.utc))
+print(f"今回の確定日足候補日: {expected_session}")
+fresh_count = 0
 
 for ticker in TICKERS:
     try:
@@ -743,24 +747,12 @@ for ticker in TICKERS:
         if df.empty:
             print(f"{ticker}: データ不足")
             continue
-        # 日本市場の未確定日足を除外（15:30引け、16:00まで保守的に除外）
-        from datetime import datetime, time
-        from zoneinfo import ZoneInfo
-        jst_now = datetime.now(ZoneInfo("Asia/Tokyo"))
-        last_bar_date = df.index[-1].date()
-        if last_bar_date == jst_now.date() and jst_now.time() < time(16, 0):
-            df = df.iloc[:-1].copy()
-            print(f"{ticker}: 未確定日足 {last_bar_date} を除外")
-
+        df, quality_reason = completed_jp_ohlcv(df, expected_session)
         if df.empty:
-            print(f"{ticker}: 確定日足なし")
+            print(f"{ticker}: 日足品質NG ({quality_reason})")
             continue
-
+        fresh_count += 1
         close = df["Close"]
-        if isinstance(close, pd.DataFrame):
-            close = close.iloc[:, 0]
-
-        close = close.dropna()
 
         # 252営業日 + MA200の過去比較に必要な履歴
         if len(close) < 253:
@@ -1094,6 +1086,11 @@ for ticker in TICKERS:
     except Exception as e:
         print(f"{ticker}: ERROR - {e}")
 
+if not sufficient_fresh_coverage(len(results), len(TICKERS)):
+    raise RuntimeError(
+        f"確定OHLCVの分析可能数不足: {len(results)}/{len(TICKERS)} "
+        f"(品質通過 {fresh_count}, 対象日 {expected_session})。旧結果を維持します。"
+    )
 if not results:
     raise RuntimeError("有効な株価データを取得できませんでした")
 
@@ -1283,6 +1280,9 @@ output.to_csv("results/screening_jp.csv", index=False)
 data = {
     "updated_at": datetime.now(timezone.utc).isoformat(),
     "total": len(output),
+    "bar_date": str(expected_session),
+    "universe": len(TICKERS),
+    "fresh_ohlcv_count": fresh_count,
     "passed": int(output["PASS"].sum()),
     "setup_passed": int(output["SETUP_PASS"].sum()),
     "vcp_pullback_shrinking": int(output["VCP_PB_SHRINK"].sum()),
