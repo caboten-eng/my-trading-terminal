@@ -169,23 +169,32 @@
       "currency": "USD",
       "initial_cash": 31009.6750186058,
       "initial_jpy": 5000000,
-      "cash": 31009.6750186058,
-      "nav": 31009.6750186058,
-      "nav_jpy": 5017148.327573124,
-      "last_session": "2026-12-17",
+      "cash": 25220.041223592372,
+      "nav": 31085.791040486904,
+      "nav_jpy": 5040374.415191707,
+      "last_session": "2026-12-18",
       "status": "active",
-      "positions": {},
-      "pending": [
+      "positions": {
+        "AVGO": {
+          "qty": 15,
+          "price": 391.04998779296875,
+          "entry": 385.5899963378906,
+          "entry_date": "2026-12-18",
+          "days": 1
+        }
+      },
+      "pending": [],
+      "trades": [
         {
+          "date": "2026-12-18",
           "symbol": "AVGO",
           "side": "BUY",
-          "signal_date": "2026-12-17",
           "qty": 15,
-          "budget": 6201.935003721161,
-          "max_open": 413.0492842971136
+          "price": 385.5899963378906,
+          "fee": 5.78384994506836,
+          "reason": "daily_open_proxy"
         }
       ],
-      "trades": [],
       "curve": [
         {
           "date": "2026-12-11",
@@ -216,21 +225,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5017148.327573124,
           "benchmark": 101.9637364846487
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 31085.791040486904,
+          "nav_jpy": 5040374.415191707,
+          "benchmark": 103.13346812085808
         }
       ],
       "weeks": [
         {
           "week": "2026-W51",
-          "local_return": 0.0,
-          "jpy_return": 0.003429665514624869,
-          "benchmark_return": 0.01963736484648715,
-          "trades": 0,
+          "local_return": 0.002454589473621871,
+          "jpy_return": 0.008074883038341474,
+          "benchmark_return": 0.03133468120858085,
+          "trades": 1,
           "max_drawdown": 0
         }
       ],
       "skips": [],
-      "fx_as_of": "2026-12-16",
-      "fx_rate": 161.79299926757812
+      "fx_as_of": "2026-12-17",
+      "fx_rate": 162.1439971923828
     },
     {
       "market": "US",
@@ -240,8 +255,8 @@
       "initial_jpy": 5000000,
       "cash": 31009.6750186058,
       "nav": 31009.6750186058,
-      "nav_jpy": 5017148.327573124,
-      "last_session": "2026-12-17",
+      "nav_jpy": 5028032.659153523,
+      "last_session": "2026-12-18",
       "status": "active",
       "positions": {},
       "pending": [],
@@ -276,21 +291,27 @@
           "nav": 31009.6750186058,
           "nav_jpy": 5017148.327573124,
           "benchmark": 101.9637364846487
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 31009.6750186058,
+          "nav_jpy": 5028032.659153523,
+          "benchmark": 103.13346812085808
         }
       ],
       "weeks": [
         {
           "week": "2026-W51",
           "local_return": 0.0,
-          "jpy_return": 0.003429665514624869,
-          "benchmark_return": 0.01963736484648715,
+          "jpy_return": 0.005606531830704586,
+          "benchmark_return": 0.03133468120858085,
           "trades": 0,
           "max_drawdown": 0
         }
       ],
       "skips": [],
-      "fx_as_of": "2026-12-16",
-      "fx_rate": 161.79299926757812
+      "fx_as_of": "2026-12-17",
+      "fx_rate": 162.1439971923828
     }
   ],
   "research": [
@@ -321,11 +342,11 @@
     "US": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-17",
-      "data_sha256": "d7318a0454b67302be68789dda4df0364c9bba24a7a4f1dfecf2a5e230525b59"
+      "session": "2026-12-18",
+      "data_sha256": "6100310b320e569abce88254fc135cf83f79c05ac20626b7780200d6778482de"
     }
   },
-  "updated_at": "2026-12-18T09:26:23+00:00",
+  "updated_at": "2026-12-19T05:29:06+00:00",
   "terminal_sources": {
     "JP": {
       "git": "abdf5e76f773f3214c2b5aaaf3a081ea66e3624e",
@@ -337,11 +358,11 @@
       "matching_same_day_crosses": 0
     },
     "US": {
-      "git": "4bc19a1b632c85d5571ea4143f3fe280871783d4",
+      "git": "4b572fa3dbc61ce72a534726717d17bdaae0de02",
       "scanner": "results/ma200_us.json",
-      "updated_at": "2026-12-17T09:06:47.580808+00:00",
-      "sha256": "3db34c404fdd44b16d597eedcab76258d26de2efff7b8a6c0e06534d5f7e0d69",
-      "analyzed": 524,
+      "updated_at": "2026-12-18T09:01:22.338212+00:00",
+      "sha256": "31b362211d2a81abbdec2f4479ad14574eb74b56e14733104718cc1243f5d993",
+      "analyzed": 525,
       "matching_bar_rows": 0,
       "matching_same_day_crosses": 0
     }
