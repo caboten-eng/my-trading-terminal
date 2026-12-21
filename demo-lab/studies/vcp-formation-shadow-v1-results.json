@@ -1,0 +1,332 @@
+{
+  "JP": {
+    "calendar_size": 1207,
+    "hashes": {
+      "1605.T": "c52dce5983a5c266b69b6351807849ea083cb25a2d7318aa1f1fbf1c453ff3bf",
+      "1928.T": "f7db7af6aaa6fb72706f0e90328fc4fddf45275837aca47bc805ce456280ea3b",
+      "2502.T": "bf588829ddda3190650f33f401f196e4f387c613927f9f69894eb3bab4b5c9b8",
+      "4502.T": "5c216590b4de8039ca10d6aed8e6e22ddb3eab09d7f52e0e65a99aa73fece721",
+      "5803.T": "0eb96b96996537948c95c443a3f98e240ed753f6ebb1cec515f5a3912f93e5d2",
+      "6501.T": "f1be5a1d427d2f6fa1ef0a05d91857d9d945549b1329b90ea3337f6c37deda81",
+      "6701.T": "fd26897143935143320aca940199439256e777583de539c5e527d994d2bbafeb",
+      "6758.T": "c5b2327b566b254342e80fc2ed2f528355c60b2bfe2cc56e575ee8dfdd57c1b0",
+      "6857.T": "a7463c4a2dd2e196cd74388ec1ebbfb4d646871b4d2a809beb2ad125445cc967",
+      "7011.T": "c36d4e2954ac9b170ef757fa7f0f630c8bf184feaa2d20ca589d2bb64181758f",
+      "7203.T": "a6ee7f06051e8c502c599b3fc4c5741c177b8888bd206e1458c8d6074d1144e9",
+      "7751.T": "56c5c72f924021eb916257e19a90b2805a394ee6b45b35c3ff74d89314eb0633",
+      "8035.T": "a567382ad80c19dae6be4216f84760e89fed97738683d05ade16618dd7557a5f",
+      "8306.T": "79fa67f9c82faa5e761ad25b43534b0df598de67840a2a546611f104626b20d1",
+      "9434.T": "2b15bc56d6d6eb5ff09702e2f67c4aa49af99a1f593e60b1f1da44ee1a3d11a3"
+    },
+    "nonvenue_rows_removed": {
+      "1605.T": 0,
+      "1928.T": 0,
+      "2502.T": 0,
+      "4502.T": 0,
+      "5803.T": 0,
+      "6501.T": 0,
+      "6701.T": 0,
+      "6758.T": 0,
+      "6857.T": 0,
+      "7011.T": 0,
+      "7203.T": 0,
+      "7751.T": 0,
+      "8035.T": 0,
+      "8306.T": 0,
+      "9434.T": 0
+    },
+    "results": {
+      "2024": {
+        "overlap": {
+          "both": 0,
+          "legacy_only": 32,
+          "shadow_only": 0
+        },
+        "panel_sizes": {
+          "8": 97,
+          "9": 109,
+          "10": 6,
+          "11": 10,
+          "12": 9,
+          "13": 5,
+          "14": 9
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 71,
+            "failure": 18,
+            "first": 32,
+            "proxy_pct": 35.7,
+            "purged": 4,
+            "success": 10
+          },
+          "legacy_and": {
+            "candidate_days": 50,
+            "failure": 15,
+            "first": 25,
+            "proxy_pct": 34.8,
+            "purged": 2,
+            "success": 8
+          },
+          "shadow": {
+            "proxy_pct": null
+          },
+          "shadow_ready": {
+            "proxy_pct": null
+          }
+        },
+        "sessions": 245,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      },
+      "2025": {
+        "overlap": {
+          "both": 1,
+          "legacy_only": 52,
+          "shadow_only": 0
+        },
+        "panel_sizes": {
+          "8": 7,
+          "9": 10,
+          "10": 5,
+          "11": 9,
+          "12": 10,
+          "13": 6,
+          "14": 196
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 121,
+            "failure": 22,
+            "first": 53,
+            "proxy_pct": 51.1,
+            "purged": 8,
+            "success": 23
+          },
+          "legacy_and": {
+            "candidate_days": 60,
+            "failure": 17,
+            "first": 34,
+            "proxy_pct": 39.3,
+            "purged": 6,
+            "success": 11
+          },
+          "shadow": {
+            "candidate_days": 1,
+            "first": 1,
+            "proxy_pct": 100.0,
+            "success": 1
+          },
+          "shadow_ready": {
+            "proxy_pct": null
+          }
+        },
+        "sessions": 243,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      },
+      "2026": {
+        "overlap": {
+          "both": 1,
+          "legacy_only": 22,
+          "shadow_only": 0
+        },
+        "panel_sizes": {
+          "14": 192,
+          "15": 37
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 60,
+            "failure": 12,
+            "first": 23,
+            "proxy_pct": 45.5,
+            "purged": 1,
+            "success": 10
+          },
+          "legacy_and": {
+            "candidate_days": 19,
+            "failure": 6,
+            "first": 13,
+            "proxy_pct": 50.0,
+            "purged": 1,
+            "success": 6
+          },
+          "shadow": {
+            "candidate_days": 2,
+            "failure": 1,
+            "first": 1,
+            "proxy_pct": 0.0
+          },
+          "shadow_ready": {
+            "proxy_pct": null
+          }
+        },
+        "sessions": 229,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      }
+    },
+    "symbol_count": 15
+  },
+  "US": {
+    "calendar_size": 1241,
+    "hashes": {
+      "AAPL": "482ec40fc361625bd61280cb0ca952cc5c3d7ad3965d9604c2cc949cab416a91",
+      "AMD": "e847b630a2d34dedf6b709e67d30fb5541f23dac097fca28146cbfab06d0cfd0",
+      "AMZN": "7edabaa7606870eee9003992525dda9f1509347e17cbe8a561deb45ee61a46e4",
+      "AVGO": "154d28db2dd59ccd2a7bb909c909d7f2cda691e3e9f377ba3ef5cbf410e228e0",
+      "CAT": "2e4367b139eaeb5bd633e5a17c8f46d25f6e29e96de89f23cbd94eb3daf1e0c2",
+      "COST": "ad40c74378784058d63bb5ef1c8d6221cbd87fa7a9e8bca5802b8be81cb470d3",
+      "GLW": "3a0c3d10d6d89dcc80af30b70d31669f7800f22b41034e05dab10c4b22e3de5e",
+      "GOOGL": "7d23b534df99af2ecbc7fcea7105ce0a2ccfb60d714315e2fe0347e872bde4d9",
+      "JPM": "67a350d2bdfd8fcc67b4502d32fd21b167831b0102fa93ddb6d388d850f05e61",
+      "META": "0c247f2bb8648eea8771f3e954ef71a85e53e6e93765db783412ae08f73b2244",
+      "MSFT": "bb0347ee3eea8c23a625731e6eff7ee2b340d21ec5b5a4aacfa63ed5fb001899",
+      "MU": "d07d1c35a403b98cfa72ab3f6b278c9e0ac779443abecec39f4ca12bf5e201f0",
+      "NVDA": "00798329e3225da57300bc6024a59fc7d76ea84afa3c0bc247982e1591e8f759",
+      "PWR": "90855b65e1048e4a37ec12d5117c7cba0e91cd0ca0298075e07c436a7761eb9a",
+      "UNH": "5cc8252b5d82a48dc4171cdf9b9c3ebdd216bd1d685fe42ad7a2b518055f4a8a"
+    },
+    "nonvenue_rows_removed": {
+      "AAPL": 0,
+      "AMD": 0,
+      "AMZN": 0,
+      "AVGO": 0,
+      "CAT": 0,
+      "COST": 0,
+      "GLW": 0,
+      "GOOGL": 0,
+      "JPM": 0,
+      "META": 0,
+      "MSFT": 0,
+      "MU": 0,
+      "NVDA": 0,
+      "PWR": 0,
+      "UNH": 0
+    },
+    "results": {
+      "2024": {
+        "overlap": {
+          "both": 0,
+          "legacy_only": 60,
+          "shadow_only": 1
+        },
+        "panel_sizes": {
+          "15": 252
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 116,
+            "failure": 36,
+            "first": 60,
+            "proxy_pct": 37.9,
+            "purged": 2,
+            "success": 22
+          },
+          "legacy_and": {
+            "candidate_days": 53,
+            "failure": 20,
+            "first": 33,
+            "proxy_pct": 39.4,
+            "success": 13
+          },
+          "shadow": {
+            "candidate_days": 2,
+            "failure": 1,
+            "first": 1,
+            "proxy_pct": 0.0
+          },
+          "shadow_ready": {
+            "candidate_days": 1,
+            "failure": 1,
+            "first": 1,
+            "proxy_pct": 0.0
+          }
+        },
+        "sessions": 252,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      },
+      "2025": {
+        "overlap": {
+          "both": 2,
+          "legacy_only": 41,
+          "shadow_only": 0
+        },
+        "panel_sizes": {
+          "15": 250
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 78,
+            "failure": 19,
+            "first": 43,
+            "proxy_pct": 53.7,
+            "purged": 2,
+            "success": 22
+          },
+          "legacy_and": {
+            "candidate_days": 43,
+            "failure": 14,
+            "first": 26,
+            "proxy_pct": 41.7,
+            "purged": 2,
+            "success": 10
+          },
+          "shadow": {
+            "candidate_days": 4,
+            "failure": 1,
+            "first": 2,
+            "proxy_pct": 50.0,
+            "success": 1
+          },
+          "shadow_ready": {
+            "proxy_pct": null
+          }
+        },
+        "sessions": 250,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      },
+      "2026": {
+        "overlap": {
+          "both": 0,
+          "legacy_only": 26,
+          "shadow_only": 0
+        },
+        "panel_sizes": {
+          "15": 238
+        },
+        "rules": {
+          "legacy": {
+            "candidate_days": 67,
+            "failure": 15,
+            "first": 26,
+            "proxy_pct": 37.5,
+            "purged": 2,
+            "success": 9
+          },
+          "legacy_and": {
+            "candidate_days": 37,
+            "failure": 9,
+            "first": 15,
+            "proxy_pct": 30.8,
+            "purged": 2,
+            "success": 4
+          },
+          "shadow": {
+            "proxy_pct": null
+          },
+          "shadow_ready": {
+            "proxy_pct": null
+          }
+        },
+        "sessions": 238,
+        "shadow_minus_legacy_95pp": null,
+        "shadow_ready_minus_legacy_95pp": null
+      }
+    },
+    "symbol_count": 15
+  }
+}
