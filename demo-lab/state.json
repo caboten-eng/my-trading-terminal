@@ -10,7 +10,7 @@
       "cash": 5000000,
       "nav": 5000000,
       "nav_jpy": 5000000.0,
-      "last_session": "2026-12-18",
+      "last_session": "2026-12-21",
       "status": "active",
       "positions": {},
       "pending": [],
@@ -51,6 +51,12 @@
           "nav": 5000000,
           "nav_jpy": 5000000.0,
           "benchmark": 101.86444797437169
+        },
+        {
+          "date": "2026-12-21",
+          "nav": 5000000,
+          "nav_jpy": 5000000.0,
+          "benchmark": 103.57773051786309
         }
       ],
       "weeks": [
@@ -59,6 +65,14 @@
           "local_return": 0.0,
           "jpy_return": 0.0,
           "benchmark_return": 0.018644479743716857,
+          "trades": 0,
+          "max_drawdown": 0
+        },
+        {
+          "week": "2026-W52",
+          "local_return": 0.0,
+          "jpy_return": 0.0,
+          "benchmark_return": 0.016819239465396763,
           "trades": 0,
           "max_drawdown": 0
         }
@@ -72,24 +86,24 @@
       "initial_cash": 5000000,
       "initial_jpy": 5000000,
       "cash": 3571823.25,
-      "nav": 5039973.25,
-      "nav_jpy": 5039973.25,
-      "last_session": "2026-12-18",
+      "nav": 5075523.25,
+      "nav_jpy": 5075523.25,
+      "last_session": "2026-12-21",
       "status": "active",
       "positions": {
         "8306.T": {
           "qty": 300,
-          "price": 2997.5,
+          "price": 3046.0,
           "entry": 2930.5,
           "entry_date": "2026-12-17",
-          "days": 2
+          "days": 3
         },
         "6501.T": {
           "qty": 100,
-          "price": 5689.0,
+          "price": 5899.0,
           "entry": 5476.0,
           "entry_date": "2026-12-17",
-          "days": 2
+          "days": 3
         }
       },
       "pending": [],
@@ -149,6 +163,12 @@
           "nav": 5039973.25,
           "nav_jpy": 5039973.25,
           "benchmark": 101.86444797437169
+        },
+        {
+          "date": "2026-12-21",
+          "nav": 5075523.25,
+          "nav_jpy": 5075523.25,
+          "benchmark": 103.57773051786309
         }
       ],
       "weeks": [
@@ -158,6 +178,14 @@
           "jpy_return": 0.007994650000000103,
           "benchmark_return": 0.018644479743716857,
           "trades": 2,
+          "max_drawdown": 0
+        },
+        {
+          "week": "2026-W52",
+          "local_return": 0.007053608865880356,
+          "jpy_return": 0.007053608865880356,
+          "benchmark_return": 0.016819239465396763,
+          "trades": 0,
           "max_drawdown": 0
         }
       ],
@@ -336,8 +364,8 @@
     "JP": {
       "requested": 15,
       "eligible": 15,
-      "session": "2026-12-18",
-      "data_sha256": "8d988d1f05a6408fd03231ebfc3944d51c9f7871d697cffe1fa838b492726442"
+      "session": "2026-12-21",
+      "data_sha256": "88819f23c40715103097f0f66da881a8191d70df6b1bb96a0843f639a5c32da9"
     },
     "US": {
       "requested": 15,
@@ -346,25 +374,25 @@
       "data_sha256": "6100310b320e569abce88254fc135cf83f79c05ac20626b7780200d6778482de"
     }
   },
-  "updated_at": "2026-12-19T05:29:06+00:00",
+  "updated_at": "2026-12-21T09:26:19+00:00",
   "terminal_sources": {
     "JP": {
-      "git": "abdf5e76f773f3214c2b5aaaf3a081ea66e3624e",
+      "git": "8ff84751cda8c69419c697174565cd7a7ef1c70d",
       "scanner": "results/ma200_jp.json",
-      "updated_at": "2026-12-17T17:17:41.995924+00:00",
-      "sha256": "781d66b60681b250a3d6b64f8555738da3d271fb930e3401c30213c9a33f0059",
-      "analyzed": 1536,
+      "updated_at": "2026-12-18T16:52:51.374478+00:00",
+      "sha256": "5d9a5fa6008afdc121e3484cf008c52816393a32864fdce1f67f0a1a0d550654",
+      "analyzed": 1534,
       "matching_bar_rows": 0,
       "matching_same_day_crosses": 0
     },
     "US": {
-      "git": "4b572fa3dbc61ce72a534726717d17bdaae0de02",
+      "git": "8ff84751cda8c69419c697174565cd7a7ef1c70d",
       "scanner": "results/ma200_us.json",
-      "updated_at": "2026-12-18T09:01:22.338212+00:00",
-      "sha256": "31b362211d2a81abbdec2f4479ad14574eb74b56e14733104718cc1243f5d993",
+      "updated_at": "2026-12-19T08:49:42.021063+00:00",
+      "sha256": "afdaf7fe6bb1d2b2ff1bec7784ef9c85ccaac9462d0735638d8c20b1be3b9ba5",
       "analyzed": 525,
-      "matching_bar_rows": 0,
-      "matching_same_day_crosses": 0
+      "matching_bar_rows": 29,
+      "matching_same_day_crosses": 6
     }
   },
   "production_comparisons": {
