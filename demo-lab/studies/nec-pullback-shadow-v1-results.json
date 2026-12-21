@@ -1,0 +1,348 @@
+{
+  "JP": {
+    "benchmark": "1306.T",
+    "n_names": 14,
+    "input_checks": {
+      "1306.T": {
+        "sha256": "e4f9c0b488c58f85cdd5d2b3dd221bcd2c484c8fdf5b474c4577b92e4e80e0f0",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": [
+          "2026-03-30",
+          "2026-04-01"
+        ]
+      },
+      "1605.T": {
+        "sha256": "df5d4b60457e92757b5365153fd0e415ecd98d02a0371ac429b21cd63379d53a",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "1928.T": {
+        "sha256": "3f9b7b39f8fcc4f5586e1a459f53c3d99e910810344da09686fd05a1101e7976",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "2502.T": {
+        "sha256": "157794b3bbdda1911a71f0c09423255de5290653048558008f104351b1b18b63",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "4502.T": {
+        "sha256": "54f2883957dc273cc71015116dd07dc4138111565ab0dfc4f580f3101c90fe5c",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "5803.T": {
+        "sha256": "e2612ce877d55ef31419ae0c7390340fbd069d620c66ee9ab39ac7e68725c278",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "6501.T": {
+        "sha256": "52dee9e1842108d508ce24d6e83ebaba5e5265ea1af85d87c357236ee1d6ed6e",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "6758.T": {
+        "sha256": "8b6e50e2e300dc3074979c3dbc2bef17149ce27761b64b31ad5eec2f6e2ff7ab",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "6857.T": {
+        "sha256": "27028014e86e358f99014e5047c51887372a90e367637ffa016727e50d0a8cb0",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "7011.T": {
+        "sha256": "5bc015f6dfcfcd316e8b9a47cc1c217029731dd00ea7ee413837b1a1de6a9c73",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "7203.T": {
+        "sha256": "52e6b623ebc963643a1a433a6f990aa7cd56a7aad8b9bc820ec7b91db2fb4f2a",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "7751.T": {
+        "sha256": "6b4beca8325ed75aec5cfa8715980259bd1adb22f3e2dd4618fc3d6ebc25850a",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "8035.T": {
+        "sha256": "13496199c95a084ed88bc6bef7173ac01afb6731ea5eef9521dddb1b19f3130b",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "8306.T": {
+        "sha256": "48e41c799945191df84f79001a2320299b0f8d418fb363ea194812c5649d2993",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "9434.T": {
+        "sha256": "5bae6d522210f8436f0002e2b9ac5bee9d3b0bd4fec1205ca5acdd239f936648",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      }
+    },
+    "folds": {
+      "2024": {
+        "scheduled_dates": 245,
+        "covered_dates": 245,
+        "counts_first_appearances_core_shape_nec": [
+          136,
+          87,
+          33
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          135,
+          13,
+          80,
+          17
+        ],
+        "complete_paired_dates": 15,
+        "paired_slots_per_arm": 15,
+        "shared_slots": 5,
+        "invalid_matched_endpoint_dates": 0,
+        "differing_outcome_dates": 10,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.4,
+          1.5814763593112573,
+          1.3771499702421413,
+          0.4,
+          1.311198125047508,
+          1.10741175350943
+        ]
+      },
+      "2025": {
+        "scheduled_dates": 243,
+        "covered_dates": 243,
+        "counts_first_appearances_core_shape_nec": [
+          116,
+          83,
+          26
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          137,
+          12,
+          81,
+          13
+        ],
+        "complete_paired_dates": 11,
+        "paired_slots_per_arm": 11,
+        "shared_slots": 4,
+        "invalid_matched_endpoint_dates": 0,
+        "differing_outcome_dates": 7,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.18181818181818182,
+          -2.7113294347125514,
+          -2.9084172265782224,
+          0.45454545454545453,
+          -1.9577210640265328,
+          -2.156314569930964
+        ]
+      },
+      "2026": {
+        "scheduled_dates": 234,
+        "covered_dates": 144,
+        "counts_first_appearances_core_shape_nec": [
+          57,
+          44,
+          20
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          93,
+          8,
+          35,
+          8
+        ],
+        "complete_paired_dates": 7,
+        "paired_slots_per_arm": 7,
+        "shared_slots": 2,
+        "invalid_matched_endpoint_dates": 1,
+        "differing_outcome_dates": 5,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.7142857142857143,
+          0.13906861240022986,
+          -0.0602564508507342,
+          0.7142857142857143,
+          3.929421015689505,
+          3.7225228056324653
+        ]
+      }
+    }
+  },
+  "US": {
+    "benchmark": "IWB",
+    "n_names": 15,
+    "input_checks": {
+      "IWB": {
+        "sha256": "45be5facc5a6addf9974a7b13745f0ce532c616859cc4e5481ab28a3ae8b7e61",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "AAPL": {
+        "sha256": "76dd9aa65ddbfca42c2c5fb55a87b5c5217b9e748b7ee245353a9deb18bb34fb",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "AMD": {
+        "sha256": "7c1eb1e27f5898e7dbdb369ca2153a38c210367b37d7f001056520ac9aafd45a",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": [
+          "2025-10-06"
+        ]
+      },
+      "AMZN": {
+        "sha256": "18c4c13874d759c9cc237c725e4a264b53bdae5200dafc484bab3030a32ee1af",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "AVGO": {
+        "sha256": "20e85a76f658ab9a1f8044ef945c30bc56dcd9e1eb134b1c52c01a9e3f4fa01a",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "CAT": {
+        "sha256": "b1e7884e36bf94d5006977ad8b2c1a967573a929c81b66ddaf5ca332eaefe801",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "COST": {
+        "sha256": "f700a62f339522c524253cefcd3374cf49d2c50b55ae04c40a3ebcaabefd9fc9",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "GLW": {
+        "sha256": "7d03580042e5a3d44f944665f7110fa7ad312c9a89b697c46f2e8c8e8cf3323b",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "GOOGL": {
+        "sha256": "e292c11f144c6d5c7c2b2d098307aaf39b83ebea9ea724ab02ca37d02261d63b",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "JPM": {
+        "sha256": "fb9f8d5a16952a86f896a024b7124ed85d0a21e258bebaf2e55fb33c98f9c0ee",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "META": {
+        "sha256": "5af6e706004741a1140d189cec1cb06b56243aec83415aafb85a4d0f79d4f937",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "MSFT": {
+        "sha256": "dccee7aa41628e9a965b289d28b928e725e5a8d4df809296432e4fdc90c7ee52",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "MU": {
+        "sha256": "bec3bdc943c87fa715b85412ff7a9ef9a0a6271f1625466d5891c0b3afa06d60",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "NVDA": {
+        "sha256": "ca8fdf7c6b20a4632924e5491a7b4ca5af53a68f4170378a3aefeb98257b3367",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": [
+          "2026-11-23"
+        ]
+      },
+      "PWR": {
+        "sha256": "b467f6e051154da4b078fb2a0eaf8127e4deaabee9e30bee648d37bc054a8709",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      },
+      "UNH": {
+        "sha256": "dfbd396f4f04d0e25e7d8ef8babcb44279138f47d6134a90d3208bfc5fa9ba42",
+        "missing_or_invalid": 0,
+        "large_open_discontinuities": []
+      }
+    },
+    "folds": {
+      "2024": {
+        "scheduled_dates": 252,
+        "covered_dates": 252,
+        "counts_first_appearances_core_shape_nec": [
+          119,
+          107,
+          48
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          133,
+          31,
+          74,
+          14
+        ],
+        "complete_paired_dates": 14,
+        "paired_slots_per_arm": 14,
+        "shared_slots": 4,
+        "invalid_matched_endpoint_dates": 0,
+        "differing_outcome_dates": 10,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.35714285714285715,
+          0.6005759462149682,
+          0.39833542840689934,
+          0.2857142857142857,
+          0.1683352428569318,
+          -0.03304165543669651
+        ]
+      },
+      "2025": {
+        "scheduled_dates": 250,
+        "covered_dates": 250,
+        "counts_first_appearances_core_shape_nec": [
+          94,
+          77,
+          31
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          163,
+          15,
+          59,
+          13
+        ],
+        "complete_paired_dates": 13,
+        "paired_slots_per_arm": 14,
+        "shared_slots": 7,
+        "invalid_matched_endpoint_dates": 0,
+        "differing_outcome_dates": 7,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.7692307692307693,
+          3.0129831972696914,
+          2.8053870583809033,
+          0.5769230769230769,
+          2.020724673167327,
+          1.8151110727533457
+        ]
+      },
+      "2026": {
+        "scheduled_dates": 243,
+        "covered_dates": 243,
+        "counts_first_appearances_core_shape_nec": [
+          94,
+          52,
+          20
+        ],
+        "date_counts_neither_nec_only_core_only_both": [
+          159,
+          10,
+          64,
+          10
+        ],
+        "complete_paired_dates": 10,
+        "paired_slots_per_arm": 10,
+        "shared_slots": 7,
+        "invalid_matched_endpoint_dates": 0,
+        "differing_outcome_dates": 3,
+        "summary_core_then_nec_hit_rate_net_excess_10_20bp": [
+          0.5,
+          2.380641145333499,
+          2.176084749293423,
+          0.3,
+          -0.30857865489487313,
+          -0.5077619736656056
+        ]
+      }
+    }
+  }
+}
