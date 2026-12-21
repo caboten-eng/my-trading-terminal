@@ -1,0 +1,113 @@
+{
+  "version": "alpha-forward-v1",
+  "initialized": "2026-12-22T08:21:31+09:00",
+  "status": "initialized; observation only; no retroactive orders",
+  "markets": {
+    "US": {
+      "initial_jpy": 10000000,
+      "cash_jpy": 10000000,
+      "positions": [],
+      "orders": [],
+      "trades": []
+    },
+    "JP": {
+      "initial_jpy": 10000000,
+      "cash_jpy": 10000000,
+      "positions": [],
+      "orders": [],
+      "trades": []
+    }
+  },
+  "risk": {
+    "per_trade": 0.005,
+    "total": 0.03,
+    "leverage": 0
+  },
+  "observations": [
+    {
+      "symbol": "NASDAQ:NVDA",
+      "date": "2026-12-21",
+      "close": 141.44,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 171.5,
+      "volumeRatio": 0.7056586661297892,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "NASDAQ:MSFT",
+      "date": "2026-12-21",
+      "close": 458.76,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 509.15,
+      "volumeRatio": 0.9437390579047831,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "NASDAQ:AAPL",
+      "date": "2026-12-21",
+      "close": 342.01,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 359.5,
+      "volumeRatio": 0.7823423116069034,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "NYSE:JPM",
+      "date": "2026-12-21",
+      "close": 305.93,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 329.91,
+      "volumeRatio": 1.0343969087677118,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "TSE:7203",
+      "date": "2026-12-21",
+      "close": 3440,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 3540,
+      "volumeRatio": 1.0172014302060663,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "TSE:6758",
+      "date": "2026-12-21",
+      "close": 4200,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 4563,
+      "volumeRatio": 0.683206697160227,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "TSE:8306",
+      "date": "2026-12-21",
+      "close": 3046,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 3393,
+      "volumeRatio": 0.7670621211349228,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    },
+    {
+      "symbol": "TSE:8035",
+      "date": "2026-12-21",
+      "close": 8545,
+      "breakout": false,
+      "reclaim": false,
+      "priorHigh": 9394,
+      "volumeRatio": 0.8387236940356412,
+      "adjustment": "Market data notice: bars are served under the user's TradingView plan and exchange subscriptions (realtime where the user has the exchange data, otherwise delayed); the last bar is still forming and may change; bars cover the session in the session field (the symbol's default, regular trading hours for stocks, unless the session parameter is set); prices are split-adjusted only. For the most recent quote use get_symbol_data (or get_symbol_data_batch) with the \"close\", \"change\" and \"update_mode\" columns."
+    }
+  ],
+  "limitations": [
+    "signals observed after US session; no orders until execution and stop rules fixed",
+    "split-adjusted prices; dividends not included",
+    "existing legacy state separate"
+  ]
+}
