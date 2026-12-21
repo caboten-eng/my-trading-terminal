@@ -1,0 +1,6 @@
+# Small blind chart-quality check, preregistered before opening charts
+Use the broader v2 panel's 2025–2026 dates with different top-two selections. For each market sample up to five distinct ticker episodes per group (RS-only, v2-only; at most one episode per ticker within each group) by stable salted SHA-256 order. Also two common selections per market, total up to 24. Do not require or read forward returns to choose the charts. Show only 80 normalized daily candles and relative volumes through the signal day, no date/company/method/rank/future candles; randomize order and keep key separate until all labels locked. One reviewer, small diagnostic, not independent replication.
+- Clear: repeated distinct price pullbacks at a comparable resistance zone, materially shallower right-side troughs, calm right edge still below resistance. Dry-up supports but cannot replace the pattern. 
+- Ambiguous: one convincing contraction plus unclear earlier pullback, noisy mismatch or uncertain resistance. 
+- Not VCP: no recognizable multi-leg contraction, renewed widening at right edge, or visibly failed support/cleared relevant resistance.
+Record the main reason per chart before decoding. Compare sample counts with ambiguity separate; do not present as market-wide precision/recall. Do not republish raw vendor history or use findings to change existing rankings.
