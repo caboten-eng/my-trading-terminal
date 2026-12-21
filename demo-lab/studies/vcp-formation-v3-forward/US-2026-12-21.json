@@ -1,0 +1,321 @@
+{
+  "benchmark": "SPY",
+  "benchmark_input_sha256": "d52071607b4b0cd45f09a6f80755e2c6ea180dd220a61e15dca1935bb1863325",
+  "candidates": {},
+  "captured_utc": "2026-12-21T21:30:17.439553+00:00",
+  "early_slots": 0,
+  "eligible": [
+    "ABBV",
+    "ACGL",
+    "ALB",
+    "AMAT",
+    "AON",
+    "APA",
+    "BAC",
+    "BEN",
+    "BNY",
+    "CCI",
+    "COF",
+    "DIS",
+    "DUK",
+    "FAST",
+    "GILD",
+    "GM",
+    "GS",
+    "HAL",
+    "HWM",
+    "IVZ",
+    "KEYS",
+    "LDOS",
+    "LLY",
+    "LUV",
+    "LYB",
+    "MGM",
+    "NOC",
+    "NWS",
+    "ORCL",
+    "PCAR",
+    "PG",
+    "PGR",
+    "PNC",
+    "PODD",
+    "PPL",
+    "PTC",
+    "RCL",
+    "RF",
+    "SNDK",
+    "SNPS",
+    "SPG",
+    "SRE",
+    "STE",
+    "STZ",
+    "TEL",
+    "TROW",
+    "TRV",
+    "UBER",
+    "UNP",
+    "URI",
+    "USB",
+    "VST",
+    "VTRS",
+    "VZ",
+    "WDC",
+    "WTW",
+    "XOM",
+    "YUM",
+    "ZBRA",
+    "ZS"
+  ],
+  "github_publish_deadline_utc": "2026-12-22T14:30:00+00:00",
+  "input_hashes": {
+    "ABBV": {
+      "actions": "e2fb3f4f4a7f37d5a4df7f1389614b42eb3f8a096798f44d883293a31896e641",
+      "bars": "3682ee46076249a00760004398075b8aa8e50b8268c0adce56255ca645454205"
+    },
+    "ACGL": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "645d679ce944343a76554909ac6e3f0224b7b0cc5d0e22cd488df82d74819399"
+    },
+    "ALB": {
+      "actions": "528fb39df3080117341023d5bf0f5971ea317c03efb3e095595289bac551dbbf",
+      "bars": "d0b9130e330b39aa815f523b218f9922d750f902088126b69ff7f2109bdb9c88"
+    },
+    "AMAT": {
+      "actions": "4c18a80fcd1e8ab1b4ff7403e7ab43f2d2b5c27b7cb9d39d0503d51a2bf29584",
+      "bars": "d4b5e3aa28be984cfe13ede71f68a20869d8b1f315ed7781b7105c8108769251"
+    },
+    "AON": {
+      "actions": "ffac38ab3a0a5f6d01e760ee227ca3034b93a055039ecde98cacc0b9d24cfd1a",
+      "bars": "460f02b7b8a024a0b63add2f71e044a9bdb06cdf2a24283c1e73c114fdd0714b"
+    },
+    "APA": {
+      "actions": "e77a7de9f286acb2e5f6e954b5c6e1d197a80f9169eedb8f665a4ded244f8c5c",
+      "bars": "bfed0fa5523564642d524e2dd26545f244b14cfd98077551e76cd6562f0c13e7"
+    },
+    "BAC": {
+      "actions": "d8d970b7fa708fe9ae40e271f1bb9bba9f5859ba008acff7cea333938d623b6f",
+      "bars": "3c2be18a9ed580861bc77d2bd8ced99c5f7e2336d0380d9f80ad8b8777b653c5"
+    },
+    "BEN": {
+      "actions": "96d258fcab45eb2ac6a5aa74150f2a733c893c0e01d03fc61e1ccb28c84b1294",
+      "bars": "c5210c9ca81dcf67566a509d4493d4c87501157d18b93ffa4722b6ba74765613"
+    },
+    "BNY": {
+      "actions": "d7f3b952d98ba07ee3a9e5e1561d35e922d7449fe593bb02c0fc2b37c6dfda0f",
+      "bars": "3de9a5ee05fedb5c46b8949d1c825e7f2e36bc0b75da04526add530150139e4f"
+    },
+    "CCI": {
+      "actions": "345e26794883b89d360d457cc466cacf469b5d64c86f4fbbaab12cef822ba803",
+      "bars": "13da5cebc9bb688999d594cd0acf9d08ed6e8c89d0d911554663b761d9671d12"
+    },
+    "COF": {
+      "actions": "ad8b9e3124952c737b5913b296b65b9d6ab0b01ecd7655060e3b422ac17aaedd",
+      "bars": "c3d73a0ccd1455fca7c23547c5655f0ea547e1e83095fb242e7d72b35afa5020"
+    },
+    "DIS": {
+      "actions": "ac1a16a322bb6b554caff0bff59085b6fe4659f5dff65025e35a3c44656ccd78",
+      "bars": "0492fa59f54fa68f85782a1b43384b7bb1e18ffe0aaba76081a946d43083cf35"
+    },
+    "DUK": {
+      "actions": "f1398be8895b3b4581033010e11c03664edd1b997cd1e1c2fe2a504358175306",
+      "bars": "c1bad4ce52de77a7e3d9a6245182c02a980da953a6ebaaffdf9134fae2ebd71e"
+    },
+    "FAST": {
+      "actions": "38d80055a5992e52b9c79445bd4bd829fb1229e29da324a05ef204d7a916af61",
+      "bars": "b4e95805586da131ff784e72c68cee3dd42c20317a4bac6f57139fbcf13a046f"
+    },
+    "GILD": {
+      "actions": "f9249a6965a1e0c547323c056cc572d0379c46679875924e20ccc08a750d8e4d",
+      "bars": "2a166de7db9587a32014b99693485c573a4d1860caaa6f2deea971137773131b"
+    },
+    "GM": {
+      "actions": "a8802dafc86489b77ef8977573dd913ab8694019927777e75ac2d2ef38e8e5e0",
+      "bars": "61ddb2632078df4bb32f9b9b9e15321a158aa421ed6e6a3f0091e3db9e6d3817"
+    },
+    "GS": {
+      "actions": "b3ade9af638e9c3a5f77695c5dfdbf423c1251af4c8a3a6b0aade12115cdc43a",
+      "bars": "f38942f82ac61835058a4af94558f147252d8f1735db821c751591e2eb0cab61"
+    },
+    "HAL": {
+      "actions": "a5eeda66d25d74d18dd55df4bacd5fa0354256ca5bd5de44f9c6201194aec53a",
+      "bars": "6129161668a5fb93da95734834b0bf628d48c4699cccf42b43a3e37af876cba6"
+    },
+    "HWM": {
+      "actions": "0b6941596798ad9410e6ae2a1cae4eb758b9cf3cd99bfb0001d68e574e3ea711",
+      "bars": "b2382ca80e779c3c6429063ef060b9c209f59e00937711ef83472fb016a5aa77"
+    },
+    "IVZ": {
+      "actions": "2ff65ff05e1a6c8c2dae7832d04b74b23476b45c9bdabcfae5f2601d03b8d688",
+      "bars": "dfea3ffe26f38cb1a3def77582fb340cc227acd2f08179ce1099a97b953f2ab8"
+    },
+    "KEYS": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "2d8d6f75d38ee2e416d416edfaf6856c5f93d12da326986799a919d28fc6bd48"
+    },
+    "LDOS": {
+      "actions": "ab06513af7a2a143a2dcfcd6c93feb5ede84910ab6d082a48e6f92c2123579f3",
+      "bars": "9cfb2fca6369a4f7560fa0b23f80977fb8f1cd17a3029c506a4e19f515a2fa6d"
+    },
+    "LLY": {
+      "actions": "7f4a13cd283ae7ec4cf1f5ba454a09fe46417ebefa7c066570e79775e6a64b58",
+      "bars": "802d2db0e7553d9d0bab2e6f6d901c9cbe272ad78b6c71e62c441eb335ed65cd"
+    },
+    "LUV": {
+      "actions": "7f7916e6d761048d36b8f63a6835ac22c3d0b063013dc906886f2fa7ec6c0162",
+      "bars": "09074202530a84efe3443daff6010156f6fccf1b3fea186aa7367af931299031"
+    },
+    "LYB": {
+      "actions": "9d0771a1759e802027fbe4557b4871ff6cabe13fd155917d79d91e305f1c6c1e",
+      "bars": "1b36c4aeddc46411d30c90a0e7b4d68926571e88706456056afc323c9abcca46"
+    },
+    "MGM": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "7f9093fdf20d2153100f16491ef710198d6975bc3a5ac9df95dc07caefbde89a"
+    },
+    "NOC": {
+      "actions": "4857c95a5dcf16120ed66c7c28ca41cb862dd3a85cea376a1722245e079e161b",
+      "bars": "b08eae1c6c41182b5409bc81d8496bf36422dc32d1d8ecc1c077c2dda38e6343"
+    },
+    "NWS": {
+      "actions": "8c9de8180c73ecce4bc0365f166143e845bc5ca8c6c6a49206a6870908e168a3",
+      "bars": "b07174c810354cf3c8e06d15681ededf577e61dba862650aaa46e8966b22109f"
+    },
+    "ORCL": {
+      "actions": "c0d9f08d5c9265ddc0b299a689dc21526bba5fecf89eb2dd78d7d211cdf5e841",
+      "bars": "54d13e4b3f137a0f1bfcc0a598b295a1f69fbd7570c9a23cbd9f3648ad12431b"
+    },
+    "PCAR": {
+      "actions": "fbfa6a428ae40129cd6c10458740d776fe5659019156a46b49c99225e62afc87",
+      "bars": "8b42ab73f1477b737f6e99a692dbba5caf850cd2c53d6f05c89da28f8732f539"
+    },
+    "PG": {
+      "actions": "c3b51ee49cb6bb88207b461daf0a6f62931118ee850bbc0c0507bea744d22e7d",
+      "bars": "411560e7c837e3abee7f57fecfc96672aa1382fb4244f748c901d763fc1b3c4b"
+    },
+    "PGR": {
+      "actions": "94d0d88bd329921977997a8be17cc361cf239b33b306b3b6902c67f5b9b119a2",
+      "bars": "5ed474267cb6e38b15fd3acaf0b7b9f74c7c440a6439b0f3aa3080eba7b4c50d"
+    },
+    "PNC": {
+      "actions": "993fb16e8abb444b9c7609b858931bf77f2bcfb249c9e2ab4451eb2fe1d417f4",
+      "bars": "fa6690db909919fe2b455ce539ce772a0ce65b0770227cc710cae4466e6c8414"
+    },
+    "PODD": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "c6822e6a45d32389ed708a01d28dfa98b1c1067c0c328b426758639e104750b9"
+    },
+    "PPL": {
+      "actions": "7a35ce6192a55fcb616a89f824942e4a6b72e2f0981376df3b97f62e02070dcc",
+      "bars": "884a191aeccdb2213d912a6d8202bc6ac537c36816cd8334cf2d0aafaf2be6f1"
+    },
+    "PTC": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "949e3eb0af72695baba1d70fa6f02ec69230aea7ca66c42261c9fe035359cb12"
+    },
+    "RCL": {
+      "actions": "9f6515a20861d3a74dad30c646b8f112a9d335233eedfeaeb4f088a4c3d81981",
+      "bars": "3aad3e2ef4a5680b78d58aedf37ff9a42131d79ec39682feaf61f684b4d6b8fe"
+    },
+    "RF": {
+      "actions": "b8d1124f8ccca5cf4310d42678d1ef656feaf051872b49f7af8ca0a3e05d7ce2",
+      "bars": "5a59a5fd4b4bfb62090b42072c8cdd56d71d892dd2435465c98b66029a0a071c"
+    },
+    "SNDK": {
+      "actions": "95a9b9eee3b34e57dd7b1e58e5c9e8eac3db589f5e7a0159570396aabc30ed73",
+      "bars": "75e00378db63eb64bd049d368640ff046fe2668bb1e55adc09a55193b4f68e60"
+    },
+    "SNPS": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "c9addc98cd9de945a11b6c65ed913141bc0e6d10f63f8ac9a4afbab364ea7536"
+    },
+    "SPG": {
+      "actions": "8bacc565355be7c99bc57c7d9e8697333f72bee50e39978c4cb72010fa0f51d6",
+      "bars": "3cbaddea7ee1847c38578231528d63d46c740fd8dc306d2ff31a6047a31bdc6a"
+    },
+    "SRE": {
+      "actions": "232cf06f72610f756623cbdbc92566fb6e50ea12f82c4ac83ebefd8e167b7e1b",
+      "bars": "08d269bc89fc79614e4e27630be4369fde7f6d265203cce6777b31ecf5e95b8b"
+    },
+    "STE": {
+      "actions": "8e95bca30c879911f187372dada151b6ba14905fc3bd1002e1e632d5ce1669b6",
+      "bars": "ac310f415631a248cfd71c2c4411c80573325691d82fc13e6a78c5394bc36c82"
+    },
+    "STZ": {
+      "actions": "72e78a03a4921736fab0037f5c428e5729400723f88f690de473d2f0f255c5af",
+      "bars": "227cdc2f2a5f70780104487ec1c65dc716e0eaa34b8305c5277215b972431a8e"
+    },
+    "TEL": {
+      "actions": "1a444582b78c3a48dad864b74cf1f96dbe2df4ef80b4c0f1110e0d1385babcc8",
+      "bars": "10c43f77d31a714d17a9d66d8c69f67fced2fff19f4c189365aebce1fe4ed466"
+    },
+    "TROW": {
+      "actions": "c2580542b64a9b4d0b687b5326b1e11c566b7534bcccd2cbfae8c4cce4948ae9",
+      "bars": "51908cad1d0dfb8dfe389402661346ca0187f202450838ead850e974e86cb1c7"
+    },
+    "TRV": {
+      "actions": "ebf29b13f049a968aa3a04eec2bfaa49497e78e44d5e2e15d99077ab9044d53f",
+      "bars": "61f0d69fe936f84ba4f94eb94deab5b1fe25028af77872e6191621295e81c549"
+    },
+    "UBER": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "6d817e6965ca356479f34b9c5a30c604d21d4b6c939fc5539e27bd7ed9eabf89"
+    },
+    "UNP": {
+      "actions": "8709a2a5e6fa9bc8dba44d06332d0a26323db2836a064e885d2c2ef75c445dc8",
+      "bars": "d7cf940a0f0e663095b61a41b3eb911b55d0c0d5679238e0866fec0cca0c0e77"
+    },
+    "URI": {
+      "actions": "a394d1bce4642e8fd56256ca4d42a5c7e272e3dbcad672ac6ee66e240a846069",
+      "bars": "ba6d6e890d845f7b1a3bc560fddd48e65c6056c26b903dd45bc97948ff667819"
+    },
+    "USB": {
+      "actions": "e3fc3457241fa9379685dd46de8613a809b410c561ab8fa2fb84036c8e644205",
+      "bars": "7f9ce480ef998bb84fa754ae0812fc4b302554b6e53794ae6eb4d1476b12024f"
+    },
+    "VST": {
+      "actions": "e29a183d150f76c9859c8086570a1b2debf4d258862c3e4569e9bcd11fafda91",
+      "bars": "f2abc577616b6dda128029eefbf6dd11f20b6bde3ebd50a5f2dd6d2c83dd3d55"
+    },
+    "VTRS": {
+      "actions": "1c0b7da6d08ca8e6d69a3e8cedf30e445d3ae7422a21a0c8c07ee2ed34792720",
+      "bars": "d43a82fc91ea7122160c15b4451c54bcc85170bffe3d8e6098996ec2d9a96775"
+    },
+    "VZ": {
+      "actions": "ac9709f6871ba11c8da545a5f3746383fd65ba30844d577dcb84fad14984d18d",
+      "bars": "8d13f7483e90dbc4897778befd52858a6de7edd2a369af0bc0f0e66a8583634d"
+    },
+    "WDC": {
+      "actions": "246d73caa6e071d3a4c255e1233fc1b259dfcab5e153132232b6f0eefc06c8d1",
+      "bars": "418633e7c2dda4f435aa7ae7be77823982e52f32ca582f92cb8e2c7e3d16d723"
+    },
+    "WTW": {
+      "actions": "3a2db80331d32f861d93b5005d01a2de6755d8c08187f39705c2a746372561a4",
+      "bars": "d413e9913a6d1cfb5a6728119a31495d69ac1fd7c59159f9a772078a4f802d42"
+    },
+    "XOM": {
+      "actions": "181b4be35f00e35882602f348e5b411de5c7b10717162d0e0c67fe7c3aea58ae",
+      "bars": "aae87e86ced32e295153f3b20ebde381c380767763c34b82bad7efc04bcc8bd9"
+    },
+    "YUM": {
+      "actions": "6211065df807f0c66a99c321626ecee909fe9f337a46765594129939489c9ac7",
+      "bars": "87e4f6066525e862933da539def6d6428b53eb66dfd7d40ce6d55a51fa3f0e1d"
+    },
+    "ZBRA": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "782313e56533c80c478c61f2039ef2a6c15f2303b92eafa1893d5bfb1f850e71"
+    },
+    "ZS": {
+      "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bars": "33c2c2a8d1861dff3134ae720ab80edae91a7fd7e95af1d88a31a210d8037147"
+    }
+  },
+  "manifest_sha256": "ea69ecd59de3bf67d1fa568649d807ff32e74b5357880ab51d3b03a24ee39c76",
+  "market": "US",
+  "method_commit": "212cb7cb6c6d698f37f09afb562c68009830e5c8",
+  "requested": 60,
+  "rs_top": [],
+  "session": "2026-12-21",
+  "source": "Yahoo regular daily chart",
+  "v2_top": [],
+  "v3_top": []
+}
