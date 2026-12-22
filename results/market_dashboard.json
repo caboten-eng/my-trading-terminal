@@ -1,12 +1,6 @@
 {
   "market_lights": [
     {
-      "date": "2026-09-25",
-      "high": 60,
-      "low": 87,
-      "eligible": 521
-    },
-    {
       "date": "2026-09-28",
       "high": 58,
       "low": 95,
@@ -339,7 +333,7 @@
     {
       "date": "2026-12-15",
       "high": 27,
-      "low": 83,
+      "low": 84,
       "eligible": 522
     },
     {
@@ -356,33 +350,39 @@
     },
     {
       "date": "2026-12-18",
-      "high": 0,
-      "low": 0,
-      "eligible": 0
+      "high": 78,
+      "low": 42,
+      "eligible": 522
+    },
+    {
+      "date": "2026-12-21",
+      "high": 82,
+      "low": 41,
+      "eligible": 522
     }
   ],
   "broad_breadth": {
-    "date": "2026-12-18",
-    "requested": 4915,
-    "current": 4800,
-    "eligible": 4536,
-    "high": 285,
+    "date": "2026-12-21",
+    "requested": 4914,
+    "current": 4874,
+    "eligible": 4550,
+    "high": 295,
     "low": 498,
     "by_exchange": {
       "NASDAQ": {
-        "eligible": 2829,
+        "eligible": 2841,
         "high": 191,
-        "low": 284
+        "low": 296
       },
       "NYSE": {
-        "eligible": 1515,
-        "high": 90,
-        "low": 201
+        "eligible": 1517,
+        "high": 101,
+        "low": 186
       },
       "AMEX": {
         "eligible": 192,
-        "high": 4,
-        "low": 13
+        "high": 3,
+        "low": 16
       }
     },
     "source": "TradingView",
@@ -390,25 +390,13 @@
   },
   "distribution": {
     "QQQ": {
-      "date": "2026-12-17",
-      "count": 5,
+      "date": "2026-12-21",
+      "count": 3,
       "ftd_date": "2025-04-22",
-      "ftd_age": 417,
+      "ftd_age": 419,
       "prior_count": 4,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-12",
-          "kind": "none",
-          "change": -0.32,
-          "active": false
-        },
-        {
-          "date": "2026-11-13",
-          "kind": "dist",
-          "change": -1.2,
-          "active": true
-        },
         {
           "date": "2026-11-16",
           "kind": "dist",
@@ -431,7 +419,7 @@
           "date": "2026-11-19",
           "kind": "dist",
           "change": -2.19,
-          "active": true
+          "active": false
         },
         {
           "date": "2026-11-20",
@@ -546,29 +534,29 @@
           "kind": "none",
           "change": 4.45,
           "active": false
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "none",
+          "change": 1.57,
+          "active": false
+        },
+        {
+          "date": "2026-12-21",
+          "kind": "none",
+          "change": 0.19,
+          "active": false
         }
       ]
     },
     "SPY": {
-      "date": "2026-12-17",
-      "count": 8,
+      "date": "2026-12-21",
+      "count": 6,
       "ftd_date": "2025-04-22",
-      "ftd_age": 417,
+      "ftd_age": 419,
       "prior_count": 5,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-12",
-          "kind": "none",
-          "change": -0.35,
-          "active": false
-        },
-        {
-          "date": "2026-11-13",
-          "kind": "dist",
-          "change": -0.36,
-          "active": true
-        },
         {
           "date": "2026-11-16",
           "kind": "dist",
@@ -693,7 +681,7 @@
           "date": "2026-12-15",
           "kind": "dist",
           "change": -1.27,
-          "active": true
+          "active": false
         },
         {
           "date": "2026-12-16",
@@ -706,26 +694,38 @@
           "kind": "none",
           "change": 3.3,
           "active": false
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "none",
+          "change": 1.48,
+          "active": false
+        },
+        {
+          "date": "2026-12-21",
+          "kind": "none",
+          "change": 0.56,
+          "active": false
         }
       ]
     }
   },
-  "updated_at": "2026-12-19T02:12:47.562788+00:00",
-  "price_date": "2026-12-17",
+  "updated_at": "2026-12-22T03:57:48.078604+00:00",
+  "price_date": "2026-12-21",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
   "priced_count": 522,
   "breadth": {
-    "open_return_mean_pct": null,
-    "open_return_count": 0,
-    "advancing": 432,
-    "declining": 89,
+    "open_return_mean_pct": 0.081,
+    "open_return_count": 522,
+    "advancing": 315,
+    "declining": 206,
     "unchanged": 1,
-    "above_sma50": 189,
-    "above_sma50_pct": 36.2
+    "above_sma50": 222,
+    "above_sma50_pct": 42.5
   },
   "high_low": {
-    "high_52w": 0,
+    "high_52w": 1,
     "low_52w": 0,
     "eligible": 522
   },
@@ -733,116 +733,116 @@
     {
       "ticker": "SMH",
       "name": "半導体",
-      "week_pct": 13.25,
-      "month_pct": 1.78
+      "week_pct": 12.6,
+      "month_pct": 4.4
     },
     {
       "ticker": "XLK",
       "name": "情報技術",
-      "week_pct": 7.32,
-      "month_pct": 1.36
-    },
-    {
-      "ticker": "XLRE",
-      "name": "不動産",
-      "week_pct": 1.94,
-      "month_pct": 1.42
+      "week_pct": 10.22,
+      "month_pct": 5.08
     },
     {
       "ticker": "XLC",
       "name": "通信サービス",
-      "week_pct": 1.45,
-      "month_pct": 5.57
-    },
-    {
-      "ticker": "XLY",
-      "name": "一般消費財",
-      "week_pct": 0.87,
-      "month_pct": -1.49
-    },
-    {
-      "ticker": "XLI",
-      "name": "資本財",
-      "week_pct": 0.73,
-      "month_pct": -0.67
-    },
-    {
-      "ticker": "XLU",
-      "name": "公益",
-      "week_pct": -0.37,
-      "month_pct": -1.61
-    },
-    {
-      "ticker": "XLF",
-      "name": "金融",
-      "week_pct": -0.77,
-      "month_pct": -4.94
-    },
-    {
-      "ticker": "XLV",
-      "name": "ヘルスケア",
-      "week_pct": -1.02,
-      "month_pct": -4.02
-    },
-    {
-      "ticker": "XLP",
-      "name": "生活必需品",
-      "week_pct": -2.1,
-      "month_pct": -3.76
-    },
-    {
-      "ticker": "XLB",
-      "name": "素材",
-      "week_pct": -2.57,
-      "month_pct": -4.66
+      "week_pct": 6.21,
+      "month_pct": 12.5
     },
     {
       "ticker": "XLE",
       "name": "エネルギー",
-      "week_pct": -5.02,
-      "month_pct": -7.37
+      "week_pct": 4.59,
+      "month_pct": 0.11
+    },
+    {
+      "ticker": "XLI",
+      "name": "資本財",
+      "week_pct": 3.18,
+      "month_pct": 3.68
+    },
+    {
+      "ticker": "XLF",
+      "name": "金融",
+      "week_pct": 2.8,
+      "month_pct": -0.75
+    },
+    {
+      "ticker": "XLU",
+      "name": "公益",
+      "week_pct": 2.47,
+      "month_pct": 0.42
+    },
+    {
+      "ticker": "XLY",
+      "name": "一般消費財",
+      "week_pct": 2.06,
+      "month_pct": 1.67
+    },
+    {
+      "ticker": "XLRE",
+      "name": "不動産",
+      "week_pct": 1.9,
+      "month_pct": 3.47
+    },
+    {
+      "ticker": "XLB",
+      "name": "素材",
+      "week_pct": 0.31,
+      "month_pct": -0.34
+    },
+    {
+      "ticker": "XLV",
+      "name": "ヘルスケア",
+      "week_pct": 0.21,
+      "month_pct": 0.74
+    },
+    {
+      "ticker": "XLP",
+      "name": "生活必需品",
+      "week_pct": -1.02,
+      "month_pct": -1.91
     }
   ],
   "rs_rankings": [
     {
-      "ticker": "SN",
-      "name": "SharkNinja",
-      "rs": 98,
-      "price": 242.65,
+      "ticker": "MRNA",
+      "name": "Moderna",
+      "rs": 99,
+      "price": 242.05,
       "trend_pass": true,
-      "high_52w_distance_pct": -5.98
+      "high_52w_distance_pct": -8.68
     },
     {
       "ticker": "OKTA",
       "name": "Okta, Inc.",
       "rs": 97,
-      "price": 209.54,
+      "price": 212.77,
       "trend_pass": true,
-      "high_52w_distance_pct": -8.36
-    },
-    {
-      "ticker": "HUM",
-      "name": "Humana",
-      "rs": 97,
-      "price": 429.11,
-      "trend_pass": true,
-      "high_52w_distance_pct": -6.97
+      "high_52w_distance_pct": -3.42
     },
     {
       "ticker": "PANW",
       "name": "Palo Alto Networks",
       "rs": 97,
-      "price": 455.27,
+      "price": 465.99,
       "trend_pass": true,
-      "high_52w_distance_pct": -1.09
+      "high_52w_distance_pct": 0.0
     },
     {
-      "ticker": "CRL",
-      "name": "Charles River Laboratories",
-      "rs": 96,
-      "price": 341.09,
+      "ticker": "SN",
+      "name": "SharkNinja",
+      "rs": 97,
+      "price": 248.44,
       "trend_pass": true,
-      "high_52w_distance_pct": -9.31
+      "high_52w_distance_pct": -4.11
+    },
+    {
+      "ticker": "HUM",
+      "name": "Humana",
+      "rs": 96,
+      "price": 429.11,
+      "trend_pass": true,
+      "high_52w_distance_pct": -4.63
     },
     {
       "ticker": "BIIB",
@@ -850,31 +850,23 @@
       "rs": 96,
       "price": 296.52,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.81
+      "high_52w_distance_pct": -3.53
     },
     {
       "ticker": "P",
       "name": "Everpure",
       "rs": 95,
-      "price": 121.16,
+      "price": 127.02,
       "trend_pass": true,
-      "high_52w_distance_pct": -19.08
+      "high_52w_distance_pct": -12.61
     },
     {
-      "ticker": "HAS",
-      "name": "Hasbro",
-      "rs": 94,
-      "price": 115.15,
+      "ticker": "CRL",
+      "name": "Charles River Laboratories",
+      "rs": 95,
+      "price": 341.09,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.6
-    },
-    {
-      "ticker": "VTRS",
-      "name": "Viatris",
-      "rs": 94,
-      "price": 19.6,
-      "trend_pass": true,
-      "high_52w_distance_pct": -6.36
+      "high_52w_distance_pct": -6.92
     },
     {
       "ticker": "TXN",
@@ -882,7 +874,15 @@
       "rs": 94,
       "price": 290.88,
       "trend_pass": true,
-      "high_52w_distance_pct": -11.58
+      "high_52w_distance_pct": -9.1
+    },
+    {
+      "ticker": "ZS",
+      "name": "Zscaler",
+      "rs": 94,
+      "price": 268.91,
+      "trend_pass": true,
+      "high_52w_distance_pct": -5.47
     },
     {
       "ticker": "CBOE",
@@ -890,47 +890,39 @@
       "rs": 94,
       "price": 364.22,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.31
-    },
-    {
-      "ticker": "ZS",
-      "name": "Zscaler",
-      "rs": 93,
-      "price": 262.15,
-      "trend_pass": true,
-      "high_52w_distance_pct": -11.18
-    },
-    {
-      "ticker": "REGN",
-      "name": "Regeneron Pharmaceuticals",
-      "rs": 93,
-      "price": 1023.72,
-      "trend_pass": true,
-      "high_52w_distance_pct": -3.47
+      "high_52w_distance_pct": -5.3
     },
     {
       "ticker": "NET",
       "name": "Cloudflare",
+      "rs": 94,
+      "price": 366.05,
+      "trend_pass": true,
+      "high_52w_distance_pct": 0.0
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "rs": 94,
+      "price": 241.1,
+      "trend_pass": true,
+      "high_52w_distance_pct": -8.15
+    },
+    {
+      "ticker": "HAS",
+      "name": "Hasbro",
       "rs": 93,
-      "price": 348.51,
+      "price": 115.15,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.68
+      "high_52w_distance_pct": -14.78
     },
     {
-      "ticker": "RVTY",
-      "name": "Revvity",
-      "rs": 92,
-      "price": 157.59,
+      "ticker": "VTRS",
+      "name": "Viatris",
+      "rs": 93,
+      "price": 19.6,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.94
-    },
-    {
-      "ticker": "AMGN",
-      "name": "Amgen",
-      "rs": 92,
-      "price": 471.95,
-      "trend_pass": true,
-      "high_52w_distance_pct": -2.76
+      "high_52w_distance_pct": -6.41
     },
     {
       "ticker": "MSI",
@@ -938,7 +930,23 @@
       "rs": 92,
       "price": 552.97,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.23
+      "high_52w_distance_pct": -0.96
+    },
+    {
+      "ticker": "REGN",
+      "name": "Regeneron Pharmaceuticals",
+      "rs": 92,
+      "price": 1023.72,
+      "trend_pass": true,
+      "high_52w_distance_pct": -2.89
+    },
+    {
+      "ticker": "ANET",
+      "name": "Arista Networks",
+      "rs": 92,
+      "price": 219.67,
+      "trend_pass": true,
+      "high_52w_distance_pct": 0.0
     },
     {
       "ticker": "PTC",
@@ -946,23 +954,15 @@
       "rs": 92,
       "price": 196.69,
       "trend_pass": true,
-      "high_52w_distance_pct": -0.11
+      "high_52w_distance_pct": -0.17
     },
     {
-      "ticker": "TRGP",
-      "name": "Targa Resources",
+      "ticker": "RVTY",
+      "name": "Revvity",
       "rs": 91,
-      "price": 298.92,
+      "price": 157.59,
       "trend_pass": true,
-      "high_52w_distance_pct": -5.1
-    },
-    {
-      "ticker": "TGT",
-      "name": "Target Corporation",
-      "rs": 91,
-      "price": 163.19,
-      "trend_pass": true,
-      "high_52w_distance_pct": -8.68
+      "high_52w_distance_pct": -4.46
     }
   ],
   "market_regime": {
@@ -974,9 +974,9 @@
       "SPY": {
         "label": "S&P500（SPY）",
         "bar_date": "2026-12-17",
-        "close": 719.14,
-        "ma50": 742.93,
-        "ma200": 733.66,
+        "close": 716.8,
+        "ma50": 740.51,
+        "ma200": 731.28,
         "above_ma50": false,
         "above_ma200": false,
         "trend_positive": false
@@ -992,10 +992,10 @@
         "trend_positive": false
       }
     },
-    "breadth_above_ma50_pct": 34.5,
+    "breadth_above_ma50_pct": 36.2,
     "breadth_coverage": 522,
-    "leader_count": 53,
-    "leader_pct": 10.2,
+    "leader_count": 55,
+    "leader_pct": 10.5,
     "universe_count": 522,
     "caution_streak_days": 5,
     "caution_streak_since": "2026-12-10"
