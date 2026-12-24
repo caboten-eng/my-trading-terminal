@@ -1,12 +1,6 @@
 {
   "market_lights": [
     {
-      "date": "2026-09-29",
-      "high": 55,
-      "low": 89,
-      "eligible": 521
-    },
-    {
       "date": "2026-09-30",
       "high": 44,
       "low": 98,
@@ -39,109 +33,109 @@
     {
       "date": "2026-10-07",
       "high": 55,
-      "low": 88,
+      "low": 87,
       "eligible": 521
     },
     {
       "date": "2026-10-08",
       "high": 61,
-      "low": 70,
+      "low": 69,
       "eligible": 521
     },
     {
       "date": "2026-10-09",
       "high": 70,
-      "low": 70,
+      "low": 69,
       "eligible": 521
     },
     {
       "date": "2026-10-12",
-      "high": 79,
-      "low": 62,
+      "high": 80,
+      "low": 61,
       "eligible": 521
     },
     {
       "date": "2026-10-13",
-      "high": 81,
-      "low": 59,
+      "high": 82,
+      "low": 58,
       "eligible": 521
     },
     {
       "date": "2026-10-14",
       "high": 74,
-      "low": 66,
+      "low": 65,
       "eligible": 521
     },
     {
       "date": "2026-10-15",
       "high": 92,
-      "low": 28,
+      "low": 27,
       "eligible": 521
     },
     {
       "date": "2026-10-16",
-      "high": 96,
-      "low": 25,
+      "high": 97,
+      "low": 24,
       "eligible": 521
     },
     {
       "date": "2026-10-19",
-      "high": 90,
-      "low": 41,
+      "high": 91,
+      "low": 39,
       "eligible": 521
     },
     {
       "date": "2026-10-20",
-      "high": 101,
-      "low": 23,
+      "high": 102,
+      "low": 22,
       "eligible": 521
     },
     {
       "date": "2026-10-21",
-      "high": 106,
-      "low": 29,
+      "high": 107,
+      "low": 28,
       "eligible": 521
     },
     {
       "date": "2026-10-22",
-      "high": 132,
-      "low": 21,
+      "high": 133,
+      "low": 20,
       "eligible": 521
     },
     {
       "date": "2026-10-23",
-      "high": 115,
-      "low": 27,
+      "high": 116,
+      "low": 26,
       "eligible": 521
     },
     {
       "date": "2026-10-26",
-      "high": 122,
-      "low": 27,
+      "high": 123,
+      "low": 26,
       "eligible": 521
     },
     {
       "date": "2026-10-27",
-      "high": 123,
-      "low": 25,
+      "high": 124,
+      "low": 24,
       "eligible": 522
     },
     {
       "date": "2026-10-28",
-      "high": 109,
-      "low": 33,
+      "high": 110,
+      "low": 32,
       "eligible": 522
     },
     {
       "date": "2026-10-29",
-      "high": 141,
-      "low": 23,
+      "high": 142,
+      "low": 22,
       "eligible": 522
     },
     {
       "date": "2026-10-30",
-      "high": 136,
-      "low": 27,
+      "high": 137,
+      "low": 26,
       "eligible": 522
     },
     {
@@ -176,25 +170,25 @@
     },
     {
       "date": "2026-11-09",
-      "high": 152,
+      "high": 153,
       "low": 15,
       "eligible": 522
     },
     {
       "date": "2026-11-10",
-      "high": 157,
+      "high": 158,
       "low": 15,
       "eligible": 522
     },
     {
       "date": "2026-11-11",
-      "high": 159,
+      "high": 160,
       "low": 9,
       "eligible": 522
     },
     {
       "date": "2026-11-12",
-      "high": 142,
+      "high": 143,
       "low": 16,
       "eligible": 522
     },
@@ -231,7 +225,7 @@
     {
       "date": "2026-11-20",
       "high": 63,
-      "low": 62,
+      "low": 61,
       "eligible": 522
     },
     {
@@ -242,86 +236,86 @@
     },
     {
       "date": "2026-11-24",
-      "high": 113,
+      "high": 114,
       "low": 31,
       "eligible": 522
     },
     {
       "date": "2026-11-25",
-      "high": 125,
+      "high": 126,
       "low": 23,
       "eligible": 522
     },
     {
       "date": "2026-11-27",
-      "high": 131,
+      "high": 132,
       "low": 13,
       "eligible": 522
     },
     {
       "date": "2026-11-30",
-      "high": 125,
+      "high": 126,
       "low": 10,
       "eligible": 522
     },
     {
       "date": "2026-12-01",
-      "high": 125,
+      "high": 127,
       "low": 13,
       "eligible": 522
     },
     {
       "date": "2026-12-02",
-      "high": 137,
-      "low": 13,
+      "high": 139,
+      "low": 12,
       "eligible": 522
     },
     {
       "date": "2026-12-03",
-      "high": 137,
-      "low": 18,
+      "high": 139,
+      "low": 17,
       "eligible": 522
     },
     {
       "date": "2026-12-04",
-      "high": 154,
-      "low": 22,
+      "high": 156,
+      "low": 21,
       "eligible": 522
     },
     {
       "date": "2026-12-07",
-      "high": 141,
-      "low": 28,
+      "high": 143,
+      "low": 27,
       "eligible": 522
     },
     {
       "date": "2026-12-08",
-      "high": 140,
-      "low": 29,
-      "eligible": 522
-    },
-    {
-      "date": "2026-12-09",
-      "high": 132,
+      "high": 142,
       "low": 28,
       "eligible": 522
     },
     {
+      "date": "2026-12-09",
+      "high": 134,
+      "low": 27,
+      "eligible": 522
+    },
+    {
       "date": "2026-12-10",
-      "high": 78,
-      "low": 57,
+      "high": 79,
+      "low": 56,
       "eligible": 522
     },
     {
       "date": "2026-12-11",
       "high": 72,
-      "low": 59,
+      "low": 58,
       "eligible": 522
     },
     {
       "date": "2026-12-14",
-      "high": 52,
-      "low": 71,
+      "high": 53,
+      "low": 70,
       "eligible": 522
     },
     {
@@ -333,56 +327,62 @@
     {
       "date": "2026-12-16",
       "high": 39,
-      "low": 81,
+      "low": 80,
       "eligible": 522
     },
     {
       "date": "2026-12-17",
       "high": 56,
-      "low": 51,
+      "low": 50,
       "eligible": 522
     },
     {
       "date": "2026-12-18",
       "high": 78,
-      "low": 42,
+      "low": 41,
       "eligible": 522
     },
     {
       "date": "2026-12-21",
-      "high": 82,
+      "high": 83,
       "low": 41,
       "eligible": 522
     },
     {
       "date": "2026-12-22",
-      "high": 0,
-      "low": 0,
-      "eligible": 1
+      "high": 95,
+      "low": 33,
+      "eligible": 522
+    },
+    {
+      "date": "2026-12-23",
+      "high": 86,
+      "low": 26,
+      "eligible": 434
     }
   ],
   "broad_breadth": {
-    "date": "2026-12-22",
-    "requested": 4912,
-    "current": 4785,
-    "eligible": 4528,
-    "high": 286,
-    "low": 498,
+    "date": "2026-12-23",
+    "requested": 4911,
+    "current": 4758,
+    "eligible": 4510,
+    "high": 283,
+    "low": 443,
     "by_exchange": {
       "NASDAQ": {
-        "eligible": 2820,
-        "high": 170,
-        "low": 318
+        "eligible": 2805,
+        "high": 164,
+        "low": 279
       },
       "NYSE": {
-        "eligible": 1516,
-        "high": 111,
-        "low": 164
+        "eligible": 1514,
+        "high": 115,
+        "low": 144
       },
       "AMEX": {
-        "eligible": 192,
-        "high": 5,
-        "low": 16
+        "eligible": 191,
+        "high": 4,
+        "low": 20
       }
     },
     "source": "TradingView",
@@ -390,25 +390,13 @@
   },
   "distribution": {
     "QQQ": {
-      "date": "2026-12-21",
-      "count": 3,
+      "date": "2026-12-23",
+      "count": 1,
       "ftd_date": "2025-04-22",
-      "ftd_age": 419,
+      "ftd_age": 421,
       "prior_count": 4,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-16",
-          "kind": "dist",
-          "change": -2.67,
-          "active": true
-        },
-        {
-          "date": "2026-11-17",
-          "kind": "dist",
-          "change": -0.73,
-          "active": true
-        },
         {
           "date": "2026-11-18",
           "kind": "none",
@@ -546,29 +534,29 @@
           "kind": "none",
           "change": 0.19,
           "active": false
+        },
+        {
+          "date": "2026-12-22",
+          "kind": "none",
+          "change": -1.3,
+          "active": false
+        },
+        {
+          "date": "2026-12-23",
+          "kind": "none",
+          "change": 1.21,
+          "active": false
         }
       ]
     },
     "SPY": {
-      "date": "2026-12-21",
-      "count": 6,
+      "date": "2026-12-23",
+      "count": 4,
       "ftd_date": "2025-04-22",
-      "ftd_age": 419,
+      "ftd_age": 421,
       "prior_count": 5,
       "invalidated_date": null,
       "days": [
-        {
-          "date": "2026-11-16",
-          "kind": "dist",
-          "change": -1.91,
-          "active": true
-        },
-        {
-          "date": "2026-11-17",
-          "kind": "dist",
-          "change": -1.01,
-          "active": true
-        },
         {
           "date": "2026-11-18",
           "kind": "none",
@@ -706,23 +694,35 @@
           "kind": "none",
           "change": 0.56,
           "active": false
+        },
+        {
+          "date": "2026-12-22",
+          "kind": "none",
+          "change": -0.38,
+          "active": false
+        },
+        {
+          "date": "2026-12-23",
+          "kind": "none",
+          "change": 0.79,
+          "active": false
         }
       ]
     }
   },
-  "updated_at": "2026-12-23T03:21:55.875282+00:00",
-  "price_date": "2026-12-22",
+  "updated_at": "2026-12-24T03:17:26.795665+00:00",
+  "price_date": "2026-12-23",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
   "priced_count": 522,
   "breadth": {
-    "open_return_mean_pct": -0.194,
-    "open_return_count": 1,
-    "advancing": 314,
-    "declining": 207,
+    "open_return_mean_pct": 0.445,
+    "open_return_count": 434,
+    "advancing": 400,
+    "declining": 121,
     "unchanged": 1,
-    "above_sma50": 221,
-    "above_sma50_pct": 42.3
+    "above_sma50": 238,
+    "above_sma50_pct": 45.6
   },
   "high_low": {
     "high_52w": 1,
@@ -731,76 +731,76 @@
   },
   "sectors": [
     {
-      "ticker": "SMH",
-      "name": "半導体",
-      "week_pct": 12.6,
-      "month_pct": 4.4
-    },
-    {
-      "ticker": "XLK",
-      "name": "情報技術",
-      "week_pct": 10.22,
-      "month_pct": 5.08
+      "ticker": "XLE",
+      "name": "エネルギー",
+      "week_pct": 8.32,
+      "month_pct": 3.48
     },
     {
       "ticker": "XLC",
       "name": "通信サービス",
-      "week_pct": 6.21,
-      "month_pct": 12.5
+      "week_pct": 7.96,
+      "month_pct": 16.57
     },
     {
-      "ticker": "XLE",
-      "name": "エネルギー",
-      "week_pct": 4.59,
-      "month_pct": 0.11
+      "ticker": "XLK",
+      "name": "情報技術",
+      "week_pct": 6.72,
+      "month_pct": 2.88
     },
     {
       "ticker": "XLI",
       "name": "資本財",
-      "week_pct": 3.18,
-      "month_pct": 3.68
+      "week_pct": 5.62,
+      "month_pct": 4.1
     },
     {
       "ticker": "XLF",
       "name": "金融",
-      "week_pct": 2.8,
-      "month_pct": -0.75
+      "week_pct": 4.83,
+      "month_pct": 0.15
     },
     {
-      "ticker": "XLU",
-      "name": "公益",
-      "week_pct": 2.47,
-      "month_pct": 0.42
+      "ticker": "SMH",
+      "name": "半導体",
+      "week_pct": 4.76,
+      "month_pct": -1.59
     },
     {
       "ticker": "XLY",
       "name": "一般消費財",
-      "week_pct": 2.06,
-      "month_pct": 1.67
+      "week_pct": 4.71,
+      "month_pct": 1.48
     },
     {
-      "ticker": "XLRE",
-      "name": "不動産",
-      "week_pct": 1.9,
-      "month_pct": 3.47
+      "ticker": "XLU",
+      "name": "公益",
+      "week_pct": 4.16,
+      "month_pct": 0.89
     },
     {
       "ticker": "XLB",
       "name": "素材",
-      "week_pct": 0.31,
-      "month_pct": -0.34
+      "week_pct": 3.71,
+      "month_pct": -0.37
+    },
+    {
+      "ticker": "XLRE",
+      "name": "不動産",
+      "week_pct": 2.67,
+      "month_pct": 5.21
     },
     {
       "ticker": "XLV",
       "name": "ヘルスケア",
-      "week_pct": 0.21,
-      "month_pct": 0.74
+      "week_pct": 2.35,
+      "month_pct": 0.59
     },
     {
       "ticker": "XLP",
       "name": "生活必需品",
-      "week_pct": -1.02,
-      "month_pct": -1.91
+      "week_pct": 1.76,
+      "month_pct": -1.24
     }
   ],
   "rs_rankings": [
@@ -810,7 +810,7 @@
       "rs": 99,
       "price": 245.66,
       "trend_pass": true,
-      "high_52w_distance_pct": -8.68
+      "high_52w_distance_pct": -7.32
     },
     {
       "ticker": "PANW",
@@ -818,7 +818,7 @@
       "rs": 98,
       "price": 493.26,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
+      "high_52w_distance_pct": -0.08
     },
     {
       "ticker": "SN",
@@ -826,7 +826,7 @@
       "rs": 98,
       "price": 253.36,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.11
+      "high_52w_distance_pct": -10.77
     },
     {
       "ticker": "HUM",
@@ -834,7 +834,7 @@
       "rs": 97,
       "price": 439.91,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.63
+      "high_52w_distance_pct": -5.74
     },
     {
       "ticker": "OKTA",
@@ -842,7 +842,7 @@
       "rs": 97,
       "price": 224.23,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.42
+      "high_52w_distance_pct": -2.68
     },
     {
       "ticker": "P",
@@ -850,7 +850,7 @@
       "rs": 96,
       "price": 137.17,
       "trend_pass": true,
-      "high_52w_distance_pct": -12.61
+      "high_52w_distance_pct": -13.0
     },
     {
       "ticker": "CRWD",
@@ -858,7 +858,7 @@
       "rs": 96,
       "price": 256.12,
       "trend_pass": true,
-      "high_52w_distance_pct": -8.15
+      "high_52w_distance_pct": -9.11
     },
     {
       "ticker": "CRL",
@@ -866,7 +866,7 @@
       "rs": 95,
       "price": 350.07,
       "trend_pass": true,
-      "high_52w_distance_pct": -6.92
+      "high_52w_distance_pct": -6.21
     },
     {
       "ticker": "NET",
@@ -874,15 +874,7 @@
       "rs": 95,
       "price": 398.0,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
-    },
-    {
-      "ticker": "CBOE",
-      "name": "Cboe Global Markets",
-      "rs": 94,
-      "price": 368.13,
-      "trend_pass": true,
-      "high_52w_distance_pct": -5.3
+      "high_52w_distance_pct": -2.36
     },
     {
       "ticker": "BIIB",
@@ -890,7 +882,7 @@
       "rs": 94,
       "price": 297.38,
       "trend_pass": true,
-      "high_52w_distance_pct": -3.53
+      "high_52w_distance_pct": -2.47
     },
     {
       "ticker": "ZS",
@@ -898,15 +890,23 @@
       "rs": 94,
       "price": 286.19,
       "trend_pass": true,
-      "high_52w_distance_pct": -5.47
+      "high_52w_distance_pct": -6.61
     },
     {
-      "ticker": "NTAP",
-      "name": "NetApp",
-      "rs": 93,
-      "price": 198.4,
+      "ticker": "ROIV",
+      "name": "Roivant Sciences",
+      "rs": 94,
+      "price": 42.0,
       "trend_pass": true,
-      "high_52w_distance_pct": -17.05
+      "high_52w_distance_pct": -10.38
+    },
+    {
+      "ticker": "CBOE",
+      "name": "Cboe Global Markets",
+      "rs": 94,
+      "price": 368.13,
+      "trend_pass": true,
+      "high_52w_distance_pct": -4.02
     },
     {
       "ticker": "ANET",
@@ -914,7 +914,15 @@
       "rs": 93,
       "price": 230.67,
       "trend_pass": true,
-      "high_52w_distance_pct": 0.0
+      "high_52w_distance_pct": -1.89
+    },
+    {
+      "ticker": "LNG",
+      "name": "Cheniere Energy",
+      "rs": 93,
+      "price": 315.28,
+      "trend_pass": true,
+      "high_52w_distance_pct": -6.1
     },
     {
       "ticker": "TXN",
@@ -922,23 +930,15 @@
       "rs": 93,
       "price": 299.03,
       "trend_pass": true,
-      "high_52w_distance_pct": -9.1
+      "high_52w_distance_pct": -10.72
     },
     {
-      "ticker": "MSI",
-      "name": "Motorola Solutions",
+      "ticker": "NTAP",
+      "name": "NetApp",
       "rs": 92,
-      "price": 560.19,
+      "price": 198.4,
       "trend_pass": true,
-      "high_52w_distance_pct": -0.96
-    },
-    {
-      "ticker": "NUE",
-      "name": "Nucor",
-      "rs": 92,
-      "price": 265.7,
-      "trend_pass": true,
-      "high_52w_distance_pct": -4.3
+      "high_52w_distance_pct": -15.2
     },
     {
       "ticker": "TRGP",
@@ -946,15 +946,7 @@
       "rs": 92,
       "price": 308.51,
       "trend_pass": true,
-      "high_52w_distance_pct": -2.06
-    },
-    {
-      "ticker": "ILMN",
-      "name": "Illumina, Inc.",
-      "rs": 91,
-      "price": 237.82,
-      "trend_pass": true,
-      "high_52w_distance_pct": -19.02
+      "high_52w_distance_pct": -1.21
     },
     {
       "ticker": "RVTY",
@@ -962,7 +954,15 @@
       "rs": 91,
       "price": 158.39,
       "trend_pass": true,
-      "high_52w_distance_pct": -4.46
+      "high_52w_distance_pct": -4.8
+    },
+    {
+      "ticker": "NUE",
+      "name": "Nucor",
+      "rs": 91,
+      "price": 265.7,
+      "trend_pass": true,
+      "high_52w_distance_pct": -1.29
     }
   ],
   "market_regime": {
@@ -994,8 +994,8 @@
     },
     "breadth_above_ma50_pct": 42.5,
     "breadth_coverage": 522,
-    "leader_count": 64,
-    "leader_pct": 12.3,
+    "leader_count": 66,
+    "leader_pct": 12.6,
     "universe_count": 522,
     "caution_streak_days": 6,
     "caution_streak_since": "2026-12-10"
