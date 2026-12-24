@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23T21:46:04.680523+00:00",
+  "updated_at": "2026-12-24T21:46:56.642239+00:00",
   "session": "after",
-  "session_start": "2026-12-23T16:00:00-05:00",
-  "session_end": "2026-12-23T16:45:47.041151-05:00",
+  "session_start": "2026-12-24T13:00:00-05:00",
+  "session_end": "2026-12-24T16:46:26.721600-05:00",
   "threshold": 3.0,
   "universe": 523,
-  "covered": 522,
+  "covered": 175,
   "rows": [],
   "history": [
     {
