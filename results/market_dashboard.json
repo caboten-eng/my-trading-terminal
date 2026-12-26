@@ -710,7 +710,7 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T03:09:19.828890+00:00",
+  "updated_at": "2026-12-26T03:02:10.286185+00:00",
   "price_date": "2026-12-24",
   "universe_label": "現在の米国株スクリーナー対象銘柄",
   "requested_count": 522,
@@ -808,7 +808,7 @@
       "ticker": "MRNA",
       "name": "Moderna",
       "rs": 99,
-      "price": 249.31,
+      "price": 250.86,
       "trend_pass": true,
       "high_52w_distance_pct": -6.74
     },
@@ -816,189 +816,189 @@
       "ticker": "OKTA",
       "name": "Okta, Inc.",
       "rs": 98,
-      "price": 225.95,
+      "price": 230.47,
       "trend_pass": true,
       "high_52w_distance_pct": -0.73
+    },
+    {
+      "ticker": "SN",
+      "name": "SharkNinja",
+      "rs": 98,
+      "price": 245.93,
+      "trend_pass": true,
+      "high_52w_distance_pct": -6.93
     },
     {
       "ticker": "PANW",
       "name": "Palo Alto Networks",
       "rs": 98,
-      "price": 492.88,
+      "price": 500.95,
       "trend_pass": true,
       "high_52w_distance_pct": 0.0
+    },
+    {
+      "ticker": "P",
+      "name": "Everpure",
+      "rs": 97,
+      "price": 140.69,
+      "trend_pass": true,
+      "high_52w_distance_pct": -10.37
     },
     {
       "ticker": "HUM",
       "name": "Humana",
       "rs": 97,
-      "price": 434.76,
+      "price": 435.11,
       "trend_pass": true,
       "high_52w_distance_pct": -5.47
     },
     {
-      "ticker": "SN",
-      "name": "SharkNinja",
-      "rs": 97,
-      "price": 235.76,
-      "trend_pass": true,
-      "high_52w_distance_pct": -6.93
-    },
-    {
-      "ticker": "P",
-      "name": "Everpure",
-      "rs": 96,
-      "price": 136.57,
-      "trend_pass": true,
-      "high_52w_distance_pct": -10.37
-    },
-    {
       "ticker": "CRWD",
       "name": "CrowdStrike",
-      "rs": 96,
-      "price": 253.46,
+      "rs": 97,
+      "price": 259.64,
       "trend_pass": true,
       "high_52w_distance_pct": -6.89
+    },
+    {
+      "ticker": "ZS",
+      "name": "Zscaler",
+      "rs": 96,
+      "price": 289.42,
+      "trend_pass": true,
+      "high_52w_distance_pct": -4.4
+    },
+    {
+      "ticker": "ROIV",
+      "name": "Roivant Sciences",
+      "rs": 95,
+      "price": 43.62,
+      "trend_pass": true,
+      "high_52w_distance_pct": -7.57
+    },
+    {
+      "ticker": "CRL",
+      "name": "Charles River Laboratories",
+      "rs": 95,
+      "price": 360.28,
+      "trend_pass": true,
+      "high_52w_distance_pct": -4.21
     },
     {
       "ticker": "BIIB",
       "name": "Biogen",
       "rs": 95,
-      "price": 300.63,
+      "price": 304.43,
       "trend_pass": true,
       "high_52w_distance_pct": -1.24
     },
     {
+      "ticker": "GEN",
+      "name": "Gen Digital",
+      "rs": 94,
+      "price": 32.82,
+      "trend_pass": true,
+      "high_52w_distance_pct": 0.0
+    },
+    {
       "ticker": "NET",
       "name": "Cloudflare",
-      "rs": 95,
-      "price": 388.59,
+      "rs": 94,
+      "price": 396.92,
       "trend_pass": true,
       "high_52w_distance_pct": -0.27
-    },
-    {
-      "ticker": "CRL",
-      "name": "Charles River Laboratories",
-      "rs": 94,
-      "price": 352.73,
-      "trend_pass": true,
-      "high_52w_distance_pct": -4.21
-    },
-    {
-      "ticker": "ROIV",
-      "name": "Roivant Sciences",
-      "rs": 94,
-      "price": 42.29,
-      "trend_pass": true,
-      "high_52w_distance_pct": -7.57
     },
     {
       "ticker": "LNG",
       "name": "Cheniere Energy",
       "rs": 93,
-      "price": 309.48,
+      "price": 314.6,
       "trend_pass": true,
       "high_52w_distance_pct": -4.54
     },
     {
-      "ticker": "NTAP",
-      "name": "NetApp",
+      "ticker": "ANET",
+      "name": "Arista Networks",
       "rs": 93,
-      "price": 202.83,
+      "price": 234.54,
       "trend_pass": true,
-      "high_52w_distance_pct": -13.8
-    },
-    {
-      "ticker": "ZS",
-      "name": "Zscaler",
-      "rs": 93,
-      "price": 282.74,
-      "trend_pass": true,
-      "high_52w_distance_pct": -4.4
+      "high_52w_distance_pct": 0.0
     },
     {
       "ticker": "TRGP",
       "name": "Targa Resources",
       "rs": 92,
-      "price": 311.17,
+      "price": 316.52,
       "trend_pass": true,
       "high_52w_distance_pct": 0.0
     },
     {
-      "ticker": "MSI",
-      "name": "Motorola Solutions",
+      "ticker": "CDW",
+      "name": "CDW Corporation",
       "rs": 92,
-      "price": 564.58,
+      "price": 188.06,
       "trend_pass": true,
       "high_52w_distance_pct": 0.0
     },
     {
-      "ticker": "NUE",
-      "name": "Nucor",
+      "ticker": "NTAP",
+      "name": "NetApp",
       "rs": 92,
-      "price": 274.08,
+      "price": 206.18,
       "trend_pass": true,
-      "high_52w_distance_pct": -0.68
+      "high_52w_distance_pct": -13.8
     },
     {
       "ticker": "TXN",
       "name": "Texas Instruments",
-      "rs": 92,
-      "price": 293.7,
+      "rs": 91,
+      "price": 293.69,
       "trend_pass": true,
       "high_52w_distance_pct": -10.73
     },
     {
-      "ticker": "GEN",
-      "name": "Gen Digital",
+      "ticker": "MSI",
+      "name": "Motorola Solutions",
       "rs": 91,
-      "price": 32.23,
+      "price": 568.7,
       "trend_pass": true,
       "high_52w_distance_pct": 0.0
-    },
-    {
-      "ticker": "REGN",
-      "name": "Regeneron Pharmaceuticals",
-      "rs": 91,
-      "price": 1043.34,
-      "trend_pass": true,
-      "high_52w_distance_pct": -1.03
     }
   ],
   "market_regime": {
     "model": "US market monitor (experimental, not Minervini proprietary model)",
-    "regime": "警戒",
-    "score": 1,
+    "regime": "中立",
+    "score": 2,
     "max_score": 4,
     "indexes": {
       "SPY": {
         "label": "S&P500（SPY）",
-        "bar_date": "2026-12-23",
-        "close": 734.44,
-        "ma50": 736.98,
-        "ma200": 732.49,
-        "above_ma50": false,
+        "bar_date": "2026-12-24",
+        "close": 740.23,
+        "ma50": 736.45,
+        "ma200": 732.85,
+        "above_ma50": true,
         "above_ma200": true,
-        "trend_positive": false
+        "trend_positive": true
       },
       "QQQ": {
         "label": "NASDAQ100（QQQ）",
-        "bar_date": "2026-12-23",
-        "close": 677.26,
-        "ma50": 672.7,
-        "ma200": 686.25,
+        "bar_date": "2026-12-24",
+        "close": 680.84,
+        "ma50": 671.76,
+        "ma200": 686.63,
         "above_ma50": true,
         "above_ma200": false,
         "trend_positive": false
       }
     },
-    "breadth_above_ma50_pct": 45.6,
+    "breadth_above_ma50_pct": 54.0,
     "breadth_coverage": 522,
-    "leader_count": 67,
-    "leader_pct": 12.8,
+    "leader_count": 76,
+    "leader_pct": 14.6,
     "universe_count": 522,
-    "caution_streak_days": 7,
-    "caution_streak_since": "2026-12-10"
+    "caution_streak_days": 0,
+    "caution_streak_since": null
   },
   "methodology": "Adjusted daily prices; 252-session close high for leadership distance; sector ETF 5 and 21 sessions; RS unchanged; RS leaderboard limited to current TT-passing stocks."
 }
