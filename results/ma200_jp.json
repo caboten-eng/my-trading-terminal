@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-28T21:38:14.957473+00:00",
+  "updated_at": "2026-12-29T18:59:53.739087+00:00",
   "market": "JPX Prime",
   "universe": 1544,
-  "analyzed": 1535,
+  "analyzed": 1536,
   "total": 114,
   "settings": {
     "cross_lookback_days": 20,
@@ -35991,7 +35991,7 @@
         {
           "date": "2026-10-06",
           "close": 2211.0,
-          "ma200": 2401.48
+          "ma200": 2401.47
         },
         {
           "date": "2026-10-07",
