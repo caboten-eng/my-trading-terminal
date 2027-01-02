@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:00:01.005289+00:00",
+  "updated_at": "2027-01-02T03:40:30.440889+00:00",
   "total": 522,
   "passed": 67,
   "setup_passed": 12,
@@ -90493,7 +90493,7 @@
         {
           "date": "2026-09-28",
           "close": 431.9,
-          "ma200": 444.61
+          "ma200": 444.62
         },
         {
           "date": "2026-09-29",
@@ -200205,7 +200205,7 @@
         },
         {
           "date": "2026-08-26",
-          "close": 136.54,
+          "close": 136.55,
           "ma200": 153.45
         },
         {
@@ -223435,7 +223435,7 @@
       "BASE_VALID": true,
       "BASE_DAYS_SINCE_PEAK": 60,
       "Pivot_Distance_Pct": 4.64,
-      "Volume5_50_Ratio": 0.391,
+      "Volume5_50_Ratio": 0.392,
       "Pivot_NEAR": true,
       "Volume_DRY": true,
       "RS": 21,
