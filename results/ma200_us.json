@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T10:32:04.282061+00:00",
+  "updated_at": "2027-01-02T09:48:28.124027+00:00",
   "market": "US S&P500 + Watchlist",
   "universe": 528,
-  "analyzed": 525,
+  "analyzed": 524,
   "total": 21,
   "settings": {
     "cross_lookback_days": 20,
